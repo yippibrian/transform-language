@@ -72,3 +72,7 @@ The model uses letters that denote immediate order possibilities, not the full n
 3. Compare word operations against an equally expressive numeric or conventional graph representation for readability, composition cost, and error rates; do not assume the word interface wins.
 4. Investigate when a new coordinate system materially simplifies a task. Test alternative representations on held-out tasks.
 5. Compare carefully bounded historical examples only after defining their attested inputs, operations, and success criteria. Keep speculative historical correspondences separate from constructive results.
+
+## Experiment 002: typed relational transformations
+
+[Read the experiment design and evidence](EXPERIMENT-002.md). The second prototype extends operational letters to Boolean implication, set membership and classification, kinship, temporal order, causal-graph reachability, and scoped delegation. Domain-specific rules intentionally abstain where a path does not justify a conclusion. Run `python3 typed_relations.py` and `python3 -m unittest -v`.
