@@ -1,0 +1,74 @@
+# Transform Language
+
+An experimental operational language: **make the spelling of a word encode the logical structure on which transformations act.**
+
+Inspired by the constructive questions raised by symbolic geometry, letter procedures, mixed-radix registers, and representation-first information design. This is a modern experiment, not a reconstruction of any historical language or ritual.
+
+## Experiment 001: relational words
+
+Represent the relationship between two points A and B in a three-axis coordinate frame as `A:word:B`. Each letter is a set of possible signs of the corresponding coordinate difference A minus B, ordered X, Y, Z. The names A and B are external identifiers; the executable prototype takes just the words, and composition requires the caller to connect the same intermediate entity in the same frame.
+
+The eight relation letters encode three bits (less, equal, greater), hence all subsets of the three atomic relations:
+
+| Letter | Meaning |
+|---|---|
+| n | impossible (empty set) |
+| l | less than |
+| e | equal |
+| p | less than or equal |
+| g | greater than |
+| d | unequal |
+| q | greater than or equal |
+| a | any / unresolved |
+
+For example, `A:lgg:B` says A is below B on X, above B on Y, and above B on Z. Words with any empty coordinate are canonicalized to `nnn`. There are 27 atomic direction words and 344 distinct Cartesian relation meanings (7^3 + 1), including the empty relation.
+
+### Operations
+
+| Operation | Example | Meaning |
+|---|---|---|
+| Converse | `lgg -> gll` | Exchange A and B |
+| Rotate | `lgg -> llg` under `yXZ` | Change coordinates by a proper quarter-turn about Z |
+| Compose | `lgg + leg -> lgg` | Eliminate the common intermediate point B |
+| Compose | `lee + gee -> aee` | Opposing signs leave magnitude-dependent X unresolved |
+| Meet | `lee & gee -> nnn` | Detect mutually incompatible assertions about the same pair |
+
+Rotation is a signed permutation of letter positions. A frame word specifies the source axis of each output coordinate; lower case reverses its polarity. Only determinant +1 frames are allowed. The 24 proper rotations are the cube/octahedron symmetry group. Composition and meet operate letterwise; they are not mere rearrangements.
+
+The 27 atomic words separate under this group into orbits of size 1, 6, 8, and 12: the zero displacement, axial directions, body-diagonal directions, and face-diagonal directions, respectively. The direction sets have the same incidence directions as the center, cube face centers, cube vertices, and cube edge centers. This is a concrete geometrical invariant, not a numerical correspondence inferred from historical materials.
+
+## Run
+
+Requires Python 3.10+ and no third-party packages.
+
+```sh
+python3 transform_language.py demo
+python3 transform_language.py compose lgg leg
+python3 transform_language.py compose lee gee
+python3 transform_language.py rotate lgg yXZ
+python3 transform_language.py frames
+python3 -m unittest -v
+```
+
+## Verification and limitations
+
+The nine test methods cover, among other things:
+
+- all 64 single-letter composition pairs against an arithmetic reference over independently enumerated triples of scalar values;
+- all 64 single-letter conjunction pairs, 512 raw words for converse and empty propagation, and 512 alphabet composition associativity triples (8^3 letter choices);
+- 648 comparisons of rotated atomic words against numerical vectors (27 words × 24 frames);
+- closure and action checks on all 576 pairs of proper rotation frames;
+- 17,496 composition/rotation covariance checks (27 × 27 × 24);
+- the four atomic-word orbits and explicit rejection of reflections.
+
+Three ordered values suffice to witness all weak orders of three scalar points. The single-coordinate composition is exact over real-valued points; independent coordinates give exact Cartesian product relations. The tests do not establish general theorem proving, full satisfiability of multi-entity constraint networks, preservation of cross-coordinate correlations, or a more efficient implementation than standard encodings. The underlying point relation algebra and cube rotation group are established mathematics; no novelty or historical derivation is claimed. The experiment asks whether combining them into a compact executable *word representation* is a useful design approach.
+
+The model uses letters that denote immediate order possibilities, not the full natural-language semantics of a proposition. Projection, mixed-radix carry, a historically meaningful 72-state model, and richer relational grammar are not yet implemented.
+
+## Next experiments
+
+1. Extend to entity-labeled statements and a constraint network with explicit context, inference receipts, and independently checked inconsistency witnesses.
+2. Introduce cross-coordinate relations and test exactly which information Cartesian words lose.
+3. Compare word operations against an equally expressive numeric or conventional graph representation for readability, composition cost, and error rates; do not assume the word interface wins.
+4. Investigate when a new coordinate system materially simplifies a task. Test alternative representations on held-out tasks.
+5. Compare carefully bounded historical examples only after defining their attested inputs, operations, and success criteria. Keep speculative historical correspondences separate from constructive results.
