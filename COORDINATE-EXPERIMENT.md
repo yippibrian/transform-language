@@ -24,3 +24,7 @@ For a bounded integer grid with y between −r and r, let K = 2r + 1 and encode 
 For crossed diagonals at r = 2, the two marginals give 9 × 5 = 45 candidates. The congruence admits 9, all valid. Exhaustive checks at radii 1–8 reproduce the pattern. The unimodular lower bound still applies to its original class of bases.
 
 The allowed u set holds one distinct rank for each valid pair. In general it needs one entry per valid pair in a sparse list, or a bitmap over the ambient rank range, unless the set itself has structure that can be encoded more compactly. For this fixture the v range can be represented by its bounds, and the two diagonal equations give a compact exact alternative. Packing coordinates can remove a separately maintained relation without reducing its information content. These controls count states and candidate addresses. They leave storage implementation and timing to workload-specific measurement.
+
+## Open experimental work
+
+Measure construction, maintenance, and query costs for the exact coordinate sets under a declared workload. Compare ranks, explicit sparse sets, and compact unions of constraints. Test whether the same benefits survive the runtime's coarser sign-word representation.
