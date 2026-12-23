@@ -1,6 +1,6 @@
 import unittest
 
-from coordinate_experiment import finite_cases
+from coordinate_experiment import finite_cases, mixed_radix_crossed_diagonals
 
 
 class CoordinateExperimentTests(unittest.TestCase):
@@ -22,6 +22,14 @@ class CoordinateExperimentTests(unittest.TestCase):
         for radius in (2, 3):
             case = finite_cases(radius)["cases"]["crossed_diagonals"]
             self.assertEqual(case["minimum_unimodular_false_positives"], 4 * radius**2)
+
+    def test_mixed_radix_is_exact_after_congruence(self):
+        for radius in range(1, 9):
+            result = mixed_radix_crossed_diagonals(radius)
+            states = 4 * radius + 1
+            self.assertEqual(result["cartesian_candidates"], states * (2 * radius + 1))
+            self.assertEqual(result["off_lattice"], 2 * radius * states)
+            self.assertEqual(result["false_positives_after_lattice_check"], 0)
 
 
 if __name__ == "__main__":

@@ -77,5 +77,14 @@ def finite_cases(radius=2, coefficient_bound=2):
             "unimodular_bases": len(unimodular), "cases": results}
 
 
+def mixed_radix_crossed_diagonals(radius):
+    span = range(-radius, radius + 1)
+    points = {(x, y) for x in span for y in (x, -x)}
+    radix = 2 * radius + 1
+    return inspect(points, (radix, 1, 0, 1))
+
+
 if __name__ == "__main__":
-    print(dumps(finite_cases(), indent=2))
+    print(dumps({**finite_cases(), "mixed_radix_crossed_diagonals": {
+        radius: mixed_radix_crossed_diagonals(radius) for radius in range(1, 9)
+    }}, indent=2))
