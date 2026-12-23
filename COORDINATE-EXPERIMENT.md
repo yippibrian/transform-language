@@ -28,3 +28,7 @@ The allowed u set holds one distinct rank for each valid pair. In general it nee
 ## Open experimental work
 
 Measure construction, maintenance, and query costs for the exact coordinate sets under a declared workload. Compare ranks, explicit sparse sets, and compact unions of constraints. Test whether the same benefits survive the runtime's coarser sign-word representation.
+
+## A piecewise historical workload
+
+The [ACT 600 replay](https://github.com/yippibrian/history/pull/458) supplies an independent input for comparing coordinate choices. Longitude determines the next state in the nominal model. An exact displacement plus a known crossing branch recovers the longitude on that branch. Displacement alone yields two candidates for interior arc values and intervals for uniform arc values. A branch tag therefore disambiguates crossing inverses; it cannot restore within-zone position for a uniform arc. This test case needs explicit precision rules for any implementation that compares selective recovery or fault localization.
