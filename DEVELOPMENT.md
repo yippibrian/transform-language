@@ -7,3 +7,5 @@ Use Python 3.10 or newer with sqlite3. No runtime dependencies beyond the standa
 * test_machine.py checks both broken constant composition and ignored orientations in child interpreters. Their parent requires nonzero status and the intended exception. It also replays 400 seeded edits, rollback, repair and reopen. Random cases supplement the finite checks. Neither certifies SQLite crash behavior.
 * Keep history immutable and outside test discovery. The old coordinate study now raises explicit exceptions for its three internal invariants. Never promote a historical success banner to a proof.
 * Keep new layers independent of researcher workspaces. Changes to mathematical claims belong with the research owner. Record unresolved cases in review before expanding scope.
+
+GitHub Actions runs the same make target on Python 3.12 for pull requests and pushes to main. It can also run manually. Timings are intentionally outside the gate.
