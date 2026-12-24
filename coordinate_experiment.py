@@ -35,8 +35,10 @@ def inspect(points, matrix):
     axes = [sorted({point[i] for point in image}) for i in range(2)]
     candidates = set(product(*axes))
     decoded = {point for address in candidates if (point := decode(matrix, address)) is not None}
-    assert {decode(matrix, point) for point in image} == points
-    assert points <= decoded
+    if {decode(matrix, point) for point in image} != points:
+        raise ValueError("coordinate round trip failed")
+    if not points <= decoded:
+        raise ValueError("candidate set lost input points")
     return {
         "basis": matrix,
         "marginal_sizes": list(map(len, axes)),
@@ -72,7 +74,8 @@ def finite_cases(radius=2, coefficient_bound=2):
     # Common drift commutes with encoding and updates only one new coordinate.
     for point in cases["shared_drift_with_residual"]:
         u, v = encode(DRIFT_RESIDUAL, point)
-        assert encode(DRIFT_RESIDUAL, (point[0] + 1, point[1] + 1)) == (u + 1, v)
+        if encode(DRIFT_RESIDUAL, (point[0] + 1, point[1] + 1)) != (u + 1, v):
+            raise ValueError("drift failed to commute")
     return {"radius": radius, "coefficient_bound": coefficient_bound,
             "unimodular_bases": len(unimodular), "cases": results}
 

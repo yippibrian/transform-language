@@ -1,5 +1,33 @@
 # Transform Language
 
+Can the representation of a mathematical object do enough work to let us compute with a smaller object instead? This repository maintains software for that question. A word may simultaneously encode a structure, serve as a key, act as an operand and return as another composable word.
+
+## Try the connectivity machine
+
+Use Python 3.10+ and a new SQLite file. No package install.
+
+```sh
+python3 machine.py network.sqlite init 8
+python3 machine.py network.sqlite edit 0 '[[0,4],[4,2],[1,3]]'
+python3 machine.py network.sqlite edit 0 '[[1,3]]'
+python3 machine.py network.sqlite ask 0 2
+python3 machine.py network.sqlite audit
+```
+
+The first replacement changes a path while preserving connectivity. Only one summary is recomputed. The second cuts a track, recomputing four summaries. The last query reports disconnected. Try replacing leaf 0 with `[[0,2],[1,3]]` to restore service.
+
+| Start here | Status |
+|---|---|
+| [Walkthrough, proof and storage model](MACHINE.md) | Maintained four-port undirected series machine |
+| [Build and test](DEVELOPMENT.md) | Run `make check` before changes |
+| [Comparison](RESULTS.md) | Exploratory replay with conventional baselines |
+| [Research, prior art and next decisions](RESEARCH.md) | Broader program and mathematical owners |
+| [Source gallery](history/README.md) | Historical and experimental code, no supported build guarantee |
+
+The four-port machine is the first exercise. Its fixed interface excludes arbitrary spatial boundaries. A partition answers connectivity and cannot supply the path, its length or permission to inspect it. The numerical and geometric studies remain independent research directions.
+
+## Original experiments
+
 An experimental operational language: **make the spelling of a word encode the logical structure on which transformations act.**
 
 Inspired by the constructive questions raised by symbolic geometry, letter procedures, mixed-radix registers, and representation-first information design. This is a modern experiment, not a reconstruction of any historical language or ritual.
