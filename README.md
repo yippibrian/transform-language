@@ -83,3 +83,7 @@ The coordinate study addresses parts of questions 2–5. Experiment 002 records 
 3. Compare word operations against an equally expressive numeric or conventional graph representation for readability, composition cost, and error rates; do not assume the word interface wins.
 4. Investigate when a new coordinate system materially simplifies a task. Test alternative representations on held-out tasks.
 5. Compare carefully bounded historical examples only after defining their attested inputs, operations, and success criteria. Keep speculative historical correspondences separate from constructive results.
+
+## Research source archive
+
+See the [source gallery](history/README.md) for Fold–Spin, numerical alphabets, indexing and panel prototypes. These snapshots are separate from the experiments above.
