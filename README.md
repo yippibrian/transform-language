@@ -4,6 +4,12 @@ An experimental operational language: **make the spelling of a word encode the l
 
 Inspired by the constructive questions raised by symbolic geometry, letter procedures, mixed-radix registers, and representation-first information design. This is a modern experiment, not a reconstruction of any historical language or ritual.
 
+## Research navigation
+
+- [Experiment 001](#experiment-001-relational-words) covers Cartesian order words and rotations.
+- [Experiment 002](EXPERIMENT-002.md) covers exact Boolean relations, selected typed path rules and a synthetic grant checker. Missing rules leave conclusions unresolved. The checker assumes authenticated inputs and evaluates only the supplied chain.
+- The [coordinate study](COORDINATE-EXPERIMENT.md) examines factorization, lattice constraints, mixed-radix carry and workload-dependent costs. Its historical comparisons are separate from the typed rules.
+
 ## Experiment 001: relational words
 
 Represent the relationship between two points A and B in a three-axis coordinate frame as `A:word:B`. Each letter is a set of possible signs of the corresponding coordinate difference A minus B, ordered X, Y, Z. The names A and B are external identifiers; the executable prototype takes just the words, and composition requires the caller to connect the same intermediate entity in the same frame.
@@ -47,12 +53,15 @@ python3 transform_language.py compose lgg leg
 python3 transform_language.py compose lee gee
 python3 transform_language.py rotate lgg yXZ
 python3 transform_language.py frames
+python3 typed_relations.py
 python3 -m unittest -v
 ```
 
 ## Verification and limitations
 
-The nine test methods cover, among other things:
+The full suite includes nine spatial tests, seven [typed relation tests](test_typed_relations.py) and four [coordinate tests](test_coordinate_experiment.py). These finite checks establish no general reasoning or performance advantage.
+
+The nine spatial test methods cover, among other things:
 
 - all 64 single-letter composition pairs against an arithmetic reference over independently enumerated triples of scalar values;
 - all 64 single-letter conjunction pairs, 512 raw words for converse and empty propagation, and 512 alphabet composition associativity triples (8^3 letter choices);
@@ -65,7 +74,9 @@ Three ordered values suffice to witness all weak orders of three scalar points. 
 
 The model uses letters that denote immediate order possibilities, not the full natural-language semantics of a proposition. Projection, mixed-radix carry, a historically meaningful 72-state model, and richer relational grammar are not yet implemented.
 
-## Next experiments
+## Original research questions
+
+The coordinate study addresses parts of questions 2–5. Experiment 002 records two-premise inferences but provides no general constraint network.
 
 1. Extend to entity-labeled statements and a constraint network with explicit context, inference receipts, and independently checked inconsistency witnesses.
 2. Introduce cross-coordinate relations and test exactly which information Cartesian words lose.
