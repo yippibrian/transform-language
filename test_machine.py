@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from bitrows import closure
 from machine import create, query, edit, audit
 from panels import CODE, CROSS, WORDS, combine, planar
 from reference import expand
@@ -16,6 +17,7 @@ STRAIGHT = [(0, 2), (1, 3)]
 
 class Panels(unittest.TestCase):
     def test_finite(self):
+        self.assertEqual(verify(closure), (675, 3375, [0, 1, 2]))
         self.assertEqual(verify(), (675, 3375, [0, 1, 2]))
 
     def test_controls(self):
