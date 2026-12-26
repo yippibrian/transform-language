@@ -2,6 +2,18 @@
 
 Can the representation of a mathematical object do enough work to let us compute with a smaller object instead? This repository maintains software for that question. A word may simultaneously encode a structure, serve as a key, act as an operand and return as another composable word.
 
+## Start with motion
+
+Read [the design](DESIGN.md) and try the three independent demonstrations with Python 3.10+ from the repository root. Open each folder’s index.html locally for the interactive view.
+
+| Run | Question |
+|---|---|
+| [`python3 -m contact`](contact/README.md) | What can a triangle rolling inside or outside a hexagon tell us about orientation, winding and a coupled gear? |
+| [`python3 -m contexts`](contexts/README.md) | How can the same permanent letter generate a new space? |
+| [`python3 -m cyclic`](cyclic/README.md) | Why can an unchanged answer still require a repair? |
+
+Read [performance evidence](PERFORMANCE.md) before choosing a representation. See [the replay shelf](studies/README.md) for earlier exploratory programs and [research navigation](RESEARCH.md) for proofs, open questions and ownership. The demos share mathematical questions and operate independently of SQLite.
+
 ## Try the connectivity machine
 
 Use Python 3.10+ and a new SQLite file. No package install.
@@ -24,7 +36,7 @@ The first replacement changes a path while preserving connectivity. Only one sum
 | [Research, prior art and next decisions](RESEARCH.md) | Broader program and mathematical owners |
 | [Source gallery](history/README.md) | Historical and experimental code, no supported build guarantee |
 
-The four-port machine is the first exercise. Its fixed interface excludes arbitrary spatial boundaries. A partition answers connectivity and cannot supply the path, its length or permission to inspect it. The numerical and geometric studies remain independent research directions.
+The four-port machine is the first exercise. Its fixed interface excludes arbitrary spatial boundaries. A partition answers connectivity and cannot supply the path, its length or permission to inspect it. The contact and context demonstrations exercise different mathematical contracts.
 
 ## Original experiments
 
@@ -32,7 +44,7 @@ An experimental operational language: **make the spelling of a word encode the l
 
 Inspired by the constructive questions raised by symbolic geometry, letter procedures, mixed-radix registers, and representation-first information design. This is a modern experiment, not a reconstruction of any historical language or ritual.
 
-## Research navigation
+## Early experiment navigation
 
 - [Experiment 001](#experiment-001-relational-words) covers Cartesian order words and rotations.
 - [Experiment 002](EXPERIMENT-002.md) covers exact Boolean relations, selected typed path rules and a synthetic grant checker. Missing rules leave conclusions unresolved. The checker assumes authenticated inputs and evaluates only the supplied chain.

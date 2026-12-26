@@ -9,3 +9,15 @@ Use Python 3.10 or newer with sqlite3. No runtime dependencies beyond the standa
 * Keep new layers independent of researcher workspaces. Changes to mathematical claims belong with the research owner. Record unresolved cases in review before expanding scope.
 
 GitHub Actions runs the same make target on Python 3.12 for pull requests and pushes to main. It can also run manually. Timings are intentionally outside the gate.
+
+## Demonstration checks
+
+Run the [three module commands](README.md#start-with-motion). With Node available run the following from the root.
+
+```sh
+for demo in contact contexts cyclic; do
+  (cd "$demo" && node check.js) || exit 1
+done
+```
+
+Also inspect the local pages. Follow both rolling directions across a circuit, change the interpretation and expand the wheel, then compare the two masks before and after deletion. The scripted DOM checks cannot judge legibility. Run the optional [contact](contact/README.md) and [cyclic](cyclic/README.md) benchmarks separately. The contexts example tests semantics without a speed claim. For an archival reproduction use the isolated [studies instructions](studies/README.md). Avoid regenerating files in place.
