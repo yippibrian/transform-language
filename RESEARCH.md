@@ -34,6 +34,17 @@ This is a selected review, not a priority search. The Claude critique as summari
 
 ### Research checkpoint
 
+**Manuscript consolidation closed after Phase 4.** The research questions remain open.
+
+1. Phase 1 separated recoverable information, the work of using it and the ability to correct it. Sharing a rule can simplify common changes while increasing the burden of local exceptions.
+2. Phase 2 assigned representation and correction to [Q003](https://github.com/yippibrian/reasoning-bundle-reasoning/pull/79), historical evidence to [Q014](https://github.com/yippibrian/reasoning-bundle-history/pull/18) and navigation to [AI Memory](https://github.com/yippibrian/ai-memory/pull/70). Keep the original evidence pins.
+3. Phase 3 distinguished computational, historical and correction equivalence in the [mathematical companion](https://github.com/yippibrian/reasoning-bundle-reasoning/pull/80), [Reconstruction 01-03](https://github.com/yippibrian/reconstructibility-under-projection/pull/59) and [History 01-08](https://github.com/yippibrian/history/pull/493). Equal present answers can hide different repair obligations.
+4. Phase 4 added [History 00-04](https://github.com/yippibrian/history/pull/494) on shared practices, [Reconstruction 01-07](https://github.com/yippibrian/reconstructibility-under-projection/pull/61) on discovering distinctions and [Philosophy 03-01](https://github.com/yippibrian/reconstructibility-under-projection/pull/60) on inherited worlds. History 00-03, 01-06 and Philosophy 03-03 stayed unchanged.
+
+Conventional memoization explains reuse. Incremental correlation remains a strong baseline. Packed timings depend on workload and hardware. A count loses source identities, and a reversible encoding must preserve them to recover the set. Shared signs or stated intentions cannot establish transfer or benefit. No ancient implementation or cognitive advantage follows.
+
+Keep code and counterexamples here. Route language discovery, including the separate tasks of use, selection and invention, to Q003. Route attested transfer and textual work on Logos to Q014. Neither bundle is a runtime dependency.
+
 The [Research dossier](https://github.com/yippibrian/reasoning-bundle-reasoning/tree/8c14527651926e054e920efd52cda0c25e2e4f58/research/transform-language) maps opening work through MV010, with proofs, independent deletion review and limits. MV001 in the Research ledger identifies a different import. [History](history/README.md) preserves original sources. [Studies](studies/README.md) preserves selected experimental programs. The [maintained demonstrations](README.md#start-with-motion) adapt the final examples with separate tests. The earlier experiment questions remain historical prompts.
 
 Resume with a specific observation. For heterogeneous geometry, change a contact ratio and ask which marked quantities remain derivable without tracing every step. For repair, change the revocation grammar and test where path isolation breaks. For AI, evaluate the [representation discovery hypothesis](DESIGN.md#research-hypothesis-for-ai) only after separate design review. [Performance evidence](PERFORMANCE.md) records why no automatic dispatcher is recommended yet.
