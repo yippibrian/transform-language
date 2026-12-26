@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The same answer, different repairs</title>
+<style>
+body{margin:auto;max-width:830px;background:#f8f6ed;color:#183d43;padding:4vw;font:17px/1.5 system-ui}h1,h2{font:35px Georgia}h2{font-size:24px}button,select{font:inherit;color:inherit;background:white;border:1px solid #668786;border-radius:6px;padding:8px;margin:3px}output{display:block;padding:13px;margin:12px 0;border-radius:6px;background:#133c40;color:white}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}svg{width:100%}small{letter-spacing:2px}article{background:white;padding:12px;border-radius:10px}code{font-size:15px}
+</style>
+<small>TRANSFORM LANGUAGE / MV010</small>
+<h1>Same answers, different repairs</h1>
+<p>Two entrances on the left and two exits on the right. Follow the arrows. The orange edge is the possible correction. Only A has the green alternative.</p>
+<button id="edit">Delete 0 → 1 in both</button><button id="backup">Delete 2 → 3 in both</button><button id="reset">Restore both</button>
+<section><article><h2>A · extra edge 0 → 2</h2><div id="a"></div></article><article><h2>B · no extra edge</h2><div id="b"></div></article></section>
+<output id="comparison" aria-live="polite"></output>
+<p>The path word records every surviving simple entrance-to-exit path. A bit can disappear before a shortest distance changes. Try deleting 2 → 3 first, then 0 → 1.</p>
+<script>
+const $=id=>document.getElementById(id)
+let cut=0
+const E=[[0,2],[0,1],[1,3],[1,0],[2,4],[2,3],[3,5],[3,2],[4,0],[4,5],[5,1],[5,4]]
+function paths(s,u,seen,m){
+ let out=u>=4?[[2*s+u-4,m]]:[]
+ E.forEach(([a,b],i)=>{if(a===u&&!seen.includes(b))out.push(...paths(s,b,[...seen,b],m|1<<i))})
+ return out
+}
+const P=[...paths(0,0,[0],0),...paths(1,1,[1],0)].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+function view(id,m){
+ let svg='<svg viewBox="0 0 300 196" role="img" aria-label="Directed panel '+id+'"><defs><marker id="tip'+id+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#23444d"/></marker></defs>'
+ let D=Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>i===j?0:99))
+ E.forEach(([i,j],k)=>{
+ if(m>>k&1){
+ D[i][j]=1
+ let x=35+115*Math.floor(i/2),y=35+90*(i%2),v=i%2!==j%2
+ let d=k===10?'M265 143 C265 198 35 198 35 143':v?'M'+x+' '+(y+16)+'v55':'M'+(x+16)+' '+y+'h81'
+ svg+='<path fill="none" stroke="'+(k===0?'#148658':k===1?'#d86a25':'#345664')+'" stroke-width="3" d="'+d+'" marker-end="url(#tip'+id+')"/>'
+ }})
+ for(let i=0;i<6;i++)svg+='<g transform="translate('+(35+115*Math.floor(i/2))+' '+(35+90*(i%2))+')"><circle r="15" fill="#e1ece9"/><text y="6" text-anchor="middle">'+i+'</text></g>'
+ for(let k=0;k<6;k++)for(let i=0;i<6;i++)for(let j=0;j<6;j++)D[i][j]=Math.min(D[i][j],D[i][k]+D[k][j])
+ let word=P.reduce((z,[j,v],k)=>z+((v&m)===v?1<<k:0),0)
+ $(id).innerHTML=svg+'</svg><b>Distance 0 → 5 &nbsp; '+(D[0][5]===99?'unreachable':D[0][5])+'</b><br>Path word <code>0x'+word.toString(16)+'</code>'
+ return [0,1,4,5].flatMap(i=>[0,1,4,5].map(j=>D[i][j])).join(',')
+}
+function draw(){let a=view('a',1127&~cut),b=view('b',1126&~cut);$('comparison').textContent=a===b?'All 16 boundary distances agree.':'Boundary distances now disagree.'}
+$('edit').onclick=()=>{cut|=2;draw()};$('backup').onclick=()=>{cut|=32;draw()};$('reset').onclick=()=>{cut=0;draw()};draw()
+</script></html>
