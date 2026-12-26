@@ -19,7 +19,7 @@ function draw(){
  const k=+$('k').value,d=$('direction').selectedIndex?-1:1,i=Math.floor(k),r=d===1?130:78,a=(d-2)*k*P,h=d*k*P,g=h-0.6*(a-h),corner=j=>point(r,(j*d-2*d)*P)
  const pivot=corner(i+1),v=[]
  for(let j=0;j<3;j++){
- let t=(j-i-1+30)%3
+ let t=((j-i-1)%3+3)%3
  v.push(t===0?pivot:add(pivot,point(r,a+2*(i+1)*P+(t===2?P:0))))
  }
  $('shape').innerHTML=poly(Array.from({length:6},(_,j)=>corner(j)),'#e5efeb','#537d75')+poly(v,'#eeb46688','#a94f20')+circle(v[0],8,'#c15521')+circle(pivot,4,'#182932')+v.map((z,j)=>'<text x="'+(z[0]+6)+'" y="'+(z[1]-7)+'" font-size="16">'+('ABC'[j])+'</text>').join('')

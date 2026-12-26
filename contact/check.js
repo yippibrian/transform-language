@@ -5,6 +5,12 @@ for(let d of [0,1]){
  nodes.direction.selectedIndex=d
  for(let k=0;k<=300;k++){
  nodes.k.value=k/10;nodes.k.oninput()
+ const raw=nodes.shape.innerHTML.match(/<polygon points="([^"]+)"/g)[1]
+ const points=raw.split('"')[1].split(' ').map(p=>p.split(',').map(Number))
+ for(let j=0;j<3;j++){
+  const [x,y]=points[j], [u,v]=points[(j+1)%3]
+  if(Math.abs(Math.hypot(x-u,y-v)-(d?78:130))>1e-7)throw Error("collapsed side at "+k)
+ }
  if(/NaN/.test(nodes.shape.innerHTML+nodes.gear.innerHTML))throw Error()
  }
  nodes.one.onclick();console.log(nodes.state.textContent)
