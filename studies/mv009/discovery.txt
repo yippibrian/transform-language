@@ -1,0 +1,44 @@
+512 literal matrix routes verified. noncommuting XY/YX 6 21
+regular control classes 3 [(0, 8), (1, 8)]
+signed control classes 6 [(0, 4), (1, 4)]
+one control classes 24 [(0, 1), (1, 1)]
+target (1, 1, 1) candidates 16 least sum then a (1, 6)
+target (5, 5, 5) candidates 4 least sum then a (1, 4)
+target (2, 3, 5) candidates 0 least sum then a None
+best least-significant first h,q,t,b indexed (3, 2, 0, 1) 2
+same residue different exit 0 6 (103, 2, 2, 1, 1) (258, 0, 0, 1, 1)
+prefix, distinct, max fibre, complement bits worst, unreachable 1 2928 10 4 4272
+prefix, distinct, max fibre, complement bits worst, unreachable 4 1080 25 5 6120
+prefix, distinct, max fibre, complement bits worst, unreachable 16 360 91 7 6840
+prefix, distinct, max fibre, complement bits worst, unreachable 64 72 308 9 7128
+hot state 240 preimages 308 cold state 0
+suffix length and exceptions 1 1
+suffix length and exceptions 2 2
+suffix length and exceptions 3 1
+suffix length and exceptions 4 4
+suffix length and exceptions 8 10
+suffix length and exceptions 16 76
+suffix length and exceptions 32 77
+suffix length and exceptions 64 308
+prefix, distinct, max fibre, complement bits worst, unreachable 128 48 505 9 7152
+fixed region frame classes 3
+fixed region frame classes 24
+fixed exceptional differences 308
+p 2 refine 1 to 2 then residue 0 exact inverse 1
+p 3 refine 1 to 3 then residue 0 exact inverse 1
+p 5 refine 1 to 5 then residue 0 exact inverse 1
+reversible controls, visible states, ambiguous visible successors 2700 300 300
+example hidden (0, 0, 0, 0) (0, 0, 0, 0) (0, 0, 3, 0)
+coupled CRT add weights [225, 100, 576]
+future visible classes 2196
+future visible classes 2496
+future visible classes 2626
+future visible classes 2676
+future visible classes 2691
+future visible classes 2694
+future visible classes 2696
+future visible classes 2696
+equivalent [(0, 0, 0, 0), (0, 0, 15, 0)] next [(0, 0, 0, 0), (0, 0, 15, 0)]
+equivalent [(0, 0, 3, 0), (0, 0, 18, 0)] next [(0, 0, 3, 0), (0, 0, 18, 0)]
+equivalent [(0, 0, 6, 0), (0, 0, 21, 0)] next [(0, 0, 6, 0), (0, 0, 21, 0)]
+equivalent [(0, 0, 9, 0), (0, 0, 24, 0)] next [(0, 0, 9, 0), (0, 0, 24, 0)]

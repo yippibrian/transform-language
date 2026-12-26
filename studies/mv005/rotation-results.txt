@@ -1,0 +1,5 @@
+q^9 pair fibers: [(1, 768), (2, 168), (8, 3)]
+reachable labels, number of admissible divisors: [(939, 10), (1038, 12), (1092, 30), (1128, 84)]
+binary width lower bound: 10
+10-bit required equalities: rank 21 free per bit 27 effective 26
+12-bit construction: distinct tags 1128

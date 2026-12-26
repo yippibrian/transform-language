@@ -1,0 +1,9 @@
+preparation us 174.167
+tag after turn, coordinates ns/item 2.50808 checksum 1426147
+tag after turn, word ns/item 0.6996 checksum 1426147
+tag after turn, table ns/item 0.254909 checksum 1426147
+coordinate pair ns/item 0.914414 checksum 702847
+word from coordinates ns/item 0.704408 checksum 702847
+prepared word ns/item 0.603875 checksum 702847
+state table ns/item 0.321507 checksum 702847
+answer table ns/item 0.230988 checksum 702847

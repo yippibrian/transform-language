@@ -1,0 +1,8 @@
+paths 16 realized 113 edge invalidation checks 49152
+path counts Counter({0: 4, 1: 4, 2: 4, 3: 4})
+cyclic example [(1127, '0x1030', (99, 3, 99, 2)), (1126, '0x1010', (99, 3, 99, 2)), (1125, '0x1020', (99, 3, 99, 2)), (1124, '0x1000', (99, 99, 99, 2))]
+index build us 4488.333 memberships 65014
+edge (0, 1) affected 128 answer changes 69 scan/index us 201.875 6.125
+edge (2, 3) affected 59 answer changes 0 scan/index us 185.209 2.834
+edge (5, 1) affected 0 answer changes 0 scan/index us 185.5 0.083
+edge (3, 5) affected 8192 answer changes 8192 scan/index us 401.542 358.084

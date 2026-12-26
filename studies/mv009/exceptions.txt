@@ -1,0 +1,6 @@
+materialize from existing tree us 605.833
+diff us 28.292 changed 308
+inverse index build us 16.625
+bit index from patch us 4.541 logical bytes 3820
+hierarchy sparse mask full inverse_with_key_and_rank ns 66.2918 18.3284 10.057 0.137486 0.455063
+sparse payload 4928 full 57600 inverse+rank 86404

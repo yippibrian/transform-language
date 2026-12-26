@@ -1,0 +1,22 @@
+ambiguities exponents 0..16 [72, 72, 72, 72, 72, 24, 24, 24, 24, 0, 0, 0, 0, 0, 0, 0, 0] best (18, 0, 9) modulus 0x70707
+residue 939 reached labels
+phase 17 reached labels
+matching 2 reached labels
+swap failure residue (0, 27) (3, 24)
+swap failure phase (0, 7) (0, 9)
+swap failure matching (0, 11) (0, 12)
+1128 one-turn and reflection cases; 108288 dihedral cases per action
+cyclic 3 4 12 ambiguous 18 rotation (6, 107) dihedral (6, 107)
+cyclic 4 6 12 ambiguous 6 rotation (6, 107) dihedral (6, 107)
+cyclic 6 8 24 ambiguous 36 rotation (10, 1911) dihedral (10, 1911)
+cyclic 6 10 30 ambiguous 60 rotation (4, 19) dihedral (8, 443)
+cyclic 8 12 24 ambiguous 12 rotation (10, 1911) dihedral (10, 1911)
+cyclic 12 16 48 ambiguous 72 rotation (18, 460551) dihedral (18, 460551)
+cyclic 4 8 8 ambiguous 0 rotation (0, 1) dihedral (0, 1)
+cyclic 2 3 6 ambiguous 3 rotation (4, 21) dihedral (4, 21)
+cyclic 2 5 10 ambiguous 10 rotation (8, 341) dihedral (8, 341)
+torus 3 4 66 axis only 48 with diagonal 66
+torus 4 4 120 axis only 84 with diagonal 120
+torus 2 3 15 axis only 12 with diagonal 15
+vertices 8 pairs 28 axes 19 with products 28
+vertices 4 pairs 6 axes 6 with products 6

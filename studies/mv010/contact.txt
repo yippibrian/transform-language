@@ -1,0 +1,7 @@
+routes 9841
+turn 1 six contacts ((0, 0), 0, 0, 0, -6, 6)
+turn -1 six contacts ((0, 0), 0, 0, 0, -18, 6)
+turn 0 six contacts ((6, 0), 0, 0, 0, -12, 6)
+fold (Fraction(1, 2), Fraction(3, 10), Fraction(2, 5)) (Fraction(1, 2), Fraction(-7, 50), Fraction(12, 25))
+nested orders ((1, 1), 0, 2) ((2, -1), 0, 2)
+fixed identity Letter(alphabet=('atom', 1), value=5) hex side 5, triangle side 2, 20-tooth index 5

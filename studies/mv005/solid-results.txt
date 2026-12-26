@@ -1,0 +1,9 @@
+name vertices proper_rotations pairs sums full rank_increment minimum_extra minimum_linear_closed_extra
+tetra 4 12 6 6 6 0 (0, 'none') (0, 'none')
+octa 6 24 15 13 15 2 (2, 'xx+yy') (2, 'xx+yy')
+cube 8 24 28 19 28 3 (3, 'xy+xz+yz') (3, 'xy+xz+yz')
+icosa 12 60 66 61 66 5 (3, 'xy+xz+yz') (5, 'xx+yy+xy+xz+yz')
+dodeca 20 60 190 151 190 5 (3, 'xy+xz+yz') (5, 'xx+yy+xy+xz+yz')
+split2 8 12 28 28 28 4 (0, 'none') (0, 'none')
+split3 8 12 28 28 28 4 (0, 'none') (0, 'none')
+split4 8 12 28 28 28 4 (0, 'none') (0, 'none')
