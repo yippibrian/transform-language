@@ -1,0 +1,19 @@
+cyclic scale involutions below 32 [(15, 4), (15, 11), (21, 8), (21, 13), (24, 5), (24, 7), (24, 17), (24, 19), (30, 11), (30, 19)]
+cube including repeats 1 None 27
+cube including repeats 2 None 36
+cube including repeats 4 15 36
+scalar plus square (1, 2, 4) states 36
+triple collision (0, 17, 36) (1, 1, 3)
+wheel 48 field 49 generator (1, 2) states 1176 sum only 49 actions 112896
+triple collision (0, 13, 41) (1, 1, 4)
+wheel 48 field 97 generator (2, 0) states 1176 sum only 97 actions 112896
+parabola 5 15 of 15
+parabola 7 28 of 28
+parabola 8 16 of 36
+parabola 15 90 of 120
+parabola 16 56 of 136
+parabola 17 153 of 153
+parabola 48 336 of 1176
+torus F7^2 784 1225
+gap-eight cycle modulo 16 indices [0, 8, 0, 8, 0, 8] multiplicities [3, 3]
+gap-eight cycle modulo 48 indices [0, 8, 16, 24, 32, 40] multiplicities [1, 1, 1, 1, 1, 1]

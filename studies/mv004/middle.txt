@@ -1,0 +1,2 @@
+12-bit pair-only XOR construction, states 1128
+failure of linear extension 65 1927 1990 579 3333 838

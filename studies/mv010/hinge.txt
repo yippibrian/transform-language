@@ -1,0 +1,2 @@
+ordered folds (Fraction(7, 10), Fraction(1, 10), Fraction(-2, 5)) (Fraction(7, 10), Fraction(19, 50), Fraction(-4, 25))
+fold triples checked 1296

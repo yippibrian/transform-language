@@ -1,0 +1,28 @@
+common subdivision 2160 shared points 12
+24 3 576 1
+24 5 576 1
+36 3 1296 1
+36 5 1296 1
+48 3 2304 1
+48 5 2304 1
+72 3 5184 1
+72 5 5184 1
+144 3 20736 1
+144 5 20736 1
+216 3 46656 1
+216 5 46656 1
+360 3 25920 5
+360 5 129600 1
+least admissible selector sizes {6: 329}
+isolated exception needs 360 in this family
+sqlite 360 3 build_ms pages_bytes sql_ns arithmetic_ns hits 72.81 2088960 1374 230 4100
+sqlite 360 5 build_ms pages_bytes sql_ns arithmetic_ns hits 72.45 2113536 811 317 4096
+24 [8, 3] [9, 16]
+36 [4, 9] [9, 28]
+48 [16, 3] [33, 16]
+72 [8, 9] [9, 64]
+144 [16, 9] [81, 64]
+216 [8, 27] [81, 136]
+360 [8, 9, 5] [225, 280, 216]
+actual single-step records b,duplicates,ambiguous without grid metadata 3 0 42300
+actual single-step records b,duplicates,ambiguous without grid metadata 5 0 0

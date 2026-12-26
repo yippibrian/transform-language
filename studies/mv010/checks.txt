@@ -1,0 +1,18 @@
+atom 5 step, scaled slope, expanded shape 5 1 (60,)
+words 2130465 2130437 2233926189602 shape (3, 2) translation subgroup sizes (4,)
+3D generated (3, 2, 3) 54
+atom 5 contexts [('step', '0x210a29'), ('scale', '0x4000000000210a29'), ('expand', '0x8000000000210a29')] [5, 1, 2165417] angle ratios 3969
+edges [(0, 2), (0, 1), (1, 3), (1, 0), (2, 4), (2, 3), (3, 5), (3, 2), (4, 0), (4, 5), (5, 1), (5, 4)]
+reach delete [13, 98, 113, 113] first split (70, 101, 0)
+reach toggle [13, 240, 786, 1008, 1024, 1024] first split (0, 1, 4)
+cross delete [21, 98, 113, 113] first split (70, 101, 0)
+cross toggle [21, 264, 786, 1008, 1024, 1024] first split (0, 1, 4)
+all delete [548, 772, 832, 832] first split (70, 103, 1)
+all toggle [548, 2244, 3520, 4032, 4096, 4096] first split (0, 1, 4)
+joined cyclic comparisons 5000
+backup witness 103 102 (0, 1) (99, 3, 99, 2) (99, 3, 99, 2) (99, 99, 99, 2)
+reach supports 113 max tags 69 toggle periods [0, 256, 1024, 1280] unused [(4, 0), (5, 1)]
+cross supports 113 max tags 49 toggle periods [0, 256, 1024, 1280] unused [(4, 0), (5, 1)]
+cross 103/102 certificates [0, 68, 70, 97] [0, 68, 70]
+all supports 832 max tags 4 toggle periods [0] unused []
+edits 1500 repair changes hidden changes parent recalculations 204 45 305

@@ -1,0 +1,4 @@
+12 initial cache us 8.33 inc direct fft cube us 19.94 13.46 26.0 19.92
+48 initial cache us 9.08 inc direct fft cube us 18.1 13.25 24.23 86.17
+192 initial cache us 24.25 inc direct fft cube us 16.19 25.21 22.31 867.06
+768 initial cache us 175.42 inc direct fft cube us 26.77 176.23 40.71 10961.48

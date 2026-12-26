@@ -1,0 +1,8 @@
+wheel 6 passed 16 minimum (ambient, bits, p, q, g) (42, 6, 7, 7, (3, 0))
+wheel 8 passed 9 minimum (ambient, bits, p, q, g) (72, 7, 3, 9, (1, 1))
+wheel 12 passed 8 minimum (ambient, bits, p, q, g) (156, 8, 13, 13, (2, 0))
+wheel 16 passed 4 minimum (ambient, bits, p, q, g) (272, 9, 17, 17, (3, 0))
+wheel 24 passed 4 minimum (ambient, bits, p, q, g) (1176, 11, 7, 49, (1, 1))
+wheel 30 passed 3 minimum (ambient, bits, p, q, g) (930, 10, 31, 31, (3, 0))
+wheel 48 passed 2 minimum (ambient, bits, p, q, g) (2352, 12, 7, 49, (1, 2))
+all 48 candidates [(2352, 12, 7, 49, (1, 2)), (4656, 13, 97, 97, (2, 0))]

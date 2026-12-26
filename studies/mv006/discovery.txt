@@ -1,0 +1,7 @@
+independent rows [(12, 0), (12, 1), (12, 2), (12, 3), (12, 4), (12, 5), (12, 6), (12, 7), (12, 8), (12, 9), (12, 10), (12, 11), (16, 0), (16, 1), (16, 2), (16, 3), (16, 4), (16, 5), (16, 6), (16, 7), (16, 8), (16, 9), (16, 10), (16, 11)]
+d, field and root, minimum whole bytes, padded bytes 12 (13, 2) 3 9
+d, field and root, minimum whole bytes, padded bytes 16 (17, 3) 3 9
+d, field and root, minimum whole bytes, padded bytes 48 (97, 2) 3 11
+d, field and root, minimum whole bytes, padded bytes 192 (193, 5) 4 14
+d, field and root, minimum whole bytes, padded bytes 768 (769, 11) 4 16
+d, field and root, minimum whole bytes, padded bytes 3072 (12289, 4) 5 19
