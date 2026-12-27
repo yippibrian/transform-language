@@ -1,0 +1,10 @@
+{
+  "affine_compositions": 2352,
+  "affine_residues_per_summary": 2,
+  "dense_compositions": 2352,
+  "dense_entries_per_composition": 22,
+  "dense_slots_per_summary": 22,
+  "direct_steps": 187264,
+  "programs": 112,
+  "queries": 2464
+}
