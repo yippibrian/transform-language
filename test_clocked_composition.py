@@ -1,6 +1,6 @@
 import unittest
 
-from clocked_composition import Segment, compile_program, workload
+from clocked_composition import Segment, compile_program, incremental_workload, workload
 
 
 class ClockedCompositionTests(unittest.TestCase):
@@ -19,6 +19,12 @@ class ClockedCompositionTests(unittest.TestCase):
         next_second = Segment(second.operator(7), 1, 1)
         self.assertNotEqual(compile_program((first, next_first), "affine")[0],
                             compile_program((second, next_second), "affine")[0])
+
+    def test_incremental_cached_reduction(self):
+        stats = incremental_workload()
+        self.assertEqual(stats["balanced_joins"], 256*7)
+        self.assertEqual(stats["flat_joins"], 256*127)
+        self.assertEqual(stats["direct_checks"], 16*22)
 
     def test_empty_and_invalid_programs(self):
         self.assertEqual(compile_program((Segment(0, 1, 0),), "affine")[0], (1, 0))

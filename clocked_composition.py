@@ -30,16 +30,20 @@ def direct(value, program):
     return value
 
 
+def compose_affine(first, second):
+    """Return second-after-first in zero-based coordinates."""
+    a, b = first
+    c, d = second
+    return c*a % SIZE, (c*b+d) % SIZE
+
+
 def compile_program(program, kind):
     """Build a summary in a specified finite monoid and count compositions."""
     if kind == "affine":
         identity = (1, 0)
         generators = tuple((7, 6-p) for p in range(PERIOD))
 
-        def compose(first, second):
-            a, b = first
-            c, d = second
-            return c*a % SIZE, (c*b+d) % SIZE
+        compose = compose_affine
 
     elif kind == "dense":
         identity = tuple(range(SIZE))
@@ -116,5 +120,47 @@ def workload():
                 dense_slots_per_summary=SIZE, affine_residues_per_summary=2)
 
 
+def incremental_workload():
+    """Compare a segment tree with a flat fold over the same cached leaves."""
+    size = 128
+    edits = 256
+    segments = [Segment(i % 7, (-1 if i % 2 else 1), 7 + i % 11)
+                for i in range(size)]
+    tree = [(1, 0)] * size + [compile_program((s,), "affine")[0] for s in segments]
+    for node in range(size-1, 0, -1):
+        tree[node] = compose_affine(tree[2*node], tree[2*node+1])
+
+    tree_joins = 0
+    flat_joins = 0
+    direct_checks = 0
+    for edit in range(edits):
+        position = (17*edit + edit//size) % size
+        previous = segments[position]
+        changed = Segment((previous.phase+1) % 7, -previous.direction, previous.length)
+        segments[position] = changed
+        node = size + position
+        tree[node] = compile_program((changed,), "affine")[0]
+        while node > 1:
+            node //= 2
+            tree[node] = compose_affine(tree[2*node], tree[2*node+1])
+            tree_joins += 1
+        expected = tree[size]
+        for leaf in tree[size+1:]:
+            expected = compose_affine(expected, leaf)
+            flat_joins += 1
+        if expected != tree[1]:
+            raise AssertionError((edit, expected, tree[1]))
+        if edit % 16 == 0:
+            for value in range(SIZE):
+                if direct(value, segments) != apply_summary(tree[1], value, "affine"):
+                    raise AssertionError((edit, value))
+                direct_checks += 1
+
+    return dict(segments=size, edits=edits, balanced_initial_joins=size-1,
+                balanced_joins=tree_joins, flat_joins=flat_joins,
+                balanced_additional_cached_summaries=size-1, direct_checks=direct_checks)
+
+
 if __name__ == "__main__":
-    print(json.dumps(workload(), indent=2, sort_keys=True))
+    print(json.dumps({"fixed": workload(), "incremental": incremental_workload()},
+                     indent=2, sort_keys=True))
