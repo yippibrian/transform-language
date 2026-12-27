@@ -1,0 +1,15 @@
+{
+  "dense_states_per_summary": 616,
+  "phase_rows_per_summary": 28,
+  "point_repair": {
+    "cached_internal_summaries": 127,
+    "direct_checkpoint_queries": 672,
+    "edits": 256,
+    "edits_changing_terminal_selector_at_anchor": 235,
+    "flat_joins": 32512,
+    "segments": 128,
+    "tree_initial_joins": 127,
+    "tree_joins": 1792
+  },
+  "static_state_queries": 14784
+}
