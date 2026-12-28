@@ -21,3 +21,25 @@ def closure(a, b, mode="join"):
             if r[i] & (1 << k):
                 r[i] |= r[k]
     return CODE[canonical([r[0], r[1], r[ports[2]], r[ports[3]]])]
+
+
+class PlanarBitRows:
+    """Wide counterpart of closure(): precompute masks, close via bit operations."""
+    def __init__(self, algebra):
+        self.algebra = algebra
+        self.w = w = algebra.width
+        self.left = tuple(rows(word,range(2*w)) for word in algebra.words)
+        self.right = tuple(rows(word,range(w,3*w)) for word in algebra.words)
+
+    def join(self, a, b):
+        p,w = self.algebra,self.w
+        a,b = p.validate(a),p.validate(b)
+        r = [*self.left[a], *(1<<i for i in range(2*w,3*w))]
+        for i,bits in enumerate(self.right[b],w):
+            r[i] |= bits
+        for k in range(3*w):
+            mask = 1<<k
+            for i in range(3*w):
+                if r[i] & mask:
+                    r[i] |= r[k]
+        return p.code[canonical(r[i] for i in p._outer)]

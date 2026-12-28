@@ -86,3 +86,42 @@ class Panels(unittest.TestCase):
         self.assertRaises(ValueError, edit, db, 0, [(-1, 2)])
         self.assertEqual(query(db), (0, (0, 1, 0, 1)))
         self.assertEqual(audit(db), [])
+
+
+class WidePlanarPanels(unittest.TestCase):
+    def test_alphabets_and_independent_join(self):
+        from itertools import product
+        from panels import PlanarBoundary
+        from bitrows import PlanarBitRows
+        from reference import planar_join
+        rng = random.Random(613)
+        for width,count in ((2,14),(3,132),(4,1430)):
+            p = PlanarBoundary(width)
+            bits = PlanarBitRows(p)
+            self.assertEqual(p.count,count)
+            for a in range(count):
+                self.assertEqual(p.direct(a,p.identity),a)
+                self.assertEqual(p.direct(p.identity,a),a)
+            pairs = (product(range(count),repeat=2) if width <= 3 else
+                     [(rng.randrange(count),rng.randrange(count)) for _ in range(4096)])
+            for a,b in pairs:
+                c = p.direct(a,b)
+                self.assertEqual(p.words[c],planar_join(p.words[a],p.words[b]))
+                self.assertEqual(c,bits.join(a,b))
+            for _ in range(1024):
+                a,b,c = (rng.randrange(count) for _ in range(3))
+                self.assertEqual(p.direct(p.direct(a,b),c),p.direct(a,p.direct(b,c)))
+            self.assertEqual(len(p.grid_generators()),1<<(3*width-2))
+            for bad in (-1,count,True):
+                with self.assertRaises(ValueError):
+                    p.direct(bad,p.identity)
+
+    def test_compact_lookup_and_legacy_four_ports(self):
+        from panels import PlanarBoundary, CODE, combine
+        p = PlanarBoundary(2)
+        table = p.table()
+        self.assertEqual(len(table),196)
+        for a in range(p.count):
+            for b in range(p.count):
+                expect = WORDS[combine(CODE[p.words[a]],CODE[p.words[b]])]
+                self.assertEqual(p.words[p.lookup(table,a,b)],expect)
