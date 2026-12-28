@@ -70,3 +70,131 @@ Run python3 -m unittest contact.test_first_word from the repository root. Compar
 The [Dee source study](https://github.com/yippibrian/reasoning-bundle-dee/blob/704915ac3553c9236b055a8f28c224dfe538fe9b/docs/monas/README.md) owns the printed readings and geometric replay. [Transform Language](https://github.com/yippibrian/transform-language/blob/1b8c5558575eb3a5c7e4f336cbf970a05ecbe047/REPRESENTATION.md) owns the modern correction example.
 
 Integrated manuscripts include [History 04-04](https://github.com/yippibrian/history/blob/3766702e4914022a9f26089bd9987f561a53f639/04-machines-and-procedures/04-04-john-dee/04-04-john-dee.tex) and [Reconstruction 01-07](https://github.com/yippibrian/reconstructibility-under-projection/blob/71869a86b154d30bfdff097f1d06ac1dc1fd5a4e/01-reconstruction/07-emergent/01-07-emergent.tex).
+
+## Width-three distance sufficiency (Phase C, provisional proof)
+
+The [width-two note and width-three counterexample](https://github.com/yippibrian/reasoning-bundle-reasoning/blob/3dabcf377d7eb4041fcbf7b7e46db43014225605/research/join-only-cross-port-distance/JOIN-ONLY-CROSS-PORT-DISTANCE.md)
+fix the contract: fresh undirected finite panels, nonnegative edge costs,
+three ordered ports on each side, serial aligned join, arbitrary constant
+panels and one exact outer left-to-right distance. Unreachable means
+infinity. No overlay, deletion, witness recovery or planarity restriction.
+A chain with one hole is equivalent to left context, hole, right context;
+at an exposed end use a zero-cost identity panel. Directed reverse
+distances and directed zero arcs require a different profile.
+
+### Exact contextual classes by zero-cost probes
+
+For each of the five partitions P of the three left ports and each of
+the five partitions Q of the three right ports, add zero-cost edges
+connecting ports within each block, and read the cross distances. One
+representative per block suffices: there are 3+2+2+2+1=10 blocks across
+the five choices per side, giving 100 ordered block-pair measurements.
+Call their ordered vector F(A). This is not a claim that 100 stored
+numbers are minimal or that the probes are independent.
+
+**Necessity.** Every measurement is attainable by a constant left
+panel with a selector from the designated outer source to the selected
+left block, zero edges on the seam realizing P, and a constant right
+panel with the analogous selector and Q. Unit selector edges add exactly
+two to the distance (and preserve infinity). Thus any unequal F values
+have a legal distinguishing context.
+
+**Sufficiency.** Replace the actual context on each side by its exact
+terminal-distance graph on the adjacent three seam ports and the
+specified outer source or target. This replacement is exact: paths
+decompose into within-panel segments, and replacing any segment by a
+shortest path gives a walk of no greater cost. Conversely each summary
+edge lifts to a path. Unused outer ports can be internal to those paths.
+All edge costs are nonnegative.
+
+Write l_i, r_j for the source and target selector distances, and
+w_L, w_R for the two seam weight matrices. For a partition P define
+c_L(P) as the minimum sum of a subset of the three possible left seam
+edges whose connected-component partition is P (infinity if no finite
+subset); define c_R analogously. Let F(P,Q,i,j) be the read for the
+corresponding blocks. Then the outer distance equals
+
+```text
+min over P,Q and blocks I in P, J in Q:
+  F(P,Q,I,J) + c_L(P) + c_R(Q)
+             + min_{i in I} l_i + min_{j in J} r_j.
+```
+
+To see one inequality, take a shortest simple path in the weighted
+context graph if one exists. Collect the exterior seam edges it uses
+and their induced partitions P,Q. Their total costs bound c_L,c_R;
+zeroing those edges can only decrease the middle-path cost. The
+minimum formula is therefore no greater than the actual distance.
+For the opposite inequality, select finite edge subsets attaining
+c_L,c_R and endpoints attaining the two selector minima. With those
+subsets made free, the middle distance is exactly F: their zero
+connectivity is equivalent to the partition's zero clique edges.
+Take a shortest simple path in that zero-weight graph, using only
+the selected exterior edges (not the artificial clique edges).
+Restore their actual weights; each selected edge is traversed at
+most once, so the cost of the resulting walk including selectors
+is at most the formula term. Thus the actual distance is at most
+every finite term. These two inequalities also handle infinity.
+With nonnegative real weights, a minimum simple path exists whenever
+a finite path exists in the finite graph. The executable model uses
+exact integers and rational weights plus infinity.
+
+Consequently equality of F is **exactly** equivalence under every
+declared join-only context for the fixed cross query. This proves the
+coarsest contextual equivalence relation, not minimum physical storage.
+It induces an associative quotient operation, by substituting equal
+tiles one at a time in every context; no efficient profile-only join
+algorithm is claimed. Evaluating a hole in known weighted exterior
+contexts is implemented by distance_summary.observed_distance.
+
+### Width-three consequences and constructive checks
+
+* Cross-only is insufficient: the inherited 5-versus-infinity example
+  has a distinguishing zero-probe: connect left ports 1 and 2 at
+  zero cost, select left 0 and right 0, and leave the right seam discrete;
+  the readings are 2 and infinity. Its original weighted continuation
+  is reproduced exactly.
+* The full metric is strictly more informative than required, even
+  for connected tiles: put weight one on all nine cross edges.
+  Adding a unit same-side edge changes a distance from two to one
+  but every zero-probe cross distance stays one. Every crossing
+  path must use a cross edge costing at least one. Hence the two
+  distinct full metrics cannot be distinguished by the fixed query
+  in any allowed context.
+* Boolean special case: among all 203 unrestricted six-port
+  partitions (zero distance within blocks, infinity between them),
+  there are 128 distinct raw cross blocks and **179 exact contextual
+  classes**. Exactly the 25 partitions having no left-right
+  connection collapse into one class; the remaining 178 each stand
+  alone. Explanation: when any cross connection exists, cross rows
+  determine the connectivity of all left vertices that connect to
+  the right, and analogously on the right. To test a pair of left
+  vertices neither of which crosses, zero-connect the second to
+  a third left vertex with a cross connection, select the first
+  as source and that cross component's right port as target.
+  The result is finite iff the original pair is connected.
+  Reflect on the right. A tile with no through connection cannot be crossed by any serial
+  context.
+  This uses arbitrary (not geometrically noncrossing) partitions
+  and contexts. Both 179 and 203 require eight bits for arbitrary
+  dense ranks, so the reduction proves no bit or runtime saving.
+* The existing finite checker independently obtains the 179-class
+  quotient over both argument positions and confirms that the
+  profiles define a congruence. Weighted checks compare 1,440
+  exact outer-query values on 160 seeded three-panel graphs with
+  independent Dijkstra on explicit separate seam vertices.
+  Regression covers the original witness, strict weighted quotient,
+  invalid weights and integers larger than floating point range.
+
+Run `python3 -m unittest test_diagnostic_partitions.WidthThreeDistance`.
+The proof is constructive and independent of finite test coverage;
+external theorem and precedence review remain open. Terminal-distance
+preservation has substantial antecedents (e.g. Krauthgamer, Nguyen
+and Zondiner, [Preserving terminal distances using minors](https://www.wisdom.weizmann.ac.il/~robi/papers/KNZ-DPminor-SIDMA14.pdf)).
+That literature concerns preservation of all terminal distances by
+a smaller graph, whereas the contract here is equivalence for a
+specific cross observation under serial contexts. This initial
+comparison is not a priority claim. The Reasoning Research owner
+should review the exact characterization before canonical promotion.
+No manuscripts or performance receipts are modified. D–F remain
+deferred.

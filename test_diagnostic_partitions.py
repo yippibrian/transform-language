@@ -272,3 +272,136 @@ class FiniteContracts(unittest.TestCase):
             bad = c.check_projection(lambda x: x == 2)
             self.assertEqual(bad.word,witness.word)
             self.assertEqual(c.quotient()[2][-1],3)
+
+
+class WidthThreeDistance(unittest.TestCase):
+    def test_cross_only_failure_and_strict_quotient(self):
+        from distance_summary import profile, weight_matrix, closure, observed_distance
+        from math import inf
+        a = weight_matrix(6,[(0,1,1),(2,3,1)])
+        b = weight_matrix(6,[(2,3,1)])
+        def cross(m):
+            m = closure(m)
+            return tuple(m[i][j] for i in range(3) for j in range(3,6))
+        self.assertEqual(cross(a),cross(b))
+        left = weight_matrix(3,[(1,2,1)])
+        right = weight_matrix(3,[])
+        self.assertEqual(observed_distance(profile(a),left,right,(1,inf,inf),(1,inf,inf)),5)
+        self.assertEqual(observed_distance(profile(b),left,right,(1,inf,inf),(1,inf,inf)),inf)
+        # Connected, finite example: cross edges all one, same-side distances
+        # change, but every zero-probe observation is one.
+        edges = [(i,j,1) for i in range(3) for j in range(3,6)]
+        a = weight_matrix(6,edges+[(0,1,1)])
+        b = weight_matrix(6,edges)
+        self.assertNotEqual(closure(a),closure(b))
+        self.assertEqual(profile(a),profile(b))
+        self.assertEqual(profile(a),(1,)*100)
+
+    def test_weighted_exterior_against_graph_oracle(self):
+        from distance_summary import profile, weight_matrix, observed_distance
+        from fractions import Fraction
+        from itertools import combinations
+        from math import inf
+        import random
+        import heapq
+        rng = random.Random(617)
+        weights = (0,1,2,5,Fraction(3,2),inf)
+        def edges(n):
+            return [(i,j,rng.choice(weights)) for i,j in combinations(range(n),2)]
+        # Independent heap shortest path on actual 3-panel graphs, with
+        # separate seam nodes and explicit zero-cost joins.
+        for _ in range(160):
+            l,a,r = edges(6),edges(6),edges(6)
+            adj = [[] for _ in range(18)]
+            def edge(i,j,w):
+                if w!=inf:
+                    adj[i].append((j,w))
+                    adj[j].append((i,w))
+            for base,es in ((0,l),(6,a),(12,r)):
+                for i,j,w in es:
+                    edge(base+i,base+j,w)
+            for base in (0,6):
+                for i in range(3):
+                    edge(base+3+i,base+6+i,0)
+
+            def shortest(s):
+                d = [inf]*18
+                d[s] = 0
+                queue = [(0,s)]
+                while queue:
+                    cost,i = heapq.heappop(queue)
+                    if cost!=d[i]:
+                        continue
+                    for j,w in adj[i]:
+                        if cost+w<d[j]:
+                            d[j] = cost+w
+                            heapq.heappush(queue,(d[j],j))
+                return d
+
+            # Exterior panels may route via their unused outer ports;
+            # independently calculate each panel's closed metric.
+            def panel_metric(es):
+                d = [list(row) for row in weight_matrix(6,es)]
+                for k in range(6):
+                    for i in range(6):
+                        for j in range(6):
+                            d[i][j] = min(d[i][j],d[i][k]+d[k][j])
+                return d
+            L,R = panel_metric(l),panel_metric(r)
+            left = [row[3:] for row in L[3:]]
+            right = [row[:3] for row in R[:3]]
+            sig = profile(weight_matrix(6,a))
+            for i in range(3):
+                d = shortest(i)
+                for j in range(3):
+                    result = observed_distance(sig,left,right,L[i][3:],
+                                               tuple(R[k][3+j] for k in range(3)))
+                    self.assertEqual(result,d[15+j])
+
+    def test_boolean_profile_matches_full_context_quotient(self):
+        from distance_summary import profile, weight_matrix
+        from diagnostic_partitions import FiniteContract
+        from panels import canonical
+        from itertools import product, combinations
+        from math import inf
+        # All 203 unrestricted six-port partitions. Join by explicit
+        # connectivity; no planar restriction or sample pruning.
+        states = sorted({canonical(row) for row in product(range(6),repeat=6)})
+        self.assertEqual(len(states),203)
+        def join(a,b):
+            labels = list(range(9))
+            for off,w in ((0,a),(3,b)):
+                for i,v in enumerate(w):
+                    x,y = labels[off+i],labels[off+w.index(v)]
+                    labels = [x if z==y else z for z in labels]
+            return canonical(labels[:3]+labels[6:])
+        def read(w):
+            return w[0]==w[3]
+        sigs = {w:profile(weight_matrix(6,[(i,j,0) for i,j in combinations(range(6),2)
+                                           if w[i]==w[j]])) for w in states}
+        contract = FiniteContract(states,{},read,binary={"join":join})
+        labels,_,_ = contract.quotient()
+        self.assertIsNone(contract.check_projection(sigs.__getitem__))
+        self.assertEqual(len(set(sigs.values())),len(set(labels.values())))
+        self.assertEqual(len(set(sigs.values())),179)
+        cross = {w:tuple(w[i]==w[j] for i in range(3) for j in range(3,6))
+                 for w in states}
+        self.assertEqual(len(set(cross.values())),128)
+        no_cross = [w for w in states if not any(cross[w])]
+        self.assertEqual(len(no_cross),25)
+        self.assertEqual(len({sigs[w] for w in no_cross}),1)
+        self.assertEqual(len({sigs[w] for w in states if any(cross[w])}),178)
+
+    def test_exact_large_weights_and_input_validation(self):
+        from distance_summary import profile, weight_matrix, observed_distance
+        from fractions import Fraction
+        from math import inf
+        huge = 10**400
+        sig = profile(weight_matrix(6,[(0,3,huge)]))
+        empty = weight_matrix(3,[])
+        self.assertEqual(observed_distance(sig,empty,empty,
+                                           (Fraction(1,2),inf,inf),(1,inf,inf)),
+                         huge+Fraction(3,2))
+        for bad in (-1,1.5,float("nan")):
+            with self.assertRaises(ValueError):
+                weight_matrix(6,[(0,3,bad)])
