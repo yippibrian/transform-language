@@ -1,0 +1,21 @@
+{
+  "fixed": {
+    "affine_compositions": 2352,
+    "affine_residues_per_summary": 2,
+    "dense_compositions": 2352,
+    "dense_entries_per_composition": 22,
+    "dense_slots_per_summary": 22,
+    "direct_steps": 187264,
+    "programs": 112,
+    "queries": 2464
+  },
+  "incremental": {
+    "balanced_additional_cached_summaries": 127,
+    "balanced_initial_joins": 127,
+    "balanced_joins": 1792,
+    "direct_checks": 352,
+    "edits": 256,
+    "flat_joins": 32512,
+    "segments": 128
+  }
+}
