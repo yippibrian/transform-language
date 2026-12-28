@@ -147,3 +147,5 @@ The coordinate study addresses parts of questions 2–5. Experiment 002 records 
 ## Research source archive
 
 See the [source gallery](history/README.md) for Fold–Spin, numerical alphabets, indexing and panel prototypes. These snapshots are separate from the experiments above.
+
+[Run the sustained frame and diagnostic workload](SUSTAINED.md) to inspect discovery, repair, return and conventional comparisons.
