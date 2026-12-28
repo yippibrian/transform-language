@@ -62,3 +62,11 @@ For example, the [panel companion](https://github.com/yippibrian/reasoning-bundl
 ## Clocked finite composition
 
 The [clocked study](CLOCKED-COMPOSITION.md) compares direct replay, compiled dense maps, and compiled affine maps for runs with explicit phase and direction changes. It includes a continuation counterexample for equal endpoint summaries.
+
+## Selective repair after rearrangement
+
+Run python3 -m unittest contact.test_first_word from the repository root. Compare the two ordered repairs before asking for a sum. The locator proof treats an operation on a known inventory. It provides no measured savings or evidence about historical operators.
+
+The [Dee source study](https://github.com/yippibrian/reasoning-bundle-dee/blob/704915ac3553c9236b055a8f28c224dfe538fe9b/docs/monas/README.md) owns the printed readings and geometric replay. [Transform Language](https://github.com/yippibrian/transform-language/blob/1b8c5558575eb3a5c7e4f336cbf970a05ecbe047/REPRESENTATION.md) owns the modern correction example.
+
+Manuscripts under review include [History 04-04](https://github.com/yippibrian/history/blob/a56061a7e81959860a49569b2e794d3966da2abb/04-machines-and-procedures/04-04-john-dee/04-04-john-dee.tex) and [Reconstruction 01-07](https://github.com/yippibrian/reconstructibility-under-projection/blob/7450eb1041f8f0ec521f2bb96aa9be2c0c3b04aa/01-reconstruction/07-emergent/01-07-emergent.tex).
