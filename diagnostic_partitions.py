@@ -1,7 +1,7 @@
-"""Finite deterministic Moore observations, complete action table, unit action costs."""
+"""Finite deterministic contracts: refinement, sufficiency and distinguishing words."""
 from collections import deque
+from dataclasses import dataclass
 from itertools import product
-from frame_selector import replay
 
 
 def partition(states, actions, read):
@@ -51,9 +51,161 @@ def distinguish(x, y, actions, read):
     return None
 
 
+
+class _Undefined:
+    def __repr__(self):
+        return "UNDEFINED"
+
+
+UNDEFINED = _Undefined()
+
+
+@dataclass(frozen=True)
+class Counterexample:
+    """Initial pair, continuation, differing outcomes and violated requirement."""
+    left: object
+    right: object
+    word: tuple
+    outcomes: tuple
+    kind: str
+
+
+class FiniteContract:
+    """Explicit finite deterministic, single-sorted model.
+
+    Operations return a member of states or UNDEFINED (not an exception).
+    Observations and proposed projections must return hashable values.
+    Binary operations generate all constant contexts in both argument positions.
+    No inference about operations outside the supplied model is made.
+    """
+    def __init__(self, states, actions, read, *, binary=None):
+        self.states = tuple(states)
+        universe = set(self.states)
+        if not universe or len(universe) != len(self.states) or UNDEFINED in universe:
+            raise ValueError("expected nonempty distinct states without UNDEFINED")
+        operations = dict(actions)
+        for name, operation in (binary or {}).items():
+            for constant in self.states:
+                for side in ("left", "right"):
+                    key = ("binary", name, side, constant)
+                    if key in operations:
+                        raise ValueError("duplicate generated action name")
+                    if side == "left":
+                        operations[key] = lambda x, f=operation, c=constant: f(x, c)
+                    else:
+                        operations[key] = lambda x, f=operation, c=constant: f(c, x)
+        self._reads = {x: read(x) for x in self.states}
+        for observation in self._reads.values():
+            if observation is UNDEFINED:
+                raise ValueError("UNDEFINED is reserved for operation failure")
+            hash(observation)
+        self.transitions = {}
+        partial = False
+        for name, operation in operations.items():
+            table = {}
+            for x in self.states:
+                y = operation(x)
+                if y is UNDEFINED:
+                    partial = True
+                elif y not in universe:
+                    raise ValueError(f"operation {name!r} escapes state space at {x!r}")
+                table[x] = y
+            self.transitions[name] = table
+        self._domain = self.states + ((UNDEFINED,) if partial else ())
+        if partial:
+            for table in self.transitions.values():
+                table[UNDEFINED] = UNDEFINED
+        self._actions = {name: table.__getitem__ for name, table in self.transitions.items()}
+
+    def _observe(self, x):
+        # Tag the failure observation so no supplied read can accidentally equal it.
+        return (False,) if x is UNDEFINED else (True, self._reads[x])
+
+    def quotient(self):
+        """Coarsest observational congruence; failure is not counted as a state."""
+        labels, laws, history = partition(self._domain, self._actions, self._observe)
+        if UNDEFINED in labels:
+            failed = labels.pop(UNDEFINED)
+            history = [n - 1 for n in history]
+            for law in laws.values():
+                del law[failed]
+                for key, dest in law.items():
+                    if dest == failed:
+                        law[key] = UNDEFINED
+        return labels, laws, history
+
+    def _outcomes(self, left, right, word):
+        for action in word:
+            table = self.transitions[action]
+            left, right = table[left], table[right]
+        return tuple(UNDEFINED if x is UNDEFINED else self._reads[x]
+                     for x in (left, right))
+
+    def distinguish(self, left, right):
+        """Shortest unit-cost distinguishing word for this pair, or None."""
+        if left not in self._reads or right not in self._reads:
+            raise ValueError("initial state outside model")
+        word = distinguish(left, right, self._actions, self._observe)
+        if word is None:
+            return None
+        outcomes = self._outcomes(left, right, word)
+        kind = "definedness" if any(y is UNDEFINED for y in outcomes) else "observation"
+        return Counterexample(left, right, word, outcomes, kind)
+
+    def _fibers(self, project):
+        values = {x: project(x) for x in self.states}
+        groups = {}
+        for x, value in values.items():
+            groups.setdefault(value, []).append(x)
+        return values, groups
+
+    def check_observations(self, project):
+        """Does the projection determine all future observations?
+
+        It need not itself support deterministic projected transitions.
+        Return None on success; otherwise a shortest witness for an offending pair.
+        """
+        _, groups = self._fibers(project)
+        labels, _, _ = self.quotient()
+        for group in groups.values():
+            first = group[0]
+            for other in group[1:]:
+                if labels[first] != labels[other]:
+                    return self.distinguish(first, other)
+        return None
+
+    def check_projection(self, project):
+        """Does the projection support exact operations and current observations?
+
+        Unlike observation-only sufficiency, this requires a congruence on the
+        proposed fibers themselves, including identical operation definedness.
+        """
+        values, groups = self._fibers(project)
+        for group in groups.values():
+            first = group[0]
+            for other in group[1:]:
+                if self._reads[first] != self._reads[other]:
+                    return Counterexample(first, other, (),
+                                          (self._reads[first], self._reads[other]),
+                                          "observation")
+                for name, table in self.transitions.items():
+                    a, b = table[first], table[other]
+                    if (a is UNDEFINED) != (b is UNDEFINED):
+                        return Counterexample(first, other, (name,),
+                                              self._outcomes(first, other, (name,)),
+                                              "definedness")
+                    if a is not UNDEFINED and values[a] != values[b]:
+                        return Counterexample(first, other, (name,),
+                                              (values[a], values[b]), "projection")
+        return None
+
+
 def role_probe(visible, size, restricted):
     """Choose a nonzero middle shift and its inverse from observable membership."""
-    if len(set(visible)) != 3 or any(not 0 <= i < size for i in visible):
+    visible = tuple(visible)
+    if (type(size) is not int or size < 3 or len(visible) != 3
+            or any(type(i) is not int or not 0 <= i < size for i in visible)
+            or len(set(visible)) != 3):
         raise ValueError("three distinct ring addresses required")
     a, b, c = sorted(visible)
     initial = [(a,b,c), (b,c,a), (c,a,b)]
@@ -73,6 +225,8 @@ def role_probe(visible, size, restricted):
 
 
 def frames(threshold=False):
+    from frame_selector import replay
+
     states = tuple(product(range(7), range(4), range(22), range(4)))
     actions = {c: (lambda x, c=c: replay([c], x)) for c in [(1,0),(2,1)]}
     def read(state):
