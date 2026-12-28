@@ -203,3 +203,72 @@ class FiniteContracts(unittest.TestCase):
             expect = tuple(min(3,*(a[i][k]+b[k-2][j] for k in (2,3)))
                            for i in (0,1) for j in (2,3))
             self.assertEqual(cross(c),expect)
+
+    def test_boundary_partition_against_pair_marking_oracle(self):
+        """Independent explicit graph operations and pair-table marking."""
+        from itertools import product
+        from panels import WORDS, CODE, combine
+        from reference import expand
+        from diagnostic_partitions import FiniteContract
+
+        def edges(word):
+            return [(i,j) for i,j in combinations(range(4),2)
+                    if word[i] == word[j]]
+
+        def read(i):
+            a,b,c,d = WORDS[i]
+            return a == c and b == d
+
+        states = tuple(range(15))
+        for modes in (("join",), ("join","overlay")):
+            tables = {m: {(a,b): CODE[expand(
+                [edges(WORDS[a]), edges(WORDS[b])], [m])]
+                for a,b in product(states, repeat=2)} for m in modes}
+            operations = {m: lambda a,b,m=m: combine(a,b,m) for m in modes}
+            contract = FiniteContract(states, {}, read, binary=operations)
+            labels, _, _ = contract.quotient()
+            pairs = tuple(product(states, repeat=2))
+            marked = {p: 0 for p in pairs if read(p[0]) != read(p[1])}
+            depth = 0
+            while True:
+                more = {}
+                for a,b in pairs:
+                    if (a,b) in marked:
+                        continue
+                    if any((t[a,c],t[b,c]) in marked or
+                           (t[c,a],t[c,b]) in marked
+                           for t in tables.values() for c in states):
+                        more[a,b] = depth+1
+                if not more:
+                    break
+                depth += 1
+                marked.update(more)
+            for a,b in pairs:
+                with self.subTest(modes=modes, pair=(a,b)):
+                    witness = contract.distinguish(a,b)
+                    self.assertEqual(labels[a] != labels[b], (a,b) in marked)
+                    if (a,b) not in marked:
+                        self.assertIsNone(witness)
+                    else:
+                        self.assertEqual(len(witness.word), marked[a,b])
+                        for _,m,side,c in witness.word:
+                            table = tables[m]
+                            a,b = ((table[a,c],table[b,c]) if side == "left"
+                                   else (table[c,a],table[c,b]))
+                        self.assertNotEqual(read(a),read(b))
+
+    def test_partial_binary_both_argument_positions(self):
+        from diagnostic_partitions import FiniteContract, UNDEFINED
+        for side in ("left","right"):
+            def op(a,b):
+                if side == "right":
+                    a,b = b,a
+                return UNDEFINED if (a,b) == (0,2) else 1
+            c = FiniteContract(range(3), {}, lambda x: False, binary={"partial": op})
+            witness = c.distinguish(0,1)
+            self.assertEqual(witness.kind,"definedness")
+            self.assertEqual(witness.word,(("binary","partial",side,2),))
+            self.assertEqual(witness.outcomes,(UNDEFINED,False))
+            bad = c.check_projection(lambda x: x == 2)
+            self.assertEqual(bad.word,witness.word)
+            self.assertEqual(c.quotient()[2][-1],3)
