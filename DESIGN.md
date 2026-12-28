@@ -1,5 +1,7 @@
 # How much of the computation can a word carry?
 
+[First word and comparison criteria](REPRESENTATION.md)
+
 Consider a triangle moving around a hexagon. Six contacts bring it back to its start. A marked triangle inside has turned once clockwise. Outside it has turned three times clockwise. The endpoint and final orientation alone conceal this difference. If the question includes accumulated spin, the representation must preserve a lifted angle. If the question concerns only which side touches next, the contact count modulo three suffices.
 
 ## Design principles

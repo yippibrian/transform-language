@@ -5,13 +5,15 @@ body{max-width:870px;margin:auto;padding:3vw;background:#f8f5eb;color:#183c43;fo
 <small>CONTACT GEOMETRY / MV010</small>
 <h1>When does the machine come home?</h1>
 <select id="direction" aria-label="Direction"><option>Inside a hexagon</option><option>Outside a hexagon</option></select>
-<button id="play">Play</button><button id="one">6 contacts</button><button id="all">30 contacts</button><button id="zero">Reset</button>
+<button id="play">Play</button><button id="three">3 contacts</button><button id="five">5 contacts</button><button id="one">6 contacts</button><button id="all">30 contacts</button><button id="zero">Reset</button>
 <section><article><h2>Rolling triangle</h2><svg viewBox="-180 -180 360 360" id="shape" role="img" aria-label="Triangle pivoting around successive hexagon corners"></svg>
 <p>Orange marks permanent vertex A. The black dot is the pivot. Each triangular side has the same length as a hexagon edge.</p></article>
 <article><h2>Turning carrier</h2><svg viewBox="-180 -180 360 360" id="gear" role="img" aria-label="Marked pitch circles on an orbiting carrier"></svg>
 <p>12 and 20 teeth, drawn as pitch circles with ticks. The central driver follows the triangle. The carrier follows the change of edge heading.</p></article></section>
 <label>Contact progress <input type="range" id="k" min="0" step=".01" max="30" value="0"></label>
 <output id="state" aria-live="polite"></output>
+<article><strong id="word"></strong><div id="observations"></div>
+<p>Try 3 for the original side, 5 for the count letter, 6 for the starting edge and 30 for all marks. A matching display cannot tell reset from five laps. The slider supplies the elapsed steps.</p></article>
 <p>The diagrams share rotations. The gear train is an ideal coupling drawn separately from the rolling surface. The marks identify individual teeth.</p>
 <script>
 const $=x=>document.getElementById(x),P=Math.PI/3,point=(r,t)=>[r*Math.cos(t),-r*Math.sin(t)],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],circle=(a,r,c)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+c+'"/>',line=(a,b,c,w)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'"/>',poly=(v,f,c)=>'<polygon points="'+v.join(' ')+'" fill="'+f+'" stroke="'+c+'" stroke-width="2"/>'
@@ -32,11 +34,16 @@ function draw(){
  $('gear').innerHTML=line(o,b,'#476e68',8)+disc(o,a,12,'#f4d8a3')+disc(b,g,20,'#b0d8d1')+circle(point(36,h),3,'#183c43')
  const phase=Math.round(((g/(6*P)%1)+1)%1*10000)%10000/100
  $('state').textContent=k.toFixed(2)+' contacts · triangle '+(a/(6*P)).toFixed(2)+' turns · marked follower '+phase+'% of a turn from home'
+ const heading=(d*i%6+6)%6, tick=(5*heading+6*i)%30
+ $('word').textContent=Number.isInteger(k)?'Word '+ 'ABCDEF'[heading]+'pqrst'[i%5]+' · gear '+tick+'/30':'Between contacts'
+ $('observations').textContent=Number.isInteger(k)?
+ 'Track vertex '+i%6+' · heading '+heading+'/6 from start · active side '+['AB','BC','CA'][i%3]:
+ 'The letters describe completed steps. Follow the black pivot during a turn.'
 }
 let timer=null
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
 function set(k){$('k').value=k;draw()}
 $('play').onclick=()=>{if(timer){stop();return}if(+$('k').value>=30)set(0);$('play').textContent='Pause';timer=setInterval(()=>{set(Math.min(30,+$('k').value+.04));if(+$('k').value>=30)stop()},30)}
-for(let [id,n] of [['one',6],['all',30],['zero',0]])$(id).onclick=()=>{stop();set(n)}
+for(let [id,n] of [['three',3],['five',5],['one',6],['all',30],['zero',0]])$(id).onclick=()=>{stop();set(n)}
 $('direction').onchange=draw;$('k').oninput=()=>{stop();draw()};draw()
 </script></html>

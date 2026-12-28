@@ -1,6 +1,26 @@
 # Transform Language
 
-Can the representation of a mathematical object do enough work to let us compute with a smaller object instead? This repository maintains software for that question. A word may simultaneously encode a structure, serve as a key, act as an operand and return as another composable word.
+Transform Language investigates how mathematical representations can participate in computation, composition and discovery while preserving the distinctions needed for later operations, verification and correction.
+
+## Your first word
+
+Walk around a regular hexagon with a marked gear. Will the mark come home when you do? Run `python3 -m contact.first_word` from here with Python 3.10+. Press **6** then Enter for a lap. Try five laps. Use **0** to reset and Enter alone for one side.
+
+The first letter belongs to Heading v1 (A–F permanently mean 0–5 sixth-turns). The second belongs to Count v1 (p–t mean 0–4 contacts modulo five). Add each place on its own dial. Starting at Ap, one side adds Bq. A lap adds Aq, so the heading returns but the mark advances six ticks on a 30-tick dial. Five laps restore Ap. Even Ap cannot tell you how many laps elapsed.
+
+Open the [interactive contact diagram](contact/index.html) locally. Try 3, 5, 6 and 30 completed contacts inside. A side is the labeled triangle edge resting on the track. Position here means the starting vertex of the directed track edge.
+
+| Steps | Position | Heading | Side | Gear tick | Word |
+|---:|---|---|---|---:|---|
+| 0 | home | east in engine coordinates | AB | 0 | Ap |
+| 3 | opposite | west | AB | 3 | Ds |
+| 5 | one short | −60° | CA | 25 | Fp |
+| 6 | home | east | AB | 6 | Aq |
+| 30 | home | east | AB | 0 | Ap |
+
+Five steps restore the count letter alone. Six restore position and heading together because this track is regular. On an open straight track one forward step keeps heading but changes position. The picture uses its own initial angle. After 30 inside steps the triangle has spun five turns clockwise. A reset and five laps look alike. Recovering the route needs a log or a known schedule plus its length. Even total spin generally misses the order of turns.
+
+The [contact engine](contact/README.md#turning-carrier-and-gear-phase) tracks the vertex and triangle separately. The word alone computes the ideal follower phase. [Why two letters?](REPRESENTATION.md) The same information on one dial makes different questions easy to ask.
 
 ## Start with motion
 

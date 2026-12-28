@@ -1,5 +1,7 @@
 # Research map and continuation
 
+[First word and comparison criteria](REPRESENTATION.md)
+
 ## What is being tested?
 
 A word can be a value, operand, index key, summary and result. A reusable representation must state what can observe it. Compare the cost of constructing, storing, transporting, transforming and recovering that information with computing the permitted answer directly. An encoding alone establishes no computational gain.

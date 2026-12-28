@@ -1,5 +1,7 @@
 # What the comparisons support
 
+[First word and comparison criteria](REPRESENTATION.md)
+
 No general performance advantage has been demonstrated. Each row below concerns a different contract. Recorded numbers are examples from individual runs. Do not combine them into one ranking.
 
 | Workload | Observations | What accounts for the difference |
