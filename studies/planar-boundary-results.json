@@ -1,0 +1,409 @@
+{
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "rss_unit": "KiB",
+  "widths": {
+    "3": {
+      "direct": {
+        "width": 3,
+        "mode": "direct",
+        "count": 132,
+        "alphabet_s": 0.06524776699995982,
+        "prepare_s": 1.6630000345685403e-06,
+        "payload_bytes": null,
+        "peak_rss_raw": 14588,
+        "micro_cold_s": 0.010818025999981273,
+        "micro_warm_s": 0.01217767800000047,
+        "micro_digest": "0596347a67ebd8d3819b96eb0d77c79f511c7d5cbe4ea0dfa46285bafb19e888",
+        "workloads": {
+          "uniform-tree": {
+            "build_s": 0.00040307299997266455,
+            "edit_s": 0.0045317819998444975,
+            "query_s": 6.19919994733209e-05,
+            "joins": 1792,
+            "digest": "065ec06e3dc3cfd8f251279b445b64aebd2f62eb5781e8c35b1f353ceee0e4a4"
+          },
+          "uniform-flat": {
+            "build_s": 4.780000040227605e-07,
+            "edit_s": 0.09248970300069459,
+            "query_s": 8.202000009305266e-05,
+            "joins": 32512,
+            "digest": "065ec06e3dc3cfd8f251279b445b64aebd2f62eb5781e8c35b1f353ceee0e4a4"
+          },
+          "grid-tree": {
+            "build_s": 0.00032696899995698914,
+            "edit_s": 0.006635199999777797,
+            "query_s": 5.6182999685461255e-05,
+            "joins": 1792,
+            "digest": "a3794cbc936f3ce66063216227869059d94c79770c35a05adb7502475bc2a362"
+          },
+          "grid-flat": {
+            "build_s": 4.2700003177742474e-07,
+            "edit_s": 0.08772958899959349,
+            "query_s": 8.31590000984761e-05,
+            "joins": 32512,
+            "digest": "a3794cbc936f3ce66063216227869059d94c79770c35a05adb7502475bc2a362"
+          }
+        },
+        "reachability": null
+      },
+      "bits": {
+        "width": 3,
+        "mode": "bits",
+        "count": 132,
+        "alphabet_s": 0.0007527449999997771,
+        "prepare_s": 0.0009774430000106804,
+        "payload_bytes": null,
+        "peak_rss_raw": 14588,
+        "micro_cold_s": 0.02740026500003978,
+        "micro_warm_s": 0.027283226999998078,
+        "micro_digest": "0596347a67ebd8d3819b96eb0d77c79f511c7d5cbe4ea0dfa46285bafb19e888",
+        "workloads": {
+          "uniform-tree": {
+            "build_s": 0.0009251970000150322,
+            "edit_s": 0.013049872999715717,
+            "query_s": 5.90979995536145e-05,
+            "joins": 1792,
+            "digest": "065ec06e3dc3cfd8f251279b445b64aebd2f62eb5781e8c35b1f353ceee0e4a4"
+          },
+          "uniform-flat": {
+            "build_s": 5.939999709880794e-07,
+            "edit_s": 0.2102464269996176,
+            "query_s": 0.00012631099957616243,
+            "joins": 32512,
+            "digest": "065ec06e3dc3cfd8f251279b445b64aebd2f62eb5781e8c35b1f353ceee0e4a4"
+          },
+          "grid-tree": {
+            "build_s": 0.0008885130000066965,
+            "edit_s": 0.011771515000191357,
+            "query_s": 5.705000091893453e-05,
+            "joins": 1792,
+            "digest": "a3794cbc936f3ce66063216227869059d94c79770c35a05adb7502475bc2a362"
+          },
+          "grid-flat": {
+            "build_s": 5.879999775970646e-07,
+            "edit_s": 0.22609762700022884,
+            "query_s": 0.0001308990002826249,
+            "joins": 32512,
+            "digest": "a3794cbc936f3ce66063216227869059d94c79770c35a05adb7502475bc2a362"
+          }
+        },
+        "reachability": null
+      },
+      "memo": {
+        "width": 3,
+        "mode": "memo",
+        "count": 132,
+        "alphabet_s": 0.0005798029999937171,
+        "prepare_s": 7.897999978467851e-06,
+        "payload_bytes": null,
+        "peak_rss_raw": 14972,
+        "micro_cold_s": 0.012728566999953728,
+        "micro_warm_s": 0.0002310469999997622,
+        "micro_digest": "0596347a67ebd8d3819b96eb0d77c79f511c7d5cbe4ea0dfa46285bafb19e888",
+        "workloads": {
+          "uniform-tree": {
+            "build_s": 0.0004183839999996053,
+            "edit_s": 0.0025535419995321718,
+            "query_s": 5.5018000239215326e-05,
+            "joins": 1792,
+            "digest": "065ec06e3dc3cfd8f251279b445b64aebd2f62eb5781e8c35b1f353ceee0e4a4",
+            "cache": {
+              "hits": 1172,
+              "misses": 747,
+              "maxsize": 4096,
+              "currsize": 747
+            }
+          },
+          "uniform-flat": {
+            "build_s": 5.109999960950518e-07,
+            "edit_s": 0.004356612000208315,
+            "query_s": 6.082700019760523e-05,
+            "joins": 32512,
+            "digest": "065ec06e3dc3cfd8f251279b445b64aebd2f62eb5781e8c35b1f353ceee0e4a4",
+            "cache": {
+              "hits": 31773,
+              "misses": 739,
+              "maxsize": 4096,
+              "currsize": 739
+            }
+          },
+          "grid-tree": {
+            "build_s": 0.00046169699999154545,
+            "edit_s": 0.0023331130000769917,
+            "query_s": 5.6342999585012876e-05,
+            "joins": 1792,
+            "digest": "a3794cbc936f3ce66063216227869059d94c79770c35a05adb7502475bc2a362",
+            "cache": {
+              "hits": 1316,
+              "misses": 603,
+              "maxsize": 4096,
+              "currsize": 603
+            }
+          },
+          "grid-flat": {
+            "build_s": 4.980000198884227e-07,
+            "edit_s": 0.0037398349994646196,
+            "query_s": 6.140300024526368e-05,
+            "joins": 32512,
+            "digest": "a3794cbc936f3ce66063216227869059d94c79770c35a05adb7502475bc2a362",
+            "cache": {
+              "hits": 32017,
+              "misses": 495,
+              "maxsize": 4096,
+              "currsize": 495
+            }
+          }
+        },
+        "reachability": null
+      },
+      "table": {
+        "width": 3,
+        "mode": "table",
+        "count": 132,
+        "alphabet_s": 0.0009688060000030418,
+        "prepare_s": 0.0494868410000322,
+        "payload_bytes": 17424,
+        "peak_rss_raw": 14588,
+        "micro_cold_s": 0.0008383960000060142,
+        "micro_warm_s": 0.0011531730000342577,
+        "micro_digest": "0596347a67ebd8d3819b96eb0d77c79f511c7d5cbe4ea0dfa46285bafb19e888",
+        "workloads": {
+          "uniform-tree": {
+            "build_s": 2.5945999993837177e-05,
+            "edit_s": 0.0004373540004394272,
+            "query_s": 4.135199907295828e-05,
+            "joins": 1792,
+            "digest": "065ec06e3dc3cfd8f251279b445b64aebd2f62eb5781e8c35b1f353ceee0e4a4"
+          },
+          "uniform-flat": {
+            "build_s": 4.99000009313022e-07,
+            "edit_s": 0.009578620999263876,
+            "query_s": 5.1319999954557716e-05,
+            "joins": 32512,
+            "digest": "065ec06e3dc3cfd8f251279b445b64aebd2f62eb5781e8c35b1f353ceee0e4a4"
+          },
+          "grid-tree": {
+            "build_s": 2.6337999997849693e-05,
+            "edit_s": 0.0003872990005788779,
+            "query_s": 4.656499982047535e-05,
+            "joins": 1792,
+            "digest": "a3794cbc936f3ce66063216227869059d94c79770c35a05adb7502475bc2a362"
+          },
+          "grid-flat": {
+            "build_s": 4.460000013750687e-07,
+            "edit_s": 0.007417067000176303,
+            "query_s": 5.59160000079828e-05,
+            "joins": 32512,
+            "digest": "a3794cbc936f3ce66063216227869059d94c79770c35a05adb7502475bc2a362"
+          }
+        },
+        "reachability": {
+          "generators": 74,
+          "closure": 132
+        }
+      }
+    },
+    "4": {
+      "bits": {
+        "width": 4,
+        "mode": "bits",
+        "count": 1430,
+        "alphabet_s": 0.015654380000000856,
+        "prepare_s": 0.01845659500003194,
+        "payload_bytes": null,
+        "peak_rss_raw": 16380,
+        "micro_cold_s": 0.04657114700000875,
+        "micro_warm_s": 0.04296009099999765,
+        "micro_digest": "6fe608f24d0e6b41943c7b4fec5a0dd061748b8caec082513f11ba7099b5895d",
+        "workloads": {
+          "uniform-tree": {
+            "build_s": 0.0012676039999632849,
+            "edit_s": 0.016928010000526683,
+            "query_s": 6.36909999798263e-05,
+            "joins": 1792,
+            "digest": "b0c59f79c07085cd1b8203d19a78140e4b6955fda2b93dc22b5249f9993f0ca2"
+          },
+          "uniform-flat": {
+            "build_s": 4.910000370728085e-07,
+            "edit_s": 0.3517087670003889,
+            "query_s": 0.00014876700038257695,
+            "joins": 32512,
+            "digest": "b0c59f79c07085cd1b8203d19a78140e4b6955fda2b93dc22b5249f9993f0ca2"
+          },
+          "grid-tree": {
+            "build_s": 0.0014020870000308605,
+            "edit_s": 0.019221461000427098,
+            "query_s": 7.047200006127241e-05,
+            "joins": 1792,
+            "digest": "f4a12cb876f792dc99fe06b00819ca23e5cd067aff1f09520a278ad76ba25608"
+          },
+          "grid-flat": {
+            "build_s": 7.990000199242786e-07,
+            "edit_s": 0.34421835900053566,
+            "query_s": 0.000173985000230914,
+            "joins": 32512,
+            "digest": "f4a12cb876f792dc99fe06b00819ca23e5cd067aff1f09520a278ad76ba25608"
+          }
+        },
+        "reachability": null
+      },
+      "memo": {
+        "width": 4,
+        "mode": "memo",
+        "count": 1430,
+        "alphabet_s": 0.020123748999992586,
+        "prepare_s": 1.2029999993501406e-05,
+        "payload_bytes": null,
+        "peak_rss_raw": 16256,
+        "micro_cold_s": 0.017191595999975107,
+        "micro_warm_s": 0.0002995490000330392,
+        "micro_digest": "6fe608f24d0e6b41943c7b4fec5a0dd061748b8caec082513f11ba7099b5895d",
+        "workloads": {
+          "uniform-tree": {
+            "build_s": 0.0004939250000006723,
+            "edit_s": 0.0027782769997202195,
+            "query_s": 7.711399990739665e-05,
+            "joins": 1792,
+            "digest": "b0c59f79c07085cd1b8203d19a78140e4b6955fda2b93dc22b5249f9993f0ca2",
+            "cache": {
+              "hits": 986,
+              "misses": 933,
+              "maxsize": 4096,
+              "currsize": 933
+            }
+          },
+          "uniform-flat": {
+            "build_s": 4.740000463243632e-07,
+            "edit_s": 0.005480437000642269,
+            "query_s": 6.138999935956235e-05,
+            "joins": 32512,
+            "digest": "b0c59f79c07085cd1b8203d19a78140e4b6955fda2b93dc22b5249f9993f0ca2",
+            "cache": {
+              "hits": 31741,
+              "misses": 771,
+              "maxsize": 4096,
+              "currsize": 771
+            }
+          },
+          "grid-tree": {
+            "build_s": 0.0004595629999926132,
+            "edit_s": 0.003023677999010488,
+            "query_s": 5.829900010212441e-05,
+            "joins": 1792,
+            "digest": "f4a12cb876f792dc99fe06b00819ca23e5cd067aff1f09520a278ad76ba25608",
+            "cache": {
+              "hits": 1067,
+              "misses": 852,
+              "maxsize": 4096,
+              "currsize": 852
+            }
+          },
+          "grid-flat": {
+            "build_s": 6.310000344456057e-07,
+            "edit_s": 0.005357191999905808,
+            "query_s": 6.307300003527416e-05,
+            "joins": 32512,
+            "digest": "f4a12cb876f792dc99fe06b00819ca23e5cd067aff1f09520a278ad76ba25608",
+            "cache": {
+              "hits": 31648,
+              "misses": 864,
+              "maxsize": 4096,
+              "currsize": 864
+            }
+          }
+        },
+        "reachability": null
+      },
+      "table": {
+        "width": 4,
+        "mode": "table",
+        "count": 1430,
+        "alphabet_s": 0.01611596000003601,
+        "prepare_s": 7.44491718200004,
+        "payload_bytes": 4089800,
+        "peak_rss_raw": 19968,
+        "micro_cold_s": 0.0016857130000289544,
+        "micro_warm_s": 0.001478290999955334,
+        "micro_digest": "6fe608f24d0e6b41943c7b4fec5a0dd061748b8caec082513f11ba7099b5895d",
+        "workloads": {
+          "uniform-tree": {
+            "build_s": 4.7764999976607214e-05,
+            "edit_s": 0.0014183800001319469,
+            "query_s": 4.2780999592650915e-05,
+            "joins": 1792,
+            "digest": "b0c59f79c07085cd1b8203d19a78140e4b6955fda2b93dc22b5249f9993f0ca2"
+          },
+          "uniform-flat": {
+            "build_s": 4.540000304587011e-07,
+            "edit_s": 0.007868495000877829,
+            "query_s": 5.438800008050748e-05,
+            "joins": 32512,
+            "digest": "b0c59f79c07085cd1b8203d19a78140e4b6955fda2b93dc22b5249f9993f0ca2"
+          },
+          "grid-tree": {
+            "build_s": 3.849199998740005e-05,
+            "edit_s": 0.0004680459993551267,
+            "query_s": 4.220199986093576e-05,
+            "joins": 1792,
+            "digest": "f4a12cb876f792dc99fe06b00819ca23e5cd067aff1f09520a278ad76ba25608"
+          },
+          "grid-flat": {
+            "build_s": 6.000000212225132e-07,
+            "edit_s": 0.01047005399942691,
+            "query_s": 5.898800043269148e-05,
+            "joins": 32512,
+            "digest": "f4a12cb876f792dc99fe06b00819ca23e5cd067aff1f09520a278ad76ba25608"
+          }
+        },
+        "reachability": {
+          "generators": 456,
+          "closure": 1430
+        }
+      },
+      "direct": {
+        "width": 4,
+        "mode": "direct",
+        "count": 1430,
+        "alphabet_s": 0.01645029399998066,
+        "prepare_s": 1.5190000226539269e-06,
+        "payload_bytes": null,
+        "peak_rss_raw": 15740,
+        "micro_cold_s": 0.01905352299996821,
+        "micro_warm_s": 0.014833334000002196,
+        "micro_digest": "6fe608f24d0e6b41943c7b4fec5a0dd061748b8caec082513f11ba7099b5895d",
+        "workloads": {
+          "uniform-tree": {
+            "build_s": 0.0005043360000058783,
+            "edit_s": 0.005630706999568247,
+            "query_s": 5.569099948843359e-05,
+            "joins": 1792,
+            "digest": "b0c59f79c07085cd1b8203d19a78140e4b6955fda2b93dc22b5249f9993f0ca2"
+          },
+          "uniform-flat": {
+            "build_s": 5.100000066704524e-07,
+            "edit_s": 0.10883660699988695,
+            "query_s": 9.461000047394919e-05,
+            "joins": 32512,
+            "digest": "b0c59f79c07085cd1b8203d19a78140e4b6955fda2b93dc22b5249f9993f0ca2"
+          },
+          "grid-tree": {
+            "build_s": 0.000413364999985788,
+            "edit_s": 0.005663685999934387,
+            "query_s": 5.593200006615007e-05,
+            "joins": 1792,
+            "digest": "f4a12cb876f792dc99fe06b00819ca23e5cd067aff1f09520a278ad76ba25608"
+          },
+          "grid-flat": {
+            "build_s": 5.709999868486193e-07,
+            "edit_s": 0.11553497999977935,
+            "query_s": 9.956600035820884e-05,
+            "joins": 32512,
+            "digest": "f4a12cb876f792dc99fe06b00819ca23e5cd067aff1f09520a278ad76ba25608"
+          }
+        },
+        "reachability": null
+      }
+    }
+  }
+}
