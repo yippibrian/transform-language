@@ -100,3 +100,12 @@ Next gate: six/eight-port boundary table versus direct/memoized composition,
 then width-three distance distinctions. Do not extrapolate the four-port
 finite reproduction to wider interfaces. Defer generic synthesis and hosted
 experiments until the evidence warrants them.
+
+Review regression: explicit graph traversal (reference.expand) independently
+computes the four-port operation tables; a pair-marking oracle then measures
+distinguishability and minimum continuation length for all 225 ordered pairs
+in each of the join and join-plus-overlay grammars. Every checker witness is
+replayed against those graph tables. Separate asymmetric partial binary
+operations require definedness witnesses with the varying operand in each
+argument position. These checks are independent computational methods within
+the repository, not independent external review.
