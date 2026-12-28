@@ -1,0 +1,53 @@
+{
+  "python": "3.12.16",
+  "machine": "arm64",
+  "samples": 5,
+  "edits": 256,
+  "verified": true,
+  "results": {
+    "1": {
+      "direct": {
+        "build_ms": 0.000417,
+        "edits_and_reads_ms": 24.90725,
+        "joins_or_runs": 32768
+      },
+      "prefix": {
+        "build_ms": 0.126959,
+        "edits_and_reads_ms": 14.121167,
+        "joins_or_runs": 16398
+      },
+      "affine": {
+        "build_ms": 4.754125,
+        "edits_and_reads_ms": 14.987417,
+        "joins_or_runs": 1785
+      },
+      "dense": {
+        "build_ms": 15.7405,
+        "edits_and_reads_ms": 69.161167,
+        "joins_or_runs": 1785
+      }
+    },
+    "16": {
+      "direct": {
+        "build_ms": 0.0005,
+        "edits_and_reads_ms": 404.508417,
+        "joins_or_runs": 524288
+      },
+      "prefix": {
+        "build_ms": 1.898792,
+        "edits_and_reads_ms": 224.594917,
+        "joins_or_runs": 260332
+      },
+      "affine": {
+        "build_ms": 4.760334,
+        "edits_and_reads_ms": 16.019958,
+        "joins_or_runs": 1785
+      },
+      "dense": {
+        "build_ms": 15.612666,
+        "edits_and_reads_ms": 72.832667,
+        "joins_or_runs": 1785
+      }
+    }
+  }
+}
