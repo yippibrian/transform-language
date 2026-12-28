@@ -25,6 +25,14 @@ class Diagnostics(unittest.TestCase):
         self.assertIsNone(distinguish(1,5,actions,read))
         self.assertEqual(distinguish(0,1,actions,read),())
 
+    def test_role_input_validation(self):
+        for visible, size in (((1,2,3,3),9), ((1,2,2),9),
+                              ((1,2,3.0),9), ((1,2,9),9), ((1,2,3),9.0)):
+            with self.assertRaises(ValueError):
+                role_probe(visible,size,False)
+        self.assertEqual(role_probe(iter((1,2,3)),9,False),
+                         role_probe((1,2,3),9,False))
+
     def test_roles(self):
         for restricted in (True,False):
             count = 0
@@ -41,3 +49,157 @@ class Diagnostics(unittest.TestCase):
                     self.assertEqual({x,t,z},observed)
                     self.assertEqual((x,(t+inverse)%9,z),(x,y,z))
             self.assertEqual(count,30 if restricted else 84)
+
+
+class FiniteContracts(unittest.TestCase):
+    def test_existing_frame_quotient(self):
+        from itertools import product
+        from diagnostic_partitions import FiniteContract
+        states = tuple(product(range(7), range(4), range(22), range(4)))
+        actions = {c: (lambda x, c=c: replay([c], x)) for c in [(1,0),(2,1)]}
+        read = lambda s: (s[0], s[1], s[3])
+        contract = FiniteContract(states, actions, read)
+        self.assertEqual(contract.quotient(), frames())
+        self.assertIsNone(contract.check_projection(
+            lambda s: (s[0], s[1], s[2]%2, s[3])))
+        witness = contract.check_observations(read)
+        self.assertEqual(len(witness.word), 1)
+        self.assertEqual(read(witness.left), read(witness.right))
+        self.assertNotEqual(*witness.outcomes)
+
+    def test_o027_clocked_endpoint(self):
+        from clocked_composition import Segment, compile_program, compose_affine
+        from diagnostic_partitions import FiniteContract
+        initial = [(compile_program((Segment(p, 1, 7),), "affine")[0], p)
+                   for p in (4, 5)]
+
+        def tick(state):
+            affine, phase = state
+            return compose_affine(affine, (7, 6-phase)), (phase+1)%7
+
+        # Closed reachable population, rather than only the two seed states.
+        states = dict.fromkeys(initial)
+        pending = list(initial)
+        while pending:
+            successor = tick(pending.pop())
+            if successor not in states:
+                states[successor] = None
+                pending.append(successor)
+        contract = FiniteContract(states, {"tick": tick}, lambda s: s[0][1])
+        a, b = initial
+        self.assertEqual(a[0], (17, 9))
+        self.assertEqual(a[0], b[0])
+        witness = contract.distinguish(a, b)
+        self.assertEqual(witness.word, ("tick",))
+        self.assertEqual(witness.outcomes, (21, 20))
+        self.assertIsNotNone(contract.check_observations(lambda s: s[0]))
+        self.assertIsNone(contract.check_projection(lambda s: s))
+
+    def test_boundary_alphabet_and_both_arguments(self):
+        from panels import WORDS, combine
+        from diagnostic_partitions import FiniteContract
+        def read(i):
+            a, b, c, d = WORDS[i]
+            return a == c and b == d
+        join = lambda a, b: combine(a, b, "join")
+        overlay = lambda a, b: combine(a, b, "overlay")
+        contract = FiniteContract(range(15), {}, read, binary={"join": join})
+        self.assertEqual(contract.quotient()[2][-1], 12)
+        extended = FiniteContract(range(15), {}, read,
+                                  binary={"join": join, "overlay": overlay})
+        self.assertEqual(extended.quotient()[2][-1], 15)
+        self.assertIsNone(extended.check_projection(lambda x: x))
+        self.assertIsNotNone(extended.check_observations(read))
+        self.assertEqual(len(contract.transitions), 30)
+
+    def test_partial_operations_and_named_correction(self):
+        from diagnostic_partitions import FiniteContract, UNDEFINED
+        # The two occurrences have identical displayed values but different locations.
+        states = ((2,2,0), (2,2,1), (5,2,0), (2,5,1))
+        def correct(s):
+            a,b,location = s
+            if (a,b) != (2,2):
+                return UNDEFINED
+            return (5,2,0) if location == 0 else (2,5,1)
+        contract = FiniteContract(states, {"correct-original": correct}, lambda s: s[:2])
+        witness = contract.check_observations(lambda s: s[:2])
+        self.assertEqual(witness.word, ("correct-original",))
+        self.assertEqual(witness.outcomes, ((5,2),(2,5)))
+        self.assertIsNone(contract.check_projection(lambda s: s))
+        partial = FiniteContract((0,1), {"probe": lambda x: 0 if x == 0 else UNDEFINED},
+                                 lambda x: 0)
+        witness = partial.check_observations(lambda x: 0)
+        self.assertEqual(witness.kind, "definedness")
+        self.assertEqual(witness.word, ("probe",))
+        self.assertEqual(witness.outcomes, (0, UNDEFINED))
+        labels, laws, history = partial.quotient()
+        self.assertEqual(history, [1,2])
+        self.assertIs(laws["probe"][labels[1]], UNDEFINED)
+
+    def test_observational_sufficiency_is_not_congruence(self):
+        from diagnostic_partitions import FiniteContract
+        contract = FiniteContract(range(3), {"step": lambda x: (x+1)%3}, lambda x: 0)
+        projection = lambda x: x == 2
+        self.assertIsNone(contract.check_observations(projection))
+        self.assertEqual(contract.check_projection(projection).kind, "projection")
+
+    def test_invalid_model(self):
+        from diagnostic_partitions import FiniteContract, UNDEFINED
+        for states in ((), (1,1), (UNDEFINED,)):
+            with self.assertRaises(ValueError):
+                FiniteContract(states, {}, lambda x: x)
+        with self.assertRaises(ValueError):
+            FiniteContract((0,), {"bad": lambda x: 1}, lambda x: x)
+
+    def test_bounded_width_two_distance_join(self):
+        """Closed family with distances 0,1,2 or saturated infinity (=3)."""
+        from diagnostic_partitions import FiniteContract
+        from itertools import product
+
+        def closure(n, edges):
+            matrix = [[0 if i == j else 3 for j in range(n)] for i in range(n)]
+            for i,j,w in edges:
+                matrix[i][j] = matrix[j][i] = min(matrix[i][j],w)
+            for k,i,j in product(range(n), repeat=3):
+                matrix[i][j] = min(matrix[i][j], matrix[i][k]+matrix[k][j])
+            return tuple(tuple(row) for row in matrix)
+
+        def edges(matrix, offset=0):
+            return [(i+offset,j+offset,matrix[i][j])
+                    for i in range(4) for j in range(i+1,4)]
+
+        def join(a,b):
+            matrix = closure(6, edges(a)+edges(b,2))
+            outer = (0,1,4,5)
+            return tuple(tuple(matrix[i][j] for j in outer) for i in outer)
+
+        def cross(matrix):
+            return tuple(matrix[i][j] for i in (0,1) for j in (2,3))
+
+        seeds = [closure(4, e) for e in (
+            [], [(0,2,0),(1,3,0)], [(0,3,0),(1,2,0)],
+            [(0,2,1)], [(0,2,1),(0,1,2)],
+            [(0,1,1)], [(2,3,1)])]
+        # Close this specified population under join, not all weighted tiles.
+        states = dict.fromkeys(seeds)
+        table = {}
+        while True:
+            old = tuple(states)
+            for a,b in product(old, repeat=2):
+                if (a,b) not in table:
+                    table[a,b] = join(a,b)
+                states.setdefault(table[a,b], None)
+            if len(states) == len(old):
+                break
+            self.assertLess(len(states), 150)
+        contract = FiniteContract(states, {}, cross,
+                                  binary={"join": lambda a,b: table[a,b]})
+        self.assertGreater(len(states), len({cross(s) for s in states}))
+        self.assertIsNone(contract.check_projection(cross))
+        self.assertIsNone(contract.check_observations(cross))
+        self.assertEqual(contract.quotient()[2][-1],len({cross(s) for s in states}))
+        # Check against the independent min-plus expression for every pair.
+        for (a,b), c in table.items():
+            expect = tuple(min(3,*(a[i][k]+b[k-2][j] for k in (2,3)))
+                           for i in (0,1) for j in (2,3))
+            self.assertEqual(cross(c),expect)
