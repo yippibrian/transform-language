@@ -29,3 +29,21 @@ A lesson from Dee’s 1564 *Monas*, XXIII, is to distinguish **occurrence, value
 - [Reynolds on abstraction](https://www.cs.cmu.edu/~crary/819-f09/Reynolds83.pdf) motivates relating implementations through permitted clients. Timing or access to raw storage changes the clients.
 - [Blackwell on comparison of experiments](https://celebratio.org/Blackwell_DH/article/26/) gives the broader decision context. Our sufficiency test is deterministic factorization of a specified answer, without a statistical model.
 - [Larkin and Simon (1987)](https://www.sciencedirect.com/science/article/pii/S0364021387800265) distinguish available information from the search and inference it affords. A later review could ask whether unfamiliar relations are found and transferred with fewer false conjectures under matched time, training, tools and conversion costs. Separate people from models and counterbalance notation. No such comparison has run here.
+
+## Which identity must travel?
+
+Take two uses of the same permanent letter. The letter key identifies a symbol in a versioned alphabet. Its numerical assignment may be shared by another symbol. The alphabet fixes the operations available. An occurrence identifies this particular use, a role identifies the slot currently occupied, and an interpretation specifies what a reader does with it. A history records how the present arrangement arose. A slot can persist while its occupant changes.
+
+| Later request | Sufficient state under this contract | What can be omitted |
+|---|---|---|
+| Add the values | Running total, with agreed units | Order and names |
+| Edit the current east arm | Oriented slot values and frame | Previous occupants |
+| Edit the piece originally east | Also carry its current slot or an equivalent locator | Full sequence of moves |
+| Reinterpret marks in another alphabet | Permanent keys, versioned definitions and context mapping | Occurrence IDs if the mapping acts uniformly |
+| Verify an authorized sequence | Independently trusted events or an adequate proof for that policy | A final permutation alone cannot distinguish two swaps from none |
+
+A minimal repair aid is sometimes much smaller than a log. Suppose the four original pieces and values are known, any permutation is allowed and the complete value display is kept. At a fixed display the two equal pieces have two assignments. One extra bit suffices to locate the original east piece (earlier or later 2 in a fixed scan order). Zero bits fail by the swap example. Update that bit by following its slot through each permutation and comparing again. After an edit changes the multiplicities, reconsider the encoding. This bound covers the stated orbit, not arbitrary streams or authentication.
+
+For a general fixed multiset, a display hides a product of factorials of multiplicities in fully labeled assignments. If only one original piece of multiplicity m can be targeted, exactly m locations matter. Thus retain a locator among m alternatives instead of an entire labeling. The lower bound assumes an edit to a fresh value with the ordered result observable. A total-only readout collapses those alternatives. Maintaining the locator still costs comparisons and updates.
+
+The same issue appears in geometry. An alpha classifier may accept a touching and a crossing drawing. A later instruction to mark intersections requires incidence information. Conversely a rotation-invariant classifier can safely forget absolute direction until a query mentions the external frame. This suggests choosing additional observations from the next required operation. Whether the extra structure helps discovery is an open human and AI question.

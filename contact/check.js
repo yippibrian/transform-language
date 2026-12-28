@@ -17,3 +17,12 @@ for(let d of [0,1]){
  if(!nodes.state.textContent.includes(' 20%'))throw Error()
  nodes.all.onclick();if(!nodes.state.textContent.includes(' 0%'))throw Error()
 }
+for(const d of [0,1]){
+ nodes.direction.selectedIndex=d
+ for(let n=0;n<=30;n++){
+  nodes.k.value=n; nodes.k.oninput()
+  const ticks=((d?-5:5)+6)*n%30
+  if(!nodes.word.textContent.endsWith('gear '+ticks+'/30'))throw Error('phase')
+  if(!nodes.observations.textContent.endsWith(['AB','BC','CA'][n%3]))throw Error('side')
+ }
+}

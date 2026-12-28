@@ -20,17 +20,18 @@ def phase(a):
 
 
 def walk():
+    print("Compare 3, 5, 6 and 30 steps. A matching word cannot recover the walk.")
     state = word([])
     letters = encode(state)
     while True:
-        p, h, _, _, spin, gear = read(state)
+        p, h, side, _, spin, gear = read(state)
         if letters != encode(state) or phase(letters) != gear:
             raise ArithmeticError("engine disagreement")
-        print(f"\n{state[2]} steps | vertex {p} | heading {h}/6 | spin {spin}/6 turns")
+        print(f"\n{state[2]} steps | vertex {p} | heading {h}/6 | side {('AB', 'BC', 'CA')[side]} | spin {spin}/6 turns")
         print(f"{letters} = ({H.index(letters[0])},{K.index(letters[1])})"
               f" | gear {gear}/30 turns | heading alone shows {letters[0]}")
         try:
-            command = input("Enter = one side, 6 = lap, 0 = reset, q = quit > ").strip()
+            command = input("Enter = one side, 3 or 5 = steps, 6 = lap, 0 = reset, q = quit > ").strip()
         except EOFError:
             break
         if command == "q":
@@ -38,7 +39,7 @@ def walk():
         if command == "0":
             state = word([])
             letters = encode(state)
-        elif command in ("", "1", "6"):
+        elif command in ("", "1", "3", "5", "6"):
             segment = word([1] * int(command or 1))
             result = combine(letters, encode(segment))
             print(f"{letters} + {encode(segment)} = {result}")

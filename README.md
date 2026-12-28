@@ -8,6 +8,18 @@ Walk around a regular hexagon with a marked gear. Will the mark come home when y
 
 The first letter belongs to Heading v1 (A–F permanently mean 0–5 sixth-turns). The second belongs to Count v1 (p–t mean 0–4 contacts modulo five). Add each place on its own dial. Starting at Ap, one side adds Bq. A lap adds Aq, so the heading returns but the mark advances six ticks on a 30-tick dial. Five laps restore Ap. Even Ap cannot tell you how many laps elapsed.
 
+Open the [interactive contact diagram](contact/index.html) locally. Try 3, 5, 6 and 30 completed contacts inside. A side is the labeled triangle edge resting on the track. Position here means the starting vertex of the directed track edge.
+
+| Steps | Position | Heading | Side | Gear tick | Word |
+|---:|---|---|---|---:|---|
+| 0 | home | east in engine coordinates | AB | 0 | Ap |
+| 3 | opposite | west | AB | 3 | Ds |
+| 5 | one short | −60° | CA | 25 | Fp |
+| 6 | home | east | AB | 6 | Aq |
+| 30 | home | east | AB | 0 | Ap |
+
+Five steps restore the count letter alone. Six restore position and heading together because this track is regular. On an open straight track one forward step keeps heading but changes position. The picture uses its own initial angle. After 30 inside steps the triangle has spun five turns clockwise. A reset and five laps look alike. Recovering the route needs a log or a known schedule plus its length. Even total spin generally misses the order of turns.
+
 The [contact engine](contact/README.md#turning-carrier-and-gear-phase) tracks the vertex and triangle separately. The word alone computes the ideal follower phase. [Why two letters?](REPRESENTATION.md) The same information on one dial makes different questions easy to ask.
 
 ## Start with motion
