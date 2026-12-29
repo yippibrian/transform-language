@@ -1,10 +1,10 @@
 # Transform Language
 
-Can the spelling of a word help you solve a problem? In Transform Language, a letter can name a direction, a turn or a relation between points. The alphabet gives each letter a stable identity and a numerical meaning. How you arrange the letters determines what you can compute by reading, combining or changing them.
+**How much of a computation can the mathematical structure of its representation carry?**
 
-Try a walk around a hexagon. You come back to your starting corner, but a mark on a coupled gear has moved. Two letters explain why. The same design question appears in a network when a broken edge leaves today's answer unchanged but affects the next repair.
+Walk around a hexagon. You return to the same corner, but a mark on a coupled gear has moved. Can you work out where it is without replaying the walk? In Transform Language, two letters carry enough information to calculate the gear phase. You can even combine two walks by adding their letters place by place.
 
-This is an experimental language and representation design project. The examples are independent programs with different alphabets and rules. They explore computation, composition, discovery, verification and correction without assuming a universal interpreter.
+Transform Language is an experimental language design project. We design alphabets and operations together so that the spelling of a word can expose a pattern, combine many steps into one calculation or tell us what needs updating after an edit. The examples are independent programs. The longer-term aim is to make designing such representations part of programming.
 
 ## Your first word
 
@@ -21,7 +21,11 @@ Enter **6** for one lap. The display goes from **Ap** to **Aq**. Repeat until yo
 | Heading | A–F mean 0–5 sixth-turns | Add one modulo six |
 | Contact count | p–t mean 0–4 | Add one modulo five |
 
-Six steps bring the first letter back to A and move the second one step past p. Thirty steps restore both. The word now looks exactly like a reset. To tell those histories apart you would need to keep something else, such as a lap counter.
+In this ideal coupling, picture the gear face divided into 30 ticks. Each sixth of a turn contributes 5 ticks and each contact contributes 6. Read the two letter values as `h` and `k`. The [gear calculation](contact/first_word.py) is **(5h + 6k) mod 30**. “Mod 30” wraps the answer around the dial.
+
+- After one side, **Bq** means (1, 1). The mark is at 5 + 6 = **11 ticks**.
+- After one lap, **Aq** means (0, 1). The heading has reset, yet the mark is **6 ticks** from home.
+- After five laps, **Ap** means (0, 0). The mark is home. The word alone cannot tell five laps from no walk at all.
 
 Open the [contact diagram](contact/index.html) from a local checkout. Compare the gear mark at 0, 6 and 30 contacts. [Why two letters?](REPRESENTATION.md) explains how a single dial can hold the same information and still make different patterns easier to see.
 
@@ -37,24 +41,19 @@ Try any row independently. The first three links also have an interactive page y
 | [Connectivity](MACHINE.md) | `python3 machine.py network.sqlite init 8` | Create a new SQLite file. Change a route while its endpoints stay connected. |
 | [Finite checker](DIAGNOSTIC-PARTITIONS.md) | `python3 -m unittest -v test_diagnostic_partitions.FiniteContracts` | Find a later operation that exposes what a summary forgot. |
 
-## Try the connectivity machine
+The [connectivity walkthrough](MACHINE.md) changes a route without disconnecting its endpoints. How far up the tree of summaries should the correction travel?
 
-If you already initialized the database above, skip the first command. Otherwise use a fresh filename.
+## Beyond motion
 
-```sh
-python3 machine.py network.sqlite init 8
-python3 machine.py network.sqlite edit 0 '[[0,4],[4,2],[1,3]]'
-python3 machine.py network.sqlite edit 0 '[[1,3]]'
-python3 machine.py network.sqlite ask 0 2
-python3 machine.py network.sqlite audit
-```
-
-The first replacement changes a path while preserving connectivity. Only one summary is recomputed. The second cuts a track, recomputing four summaries. The last query reports disconnected. Try replacing leaf 0 with `[[0,2],[1,3]]` to restore service.
+- [Relational words](REPRESENTATION.md#experiment-001-relational-words) describe where one point lies relative to another. Exchange the points by changing three letters.
+- [Generative contexts](contexts/README.md) let a letter change the size of the space in which the next operation takes place.
+- [Synchronized selectors](SYNCHRONIZED-SELECTORS.md) summarize a run for every starting phase so that an earlier edit can change which row you use.
+- [Changing coordinates](COORDINATE-EXPERIMENT.md) asks when a better choice of axes can make two quantities vary independently.
 
 ## Where to go next
 
 - [Design](DESIGN.md) explains how to invent a word, choose its operations and look for geometric structure.
-- [Representation contracts](REPRESENTATION.md) gives the precise tests for preserving answers, actions and corrections. Start with [relational words](REPRESENTATION.md#experiment-001-relational-words) to rotate a three-letter spatial description.
+- [Representation contracts](REPRESENTATION.md) gives the precise tests for preserving answers, actions and corrections.
 - [Research](RESEARCH.md) connects the examples to published mathematics and identifies open questions.
 - [Performance](PERFORMANCE.md) compares costs, including cases where conventional methods win.
 - [Development](DEVELOPMENT.md) explains how to verify the implementations. The [source gallery](history/README.md) and [recorded comparisons](studies/README.md) are optional archives with separate requirements.
