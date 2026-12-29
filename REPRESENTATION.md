@@ -31,7 +31,15 @@ The three maintained demonstrations make different parts of that contract visibl
 - [Contexts](contexts/README.md) exposes input and output types: the permanent atom may select an expansion, while exact point transfer depends on both descriptors and may fail. The supplied interpreter fixes the vocabulary.
 - [Cyclic](cyclic/README.md) has equal current distances for masks 1127 and 1126, but deletion of 0→1 separates them. Distance answers alone are not an operational congruence for those deletions. The surviving-path word supports the stipulated deletions; the authoritative graph is needed for stronger operations.
 
-The [research navigation](RESEARCH.md) describes the complementary width-three result: exact contextual equivalence for fresh finite undirected panels with nonnegative weights, ordered serial joins and a fixed outer cross-distance observation (provisional C031). The Boolean example has 128 raw cross blocks, 179 exact contextual classes and 203 unrestricted boundary partitions. The quotient characterizes the distinctions required by that context family, not arbitrary edits or a minimum-cost implementation; both 179 and 203 classes require eight bits in fixed-width dense storage. No minimum probe family, efficient direct composition algorithm or general performance superiority follows from the characterization.
+For a finite example, the [width-three checks](RESEARCH.md#reading-the-width-three-checks) compare connectivity partitions under serial composition. The 179 observable classes and all 203 partitions both need eight bits as fixed-length ranks. Fewer classes need not save even one bit.
+
+## Exact answers and acceptable choices
+
+For a deterministic observation, compare the entire answers. If the contract includes future operations, compare their applicability and the observations after every allowed sequence. Equality of these behaviors is an equivalence relation. The [finite checker](DIAGNOSTIC-PARTITIONS.md) implements this test on explicit models.
+
+A different question is whether the receiver can choose **any** allowed response. In the [one-shot coordination problem of Abroshan, Gohari and Jaggi, §5.1](https://arxiv.org/pdf/1505.01110#page=6), an input can allow several outputs. A shared message works when its decoded choice is allowed for every input that could have sent it. This is a standard covering problem.
+
+For example, take the relation letters below as sets of possible signs. If asked to report the whole set, `l` and `p` give different answers. If asked to name one sign consistent with the letter, “less” works for both. It would be wrong to infer that the actual sign is known. The task changed. The deterministic checker does not choose among acceptable responses.
 
 ## Costs and design implications
 
@@ -39,7 +47,7 @@ Representational economy counts meaningful primitives or expression length under
 
 The [machine](MACHINE.md) seeks composable boundary summaries for connectivity. Spatial words preserve sets of order possibilities. Contact words carry motion. Each has a different proof obligation. A common design question is which differences become visible to the next consumer.
 
-A lesson from Dee’s 1564 *Monas*, XXIII, is to distinguish **occurrence, value and role**. With lengths (1,2,3,2), exchanging the two 2s preserves the displayed word. Replacing the original second piece by 5 afterwards yields either (1,5,3,2) or (1,2,3,5). Permanent alphabet identity alone cannot address a moving occurrence. Keep a position-to-origin permutation only when the interface needs it. In contrast, the sum over all unordered pair sums equals three times the total, since each slot occurs three times. That query needs no labels. This modern edit is a design probe, not Dee’s instruction.
+Distinguish **occurrence, value and role**. With lengths (1,2,3,2), exchanging the two 2s preserves the displayed word. Replacing the original second piece by 5 afterwards yields either (1,5,3,2) or (1,2,3,5). Permanent alphabet identity alone cannot address a moving occurrence. Keep a position-to-origin permutation only when the interface needs it. In contrast, the sum over all unordered pair sums equals three times the total, since each slot occurs three times. That query needs no labels. Try the two orders in [the occurrence tests](contact/test_first_word.py).
 
 ## Prior work and limits
 
@@ -65,3 +73,68 @@ A minimal repair aid is sometimes much smaller than a log. Suppose the four orig
 For a general fixed multiset, a display hides a product of factorials of multiplicities in fully labeled assignments. If only one original piece of multiplicity m can be targeted, exactly m locations matter. Thus retain a locator among m alternatives instead of an entire labeling. The lower bound assumes an edit to a fresh value with the ordered result observable. A total-only readout collapses those alternatives. Maintaining the locator still costs comparisons and updates.
 
 The same issue appears in geometry. An alpha classifier may accept a touching and a crossing drawing. A later instruction to mark intersections requires incidence information. Conversely a rotation-invariant classifier can safely forget absolute direction until a query mentions the external frame. This suggests choosing additional observations from the next required operation. Whether the extra structure helps discovery is an open human and AI question.
+
+
+## Experiment 001: relational words
+
+Represent the relationship between two points A and B in a three-axis coordinate frame as `A:word:B`. Each letter is a set of possible signs of the corresponding coordinate difference A minus B, ordered X, Y, Z. The names A and B are external identifiers; the executable prototype takes just the words, and composition requires the caller to connect the same intermediate entity in the same frame.
+
+The eight relation letters encode three bits (less, equal, greater), hence all subsets of the three atomic relations:
+
+| Letter | Meaning |
+|---|---|
+| n | impossible (empty set) |
+| l | less than |
+| e | equal |
+| p | less than or equal |
+| g | greater than |
+| d | unequal |
+| q | greater than or equal |
+| a | any / unresolved |
+
+For example, `A:lgg:B` says A is below B on X, above B on Y, and above B on Z. Words with any empty coordinate are canonicalized to `nnn`. There are 27 atomic direction words and 344 distinct Cartesian relation meanings (7^3 + 1), including the empty relation.
+
+### Operations
+
+| Operation | Example | Meaning |
+|---|---|---|
+| Converse | `lgg -> gll` | Exchange A and B |
+| Rotate | `lgg -> llg` under `yXZ` | Change coordinates by a proper quarter-turn about Z |
+| Compose | `lgg + leg -> lgg` | Eliminate the common intermediate point B |
+| Compose | `lee + gee -> aee` | Opposing signs leave magnitude-dependent X unresolved |
+| Meet | `lee & gee -> nnn` | Detect mutually incompatible assertions about the same pair |
+
+Rotation is a signed permutation of letter positions. A frame word specifies the source axis of each output coordinate; lower case reverses its polarity. Only determinant +1 frames are allowed. The 24 proper rotations are the cube/octahedron symmetry group. Composition and meet operate letterwise; they are not mere rearrangements.
+
+The 27 atomic words separate under this group into orbits of size 1, 6, 8, and 12: the zero displacement, axial directions, body-diagonal directions, and face-diagonal directions, respectively. The direction sets have the same incidence directions as the center, cube face centers, cube vertices, and cube edge centers. This is a concrete geometrical invariant, not a numerical correspondence inferred from historical materials.
+
+### Run
+
+Requires Python 3.10+ and no third-party packages.
+
+```sh
+python3 transform_language.py demo
+python3 transform_language.py compose lgg leg
+python3 transform_language.py compose lee gee
+python3 transform_language.py rotate lgg yXZ
+python3 transform_language.py frames
+python3 typed_relations.py
+python3 -m unittest -v
+```
+
+### Verification and limitations
+
+The full suite includes nine spatial tests, seven [typed relation tests](test_typed_relations.py) and four [coordinate tests](test_coordinate_experiment.py). These finite checks establish no general reasoning or performance advantage.
+
+The nine spatial test methods cover, among other things:
+
+- all 64 single-letter composition pairs against an arithmetic reference over independently enumerated triples of scalar values;
+- all 64 single-letter conjunction pairs, 512 raw words for converse and empty propagation, and 512 alphabet composition associativity triples (8^3 letter choices);
+- 648 comparisons of rotated atomic words against numerical vectors (27 words × 24 frames);
+- closure and action checks on all 576 pairs of proper rotation frames;
+- 17,496 composition/rotation covariance checks (27 × 27 × 24);
+- the four atomic-word orbits and explicit rejection of reflections.
+
+Three ordered values suffice to witness all weak orders of three scalar points. The single-coordinate composition is exact over real-valued points; independent coordinates give exact Cartesian product relations. The tests do not establish general theorem proving, full satisfiability of multi-entity constraint networks, preservation of cross-coordinate correlations, or a more efficient implementation than standard encodings. The underlying point relation algebra and cube rotation group are established mathematics; no novelty or historical derivation is claimed. The experiment asks whether combining them into a compact executable *word representation* is a useful design approach.
+
+The model uses letters that denote immediate order possibilities, not the full natural-language semantics of a proposition. Projection, mixed-radix carry, a historically meaningful 72-state model, and richer relational grammar are not yet implemented.

@@ -1,6 +1,6 @@
 # Experiment 002 — typed relational transformations
 
-[Research navigation](README.md#research-navigation) · [Implementation](typed_relations.py) · [Tests](test_typed_relations.py) · [Original PR](https://github.com/yippibrian/transform-language/pull/1)
+[Relational words](REPRESENTATION.md#experiment-001-relational-words) · [Implementation](typed_relations.py) · [Tests](test_typed_relations.py)
 
 ## Question
 

@@ -1,6 +1,6 @@
 # A diagnostic that chooses the next edit
 
-Run **python3 loom_demo.py --step 1** from the repository root. Try steps 2 through 256 or change --seed. Run **python3 sustained.py** for the five-method comparison and **make check** for regression and historical checks. Standard library only. See [criteria](SUSTAINED-CRITERIA.md) committed at ffa5a22 before the first run and the [original local receipt](sustained-results.json).
+Run **python3 loom_demo.py --step 1** from the repository root. Try steps 2 through 256 or change --seed. Run **python3 sustained.py** for the five-method comparison and **make check** for regression and historical checks. Standard library only. See [criteria](SUSTAINED-CRITERIA.md) recorded before the first run and the [original local receipt](sustained-results.json).
 
 ## One trace
 

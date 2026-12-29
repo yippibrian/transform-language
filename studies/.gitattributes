@@ -1,1 +1,1 @@
-mv006/replay.csv -text whitespace=cr-at-eol
+collections/replay.csv -text whitespace=cr-at-eol

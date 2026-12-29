@@ -67,7 +67,7 @@ class FiniteContracts(unittest.TestCase):
         self.assertEqual(read(witness.left), read(witness.right))
         self.assertNotEqual(*witness.outcomes)
 
-    def test_o027_clocked_endpoint(self):
+    def test_clocked_endpoint(self):
         from clocked_composition import Segment, compile_program, compose_affine
         from diagnostic_partitions import FiniteContract
         initial = [(compile_program((Segment(p, 1, 7),), "affine")[0], p)

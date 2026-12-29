@@ -1,6 +1,6 @@
 # Contact, nested motion and marked phases
 
-Open [index.html](index.html) locally. This maintained MV010 demonstration follows marked objects across geometries. It uses a continuously rotating triangle around successive contact vertices. The gear inset is a separate ideal coupling, not a collision-checked physical assembly.
+Open [index.html](index.html) locally. This maintained demonstration follows marked objects across geometries. It uses a continuously rotating triangle around successive contact vertices. The gear inset is a separate ideal coupling, not a collision-checked physical assembly.
 
 ## Equal-edge rolling
 

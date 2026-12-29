@@ -1,6 +1,6 @@
-# How much of the computation can a word carry?
+# Designing a word that does useful work
 
-[First word and comparison criteria](REPRESENTATION.md)
+A good place to start is a pair of situations that look alike until you try to do something. Choose the next operation first. Then decide which distinctions deserve a place in the word.
 
 Consider a triangle moving around a hexagon. Six contacts bring it back to its start. A marked triangle inside has turned once clockwise. Outside it has turned three times clockwise. The endpoint and final orientation alone conceal this difference. If the question includes accumulated spin, the representation must preserve a lifted angle. If the question concerns only which side touches next, the contact count modulo three suffices.
 
@@ -8,7 +8,7 @@ Consider a triangle moving around a hexagon. Six contacts bring it back to its s
 
 A letter has a permanent identity, numerical assignment and alphabet membership. Record which alphabet and version supplied it. Two equal integers can have different types. An alphabet can carry relationships such as adjacency, addition, reflection or a group action. For a particular application say which operations are defined and which distinctions matter. We have no universal definition or prescribed layout for every application.
 
-A **context** states how to read a letter and where a transformation applies. In [the contexts example](contexts/README.md), atom 5 advances five ticks, scales a slope of 5 to 1 modulo 12, or generates a new wheel of size 60. The atom survives unchanged. A point on the new wheel has its own identity. To transfer j from n to m at equal angle, require n to divide jm. The old point 5 maps to 25. New point 26 has no exact preimage. A remainder operation answers a different question. Tag stored answers with the descriptor, interpretation, observation and source revision. Never infer authority from a numerical key.
+A **context** states how to read a letter and where a transformation applies. In [the contexts example](contexts/README.md), atom 5 advances five ticks, scales a slope of 5 to 1 modulo 12, or generates a new wheel of size 60. The atom survives unchanged. A point on the new wheel has its own identity. To transfer j from n to m at equal angle, require n to divide jm. The old point 5 maps to 25. New point 26 has no exact preimage. A remainder operation answers a different question. Tag stored answers with the descriptor, interpretation, observation and source revision. A numerical key alone cannot establish which interpretation was used.
 
 A **word** can be a description, a point, an action or a summary. The original [Fold–Spin sources](history/README.md) motivate preserving quotient as well as remainder. For a positive period d, writing x=qd+r with 0≤r<d makes the carry in addition part of the turn count, including on negative inputs. Dropping q loses winding. Keep the source conventions when replaying historical programs. This example does not prescribe a new serialization for them.
 
@@ -49,8 +49,14 @@ The [SQLite machine](MACHINE.md) retains a full undirected partition because eve
 
 These are design commitments and bounded demonstrations. [Historical studies](studies/README.md) explore automatic discovery and adaptation. They do not establish a general synthesizer, execution engine or preferred instruction set.
 
-## Research hypothesis for AI
+## Let the representation suggest a relationship
 
-An AI given these contracts might discover a representation in which an operation becomes simpler, then transfer the result as a small description, composition law, witness and executable check. The difficult test is whether another researcher can use it on unfamiliar inputs without reconstructing the original reasoning.
+Write the contact sequence two ways. On the 30-tick dial the numbers start 0, 11, 22, 3. In paired letters they start Ap, Bq, Cr, Ds. Follow only the first place and a six-step cycle appears. Follow the other and a five-step cycle appears. On the dial, adding 11 makes it easy to ask whether the walk visits every tick. The same information offers two different starting points for discovery.
 
-A future comparison could randomize matched unseen tasks across isolated sessions with the same model, compute budget, examples, mathematical facts, compiler, solvers and conventional libraries. Compare ordinary tools with an equally informed group also using the Transform Language descriptions. Include a plain-text version of the same hints to isolate format effects. Separate search and preparation cost from downstream execution. Blind independent evaluators to condition. Score correctness, counterexamples, exact recovery when required, total effort, and reuse by a fresh AI and a human on changed tasks. Include tasks where direct arithmetic should win. Control leakage and repeated attempts before interpreting any difference. This is a proposal only.
+A second example uses a strip of points clustered around the diagonal. If both coordinates move together, try writing the second as its displacement from the first. In the [coordinate examples](COORDINATE-EXPERIMENT.md), this removes false combinations for one set of points. A pair of crossed diagonals resists the same trick. Count the extra points before concluding that a change of alphabet simplified a problem.
+
+## Check a design before trusting it
+
+Give a second implementation the original input. Compare both answers, then try an edit that preserves the first answer. In the [connectivity machine](MACHINE.md) the independent graph traversal checks a partition calculation. A matching partition can justify reusing a parent summary while a changed path still needs recording at the leaf. In the [finite checker](DIAGNOSTIC-PARTITIONS.md) a distinguishing sequence gives a concrete reason to split two states.
+
+The cost of finding, building and updating the spelling belongs in the comparison. A compact word can require an expensive dictionary. A useful mental picture can be slower to execute than a direct array lookup. See [performance and limitations](PERFORMANCE.md).

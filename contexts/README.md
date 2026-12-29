@@ -8,7 +8,7 @@ python3 -m unittest contexts.test_words
 (cd contexts && node check.js)
 ```
 
-Node is optional. This bounded MV010 example illustrates a design contract. Its binary layout is experimental.
+Node is optional. This bounded example illustrates a design contract. Its binary layout is experimental.
 
 An atom retains its alphabet tag, version and integer. The atom numbered 5 on a 12-wheel with slope 5 and offset 2 can indicate a step of 5, a new slope 25 mod 12 = 1 or an expansion by the third prime to 60 positions. The context fixes the operation on the first axis. The first two operations return parameters. The last returns a descriptor. None renumbers the letter. A point with number 5 in the original wheel belongs to a different alphabet, identified by the full bare descriptor. Exact transfer creates point 25 on the finer grid. Point 26 cannot be transferred back at the same angle. Reducing modulo 12 is a different question.
 
