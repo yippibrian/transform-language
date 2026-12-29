@@ -8,6 +8,12 @@ A word can be a value, operand, index key, summary and result. A reusable repres
 
 The [machine contract](MACHINE.md) uses elementary quotient algebra. A homomorphism respects composition, its kernel is a congruence for total operations, and typed partial operations require compatibility of domains as well. Finite algebras and compositional semantics supply this vocabulary. In abstraction terms we require exact answers on specified observations. Sound overapproximation alone would allow false connections. Compare the [tree automata Myhill–Nerode construction](https://www.eecs.harvard.edu/shieber/Projects/Transducers/Papers/comon-tata.pdf) for finite contextual distinctions. None of these ideas is claimed as new.
 
+### Choosing a finite checker
+
+Use `FiniteContract.check_observations` to ask whether two inputs with the same proposed representation can give different observations after a permitted operation sequence. Check the returned word and outcomes. The existing named-correction example in [test_diagnostic_partitions.py](test_diagnostic_partitions.py) starts from two displays of (2, 2). Correcting the original occurrence gives (5, 2) or (2, 5). A difference in whether an operation is defined also counts.
+
+Use `check_projection` when an update must return the next represented value itself. The three-state cycle test has a constant observation. The projection that records whether the state is 2 passes the observation check, yet states 0 and 1 have different projected successors. Run `python3 -m unittest -v test_diagnostic_partitions.FiniteContracts` to replay these examples.
+
 ### Why the question matters
 
 With joint success of both designated left-to-right connections as the only observable, the [Research companion](https://github.com/yippibrian/reasoning-bundle-reasoning/blob/3dabcf377d7eb4041fcbf7b7e46db43014225605/research/panel-companion/companion.tex) reports 12 undirected and 16 directed classes for join alone. With arbitrary constant panels, one hole, fixed purchases, join and overlay, the counts become 15 and 355. This is a grammar-dependent classification. Our six pair observations already distinguish all 15 undirected states without extension. The SQLite application retains the undirected contract. The separate MV003 replay includes directed classification.
