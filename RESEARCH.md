@@ -31,7 +31,7 @@ For acceptable outputs, see the [coordination example](REPRESENTATION.md#exact-a
 | [Samet's quadtree component labeling](https://www.cs.umd.edu/~hjs/pubs/SametJACM81.pdf) and [Bodlaender et al. on connectivity DP](https://pure.tue.nl/ws/files/57608658/journaldeterministic_complete.pdf) | Hierarchical processing and separator partitions have prior art. Charge for the number of contacts in a separator. This chain has fixed separators by construction. |
 | [Holm, de Lichtenberg and Thorup](https://di.ku.dk/forskning/Publikationer/tekniske_rapporter/tekniske-rapporter-1997/97-17.pdf) | General fully dynamic connectivity supports a different edit language. Compare it before claiming advantages for arbitrary graph updates. Simple insertion-only union-find cannot handle our cuts. |
 | [McEliece and Posner](https://doi.org/10.1214/aoms/1177693169) and [Abroshan, Gohari and Jaggi](https://arxiv.org/abs/1505.01110) | An input may permit several answers. The number of messages depends on which responses can serve several inputs. |
-| [Larkin and Simon](https://www.sciencedirect.com/science/article/pii/S0364021387800265) | Information can be equally available in two representations while the work needed to find a relationship differs. |
+| [Larkin and Simon](https://mechanism.ucsd.edu/bill/teaching/F12/cs200/Readings/larkin.whyadiagramissometimesworth.1987.pdf) | Information can be equally available in two representations while the work needed to find a relationship differs. |
 
 ## Width-three distances under serial composition
 

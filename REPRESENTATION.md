@@ -54,7 +54,7 @@ Distinguish **occurrence, value and role**. With lengths (1,2,3,2), exchanging t
 - [Burris and Sankappanavar, II §§5–6](https://www.math.uwaterloo.ca/~snburris/htdocs/UALG/univ-algebra2012.pdf) give the congruence and homomorphism background. Partial actions here explicitly expose definedness.
 - [Reynolds on abstraction](https://www.cs.cmu.edu/~crary/819-f09/Reynolds83.pdf) motivates relating implementations through permitted clients. Timing or access to raw storage changes the clients.
 - [Blackwell on comparison of experiments](https://celebratio.org/Blackwell_DH/article/26/) gives the broader decision context. Our sufficiency test is deterministic factorization of a specified answer, without a statistical model.
-- [Larkin and Simon (1987)](https://www.sciencedirect.com/science/article/pii/S0364021387800265) distinguish available information from the search and inference it affords. A later review could ask whether unfamiliar relations are found and transferred with fewer false conjectures under matched time, training, tools and conversion costs. Separate people from models and counterbalance notation. No such comparison has run here.
+- [Larkin and Simon (1987)](https://mechanism.ucsd.edu/bill/teaching/F12/cs200/Readings/larkin.whyadiagramissometimesworth.1987.pdf) distinguish available information from the search and inference it affords. A later review could ask whether unfamiliar relations are found and transferred with fewer false conjectures under matched time, training, tools and conversion costs. Separate people from models and counterbalance notation. No such comparison has run here.
 
 ## Which identity must travel?
 

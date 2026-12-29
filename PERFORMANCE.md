@@ -27,8 +27,8 @@ two equally sized columns, circular order down the left and up the right.
 This is the planar partition monoid (rotate the standard two-row drawing);
 unlike the Jones/Temperley–Lieb pairing subfamily, arbitrary block sizes
 are allowed, and internal components contribute no scalar weight. See
-[East, Mitchell, Ruškuc and Torpey, Congruence lattices of finite diagram monoids](https://www.sciencedirect.com/science/article/pii/S0001870818301919)
-and [Dorn et al., sphere cut branch decompositions](https://doi.org/10.1007/11561071_11).
+[East, Mitchell, Ruškuc and Torpey, Congruence lattices of finite diagram monoids](https://arxiv.org/abs/1709.00142)
+and [Dorn et al., sphere cut branch decompositions](https://www.ii.uib.no/publikasjoner/texrap/pdf/2005-303.pdf).
 The latter uses noncrossing partitions in planar separator algorithms;
 our fixed strip is not a general separator or fully dynamic graph algorithm.
 The historical 15 unrestricted four-port codes remain unchanged.

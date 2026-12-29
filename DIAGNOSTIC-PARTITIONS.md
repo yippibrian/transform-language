@@ -75,7 +75,7 @@ occurrences and noninteger positions and accepts a one-pass iterable.
 The [clocked example](CLOCKED-COMPOSITION.md) supplies the two phases in the table. For the boundary examples see [the network model](MACHINE.md) and [the diagnostic tests](test_diagnostic_partitions.py). The [partition refinement example](studies/partitions/discover.py) uses elementary translations for a binary operation.
 
 Refinement is standard finite automaton minimization. [Paige and Tarjan
-(1987)](https://doi.org/10.1137/0216062) study more efficient partition refinement
+(1987)](https://scholarsmine.mst.edu/math_stat_facwork/349/) study more efficient partition refinement
 algorithms; this deliberately simple fixed-point implementation does not
 implement their algorithm. Elementary translations are the finite-algebra
 congruence construction; see the universal algebra reference in
