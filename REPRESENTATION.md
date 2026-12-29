@@ -15,6 +15,24 @@ Fix a common population, queries and permitted actions, including failure. Compa
 5. **Verification.** Name the trusted evidence, fault class and acceptance relation. Decoding a fabricated tick and re-encoding it accepts every substitution. Compare against an independently recorded walk or measured mark. The tests check implementation agreement, not independent physical evidence. [Typed relations](EXPERIMENT-002.md) similarly separates supplied premises from authentication.
 6. **Discovery.** Compare search under a fixed vocabulary and budget. A learner allowed single-coordinate equality can express “same heading” with one place test. On a lone tick, equality to one constant cannot select its five possible values. Adding a modular predicate removes that barrier. Conversely a one-tick cyclic successor needs both places to change. This is a language-relative separation, not evidence about people or models.
 
+## Transformational completeness
+
+Use **representational capability** as the broader design question and **transformational completeness** as a contract-relative description, not a new algebra. For a typed object space X, let Φ_X map its objects to represented states. Each declared observation must factor through Φ_X. For a permitted partial transformation T: X → Y, require that Φ_X(x) = Φ_X(x′) implies equal definedness of T, and, when defined,
+
+    Φ_Y(T(x)) = Φ_Y(T(x′)).
+
+Equivalently, the induced operation on represented states is well-defined and commutes with the concrete operation. This may use a different output representation Φ_Y when the space changes. For operations with several inputs, require independence from the representative in every argument position, with any required shared context included in the contract. Distinguish mathematical definedness from external authorization.
+
+A correct answer to a single query need not leave enough information for a later query or action. If the conditions above hold at every reachable typed interface and all declared observations factor there, induction gives operational correctness and persistence for every finite permitted composition. This is the existing congruence argument, not a separate closure assumption. If the contract changes, reassess sufficiency. Inverse, reconstruction, diagnostic and repair operations are covered only when their targets, applicability, references and any permitted supplementary evidence are specified.
+
+The three maintained demonstrations make different parts of that contract visible:
+
+- [Contact](contact/README.md) uses the full displacement, lifted heading and count for motion composition; its smaller phase view has a narrower contract. Exact composition and prefix cancellation do not identify the original contact order.
+- [Contexts](contexts/README.md) exposes input and output types: the permanent atom may select an expansion, while exact point transfer depends on both descriptors and may fail. The supplied interpreter fixes the vocabulary.
+- [Cyclic](cyclic/README.md) has equal current distances for masks 1127 and 1126, but deletion of 0→1 separates them. Distance answers alone are not an operational congruence for those deletions. The surviving-path word supports the stipulated deletions; the authoritative graph is needed for stronger operations.
+
+The [research navigation](RESEARCH.md) describes the complementary width-three result: exact contextual equivalence for fresh finite undirected panels with nonnegative weights, ordered serial joins and a fixed outer cross-distance observation (provisional C031). The Boolean example has 128 raw cross blocks, 179 exact contextual classes and 203 unrestricted boundary partitions. The quotient characterizes the distinctions required by that context family, not arbitrary edits or a minimum-cost implementation; both 179 and 203 classes require eight bits in fixed-width dense storage. No minimum probe family, efficient direct composition algorithm or general performance superiority follows from the characterization.
+
 ## Costs and design implications
 
 Representational economy counts meaningful primitives or expression length under declared conventions. Storage counts actual bits, tags, dictionaries and provenance. The pair takes 3+3 bits in separate fixed fields versus 5 packed, before overhead. Computation counts construction, conversion, composition, lookup and interpretation. Incremental cost includes invalidation, rebuilding and maintaining indexes. A small summary may cost more to build than a direct answer. The [benchmarks](PERFORMANCE.md) retain the slower modular cube and table comparisons. No speed claim follows from this demo.

@@ -12,6 +12,18 @@ A **context** states how to read a letter and where a transformation applies. In
 
 A **word** can be a description, a point, an action or a summary. The original [Fold–Spin sources](history/README.md) motivate preserving quotient as well as remainder. For a positive period d, writing x=qd+r with 0≤r<d makes the carry in addition part of the turn count, including on negative inputs. Dropping q loses winding. Keep the source conventions when replaying historical programs. This example does not prescribe a new serialization for them.
 
+## Representational capability
+
+The design question is not simply whether a word can stand for an object or encode an answer. It is whether its structure supports the intended transformations and leaves a usable representation for the next operation. [Transformational completeness](REPRESENTATION.md#transformational-completeness) names this relative capability using the existing tests of sufficiency, congruence and applicability.
+
+- **Contact** composes full motion words and cancels complete prefixes in the appropriate frame. The smaller gear-phase view suffices for phase arithmetic but cannot recover an arbitrary route or its lifted motion.
+- **Contexts** makes a change of descriptor a typed result in its own right. Expansion from 12 to 60 positions supports exact transfer of point 5 to point 25; the reverse transfer of point 26 is not defined at the same angle. A representation must retain the domain and interpretation as well as the value. The interpreter and allowed descriptor changes are supplied, not discovered by the machine.
+- **Cyclic** shows why the current observation is not the entire operational state. Retain the surviving path word after each permitted deletion even when the distance output is unchanged. The graph remains authoritative for stronger requests such as insertion, changing costs and audit.
+
+Operational correctness for a single reported answer is weaker than preservation of future capability. When the contract supplies a representation at every reachable interface, with equal applicability and equivalent results for each permitted action, persistence under composition follows from congruence. It is not an additional independent theorem. Reversal, diagnosis, verification and repair need their own stated targets, evidence and fault models; no numerical identity grants authority.
+
+This framework links the independent demonstrations without claiming that they implement a common engine. Recognition, selection or construction of a suitable representation may itself be part of competence, rather than merely running an operation already supplied. Whether a language helps people or AI do that more effectively remains an open research question. Compare the total costs, including construction and maintenance, rather than inferring benefit from algebraic closure.
+
 ## What geometry can do
 
 In [contact](contact/README.md), combine axial displacement p, signed heading h in sixth-turns and contact count k. To append (q,j,l), the result is
