@@ -1,6 +1,6 @@
 # Source gallery
 
-Snapshots from Brian Cameron’s Transform Language collection. The maintained examples run without these files. The [checksums](SHA256SUMS) cover the selected source files relative to this directory. Keep the original notices. Inclusion grants no new license.
+Snapshots from Brian Cameron’s Transform Language collection. The maintained examples run without these files. Five historical examples that require external dependencies are omitted from this standalone checkout. The [checksums](SHA256SUMS) cover only the selected archive contents listed in the manifest, with paths relative to this directory. Keep the original notices. Inclusion grants no new license.
 
 | Source | What to inspect | Boundary or negative result |
 |---|---|---|
