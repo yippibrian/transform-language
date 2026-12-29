@@ -198,3 +198,9 @@ comparison is not a priority claim. The Reasoning Research owner
 should review the exact characterization before canonical promotion.
 No manuscripts or performance receipts are modified. D–F remain
 deferred.
+
+### Reading the width-three checks
+
+Run `python3 -m unittest -v test_diagnostic_partitions.WidthThreeDistance` to see the checks separately. In `test_boolean_profile_matches_full_context_quotient`, the finite domain consists of all 203 partitions of six labeled ports. The test compares the classes induced by profiles with those obtained by composition in both argument positions. The weighted graph oracle in `test_weighted_exterior_against_graph_oracle` samples a different domain. Its passing comparisons cannot exhaust real edge weights.
+
+For background on the algebra of partitions, see [East et al., Congruence lattices of finite diagram monoids](https://arxiv.org/abs/1709.00142). The observation and the allowed operations determine which distinctions a particular checker must preserve.
