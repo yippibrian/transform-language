@@ -2,7 +2,7 @@
 
 Suppose you have two walks and want the gear phase at the end of the second. You could replay every contact. Or you could keep a two-letter word for each walk. In the [hexagon example](README.md#your-first-word), three sides give **Ds** and another three give **Ds** again. Add the headings modulo six and the counts modulo five. The result is **Aq**, exactly the word for one lap.
 
-Why does this work? Six heading increments contribute 6 × 5 ticks to the gear. Five contacts contribute 5 × 6 ticks. Either change is invisible on a 30-tick dial. The arithmetic of each alphabet therefore discards whole turns that the gear reading would discard anyway. The length of either walk has dropped out of the calculation.
+Why does this work? Six increments of the carrier heading contribute 6 × 5 ticks to the gear. Five contacts contribute 5 × 6 ticks. Either change is invisible on a 30-tick dial. The arithmetic of each alphabet therefore discards whole turns that the gear reading would discard anyway. Building each summary from a list of contacts takes work. Once both summaries are available, combining them takes the same two modular additions regardless of how many contacts either walk contains.
 
 ## The alphabet supplies the mathematics
 

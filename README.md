@@ -2,7 +2,7 @@
 
 **How much of a computation can the mathematical structure of its representation carry?**
 
-Walk around a hexagon. You return to the same corner, but a mark on a coupled gear has moved. Can you work out where it is without replaying the walk? In Transform Language, two letters carry enough information to calculate the gear phase. You can even combine two walks by adding their letters place by place.
+Walk around a hexagon. You return to the same corner, but a mark on a coupled gear has moved. Can you work out where it is without replaying the walk? In Transform Language, two letters carry enough information to calculate the gear phase. Adding the letters place by place combines the gear-phase summaries of two walks. Their full geometric motions also depend on displacement and the frame in which each walk starts.
 
 Transform Language is an experimental language design project. We design alphabets and operations together so that the spelling of a word can expose a pattern, combine many steps into one calculation or tell us what needs updating after an edit. The examples are independent programs. The longer-term aim is to make designing such representations part of programming.
 
@@ -18,10 +18,10 @@ Enter **6** for one lap. The display goes from **Ap** to **Aq**. Repeat until yo
 
 | Place | Alphabet and assignment | Advance by one side |
 |---|---|---|
-| Heading | A–F mean 0–5 sixth-turns | Add one modulo six |
+| Carrier heading | A–F mean 0–5 sixth-turns | Add one modulo six |
 | Contact count | p–t mean 0–4 | Add one modulo five |
 
-In this ideal coupling, picture the gear face divided into 30 ticks. Each sixth of a turn contributes 5 ticks and each contact contributes 6. Read the two letter values as `h` and `k`. The [gear calculation](contact/first_word.py) is **(5h + 6k) mod 30**. “Mod 30” wraps the answer around the dial.
+In this ideal coupling, picture the gear face divided into 30 ticks. Each sixth-turn of the carrier heading contributes 5 ticks, and each contact contributes 6. Read the two letter values as `h` and `k`. The [gear calculation](contact/first_word.py) is **(5h + 6k) mod 30**. “Mod 30” wraps the answer around the dial.
 
 - After one side, **Bq** means (1, 1). The mark is at 5 + 6 = **11 ticks**.
 - After one lap, **Aq** means (0, 1). The heading has reset, yet the mark is **6 ticks** from home.
