@@ -34,6 +34,20 @@ Read [the design](DESIGN.md) and try the three independent demonstrations with P
 
 Read [performance evidence](PERFORMANCE.md) before choosing a representation. See [the replay shelf](studies/README.md) for earlier exploratory programs and [research navigation](RESEARCH.md) for proofs, open questions and ownership. The demos share mathematical questions and operate independently of SQLite.
 
+## Representational capability
+
+The original idea was to make the spelling of a word carry mathematical structure on which transformations can act. The three demonstrations extend that idea: judge a representation not only by what it can answer now, but also by what it allows a machine or operator to do next.
+
+| Demonstration | Capability carried by the representation |
+|---|---|
+| [Contact](contact/README.md) | Compose motion summaries in their moving frames without replaying every contact; recover an interval from complete prefixes under the stated schedule. |
+| [Contexts](contexts/README.md) | Change a typed representational space as well as a value within it; distinguish exact transfer from a lossy or differently interpreted operation. |
+| [Cyclic](cyclic/README.md) | Retain surviving paths needed for future deletions, even when the current distance answer has not changed. |
+
+These are complementary aspects of one design question, not a single implemented algorithm. **Transformational completeness** is relative to a declared family of operations and observations: the representation must preserve their applicability, results and the distinctions needed for subsequent permitted operations. A correct present answer alone need not meet that contract.
+
+See [the design principles](DESIGN.md#representational-capability) and [the precise representation contract](REPRESENTATION.md#transformational-completeness). The examples neither establish a universal language nor show that a word representation is always smaller or faster.
+
 ## Try the connectivity machine
 
 Use Python 3.10+ and a new SQLite file. No package install.
