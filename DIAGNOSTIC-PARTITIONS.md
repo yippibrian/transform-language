@@ -8,7 +8,7 @@ For [the square frame](FRAME-SELECTOR.md), allow commands (1,0) and (2,1). Read 
 
 The second demonstration enumerates middle-register shifts in a three-role ring. A diagnostic word includes a forward shift, an inverse and a decoder based on the changed membership. With known cyclic order, all 84 memberships on nine letters allow a temporary distinct-letter endpoint with a verified inverse. Just 30 permit an endpoint preserving cyclic order for every initial placement. For BCD a shift of three works if reordering is allowed. Its inverse of six restores the exact ordered input. A static page, irreversible operation, actuator fault or requirement to remain admissible at intermediate physical positions invalidates that contract. The checker verifies discrete endpoints. It makes no historical attribution.
 
-## Reusable finite contracts (milestone A)
+## Reusable finite contracts
 
 The original Moore refinement and pair search now also serve `FiniteContract`.
 A caller supplies an explicit, closed finite population, deterministic unary
@@ -59,34 +59,23 @@ Reproduction via `python3 -m unittest test_diagnostic_partitions`:
 | Contract | Result and scope |
 |---|---|
 | Frame selector | 112 to 224 classes, parity suffices; extra threshold reaches 2,464 (existing checks retained). |
-| O027 | Closed population of 140 states from the two seeds. Endpoint (17,9) at phases 4 and 5; next input-zero outputs 21 and 20, one-tick witness. |
+| Clocked endpoint | Closed population of 140 states from the two seeds. Endpoint (17,9) at phases 4 and 5; next input-zero outputs 21 and 20, one-tick witness. |
 | Four-port boundary | 15 unrestricted partitions; joint designated cross-connections, join only gives 12 classes; including overlay gives 15. Planar noncrossing space has 14, not 15. |
 | Width-two distance | 24 states from selected weighted seeds closed under capped-distance join, 11 cross-block classes; cap 3 conflates distance >=3 with unreachable. Cross block suffices in this population and agrees with capped min-plus for every pair. Does not reproduce the unrestricted proof. |
 | Selective occurrence | A named correction distinguishes equal displayed values with different occurrence locations; a partial probe separately checks definedness. |
 
-O027 uses the canonical statement in Reasoning Research at the archive's
-revision a8de88f4; the original pinned source is
-[yippibrian/reasoning-bundle-symbolic-traditions at 57fcbd6](https://github.com/yippibrian/reasoning-bundle-symbolic-traditions/blob/57fcbd66e8a1b51ae6aa0789b90943dbac7b7027/research/clocked-composition/results.json).
-The distance and class-count reference is the [panel companion](https://github.com/yippibrian/reasoning-bundle-reasoning/blob/3dabcf377d7eb4041fcbf7b7e46db43014225605/research/panel-companion/companion.tex).
 The role-probe search remains a separate planning problem (choosing a legal
 experiment and inverse for an unknown initial state). This checker does not
 claim to synthesize its plans. Its input validation now rejects duplicate
 occurrences and noninteger positions and accepts a one-pass iterable.
 
-### Scope, inventory and precedents
 
-Baseline main 6a364c4 had 27 root Python files (99 tracked Python files
-including archives and subdirectories) and 17 root Markdown files. This gate
-adds no root modules or documents. The independent historical
-`studies/mv003/discover.py` stays immutable; its elementary-translation
-refinement is a reference for the generalized binary contract.
-`panels.py`, `clocked_composition.py` and `frame_selector.py` supply existing
-operations; no changes to encoding or runtime are needed. The sustained loom
-continues to consume the existing partition routine. No new benchmark was
-introduced.
+### Scope and precedents
+
+The [clocked example](CLOCKED-COMPOSITION.md) supplies the two phases in the table. For the boundary examples see [the network model](MACHINE.md) and [the diagnostic tests](test_diagnostic_partitions.py). The [partition refinement example](studies/partitions/discover.py) uses elementary translations for a binary operation.
 
 Refinement is standard finite automaton minimization. [Paige and Tarjan
-(1987)](https://doi.org/10.1137/0216062) study more efficient partition refinement
+(1987)](https://scholarsmine.mst.edu/math_stat_facwork/349/) study more efficient partition refinement
 algorithms; this deliberately simple fixed-point implementation does not
 implement their algorithm. Elementary translations are the finite-algebra
 congruence construction; see the universal algebra reference in
@@ -96,12 +85,7 @@ claim for this checker. Here witnesses are exact in the supplied model,
 rather than spurious traces of an overapproximation. This is an initial
 precedent check, not a comprehensive literature review.
 
-Next gate: six/eight-port boundary table versus direct/memoized composition,
-then width-three distance distinctions. Do not extrapolate the four-port
-finite reproduction to wider interfaces. Defer generic synthesis and hosted
-experiments until the evidence warrants them.
-
-Review regression: explicit graph traversal (reference.expand) independently
+An explicit graph traversal (reference.expand) independently
 computes the four-port operation tables; a pair-marking oracle then measures
 distinguishability and minimum continuation length for all 225 ordered pairs
 in each of the join and join-plus-overlay grammars. Every checker witness is

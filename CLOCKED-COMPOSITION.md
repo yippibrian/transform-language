@@ -1,6 +1,6 @@
 # Clocked composition study
 
-This study uses a 22-position finite affine model inspired by a documented Agrippa table and a separately documented Leipzig sector order. Historical evidence and the modern hypothesis have distinct owners. See the [Symbolic Traditions source and model review](https://github.com/yippibrian/reasoning-bundle-symbolic-traditions/pull/40). The operands here are numeric positions, with no historical datasets or bundle runtime required.
+The [example](clocked_composition.py) acts on 22 positions. A phase selects a rule, and the direction of travel determines which rule comes next. Compare the result of running each step with the result of composing the rules first. The construction uses only the numbers specified in this repository.
 
 A segment stores a phase, traversal direction, and length. Context changes are explicit phase assignments at the segment boundary. The direct interpreter runs one transition per position. The two compilers use the same fold and repeated-squaring strategy, and differ in the monoid elements they store. The conventional dense baseline stores a 22-entry map. The affine representation stores two residues. Serial linkage requires the selector context as well as the return value. Two seven-step clockwise programs at phases 4 and 5 produce equal summaries, then give different answers when continued from their inherited phases.
 

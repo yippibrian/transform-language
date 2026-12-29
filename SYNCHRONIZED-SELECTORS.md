@@ -1,6 +1,6 @@
 # Inherited synchronized selectors
 
-This model extends the fixed-reset [composition study](CLOCKED-COMPOSITION.md). The seven-position phase selects a column; a four-position clock changes the direction of phase advance and suppresses the value transform at its fourth position. A run changes cadence and pace without reinitializing either phase. Those coupling rules are modern design choices, informed by separately documented registers.
+This model extends the fixed-reset [composition study](CLOCKED-COMPOSITION.md). The seven-position phase selects a column; a four-position clock changes the direction of phase advance and suppresses the value transform at its fourth position. A run changes cadence and pace without reinitializing either phase. These are explicit rules of the model.
 
 The conventional execution state is (planet phase, local phase, value), with 616 possibilities. A structured summary keeps 28 rows, one per input phase pair. A row has an output phase and two coefficients for its value map. To compose summaries, use the first row's output phase to select a row in the second summary, then compose the affine maps. Routing on the intermediate selector is what makes later operations independent of how their input phase was reached.
 

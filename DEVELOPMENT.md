@@ -6,7 +6,7 @@ Use Python 3.10 or newer with sqlite3. No runtime dependencies beyond the standa
 * panels.py generates tables with union-find. bitrows.py uses transitive closure. reference.py uses independent explicit graphs with separate vertices. Keep its seam mapping independent. verify.py requires 675 pairs, 3375 aligned triples and the three exact escape counts. Add failing examples for every new mode.
 * test_machine.py checks both broken constant composition and ignored orientations in child interpreters. Their parent requires nonzero status and the intended exception. It also replays 400 seeded edits, rollback, repair and reopen. Random cases supplement the finite checks. Neither certifies SQLite crash behavior.
 * Keep history immutable and outside test discovery. The old coordinate study now raises explicit exceptions for its three internal invariants. Never promote a historical success banner to a proof.
-* Keep new layers independent of researcher workspaces. Changes to mathematical claims belong with the research owner. Record unresolved cases in review before expanding scope.
+* Keep examples runnable from a checkout. State the inputs, permitted operations and expected output. Link the relevant test and cite public sources for mathematical background.
 
 GitHub Actions runs the same make target on Python 3.12 for pull requests and pushes to main. It can also run manually. Timings are intentionally outside the gate.
 

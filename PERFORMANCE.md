@@ -7,18 +7,18 @@ No general performance advantage has been demonstrated. Each row below concerns 
 | Workload | Observations | What accounts for the difference |
 |---|---|---|
 | [SQLite panels](RESULTS.md) | Generating 768 payload bytes took 1,241 µs. Repeated aligned pairs averaged 0.076 µs with memoization and 0.096 with the table. Update ordering changed across runs. | Both reuse work. Equal-answer cutoff and a tree can benefit either. Full traversal without persistence is a different service. |
-| [Cube pair](studies/mv005/cube-times.txt) | Direct pair table 0.84 ns/action, modular 15 representation 2.12 in the recorded chain. | A small direct table fits the domain. Three feature lookups and decoding can cost more than a pair ID. |
-| [Collections](studies/mv006/replay.csv) | At size 48, one replacement and query each step, incremental 13.81 µs/step vs SIMD 17.14 and FFT 22.626. | Separate construction, edit and read columns. Update sparsity and query gap matter. Floating comparisons need error checks. |
-| [Cubic moments](studies/mv007/moments.txt) | At 768, incremental 26.77 µs vs cubic 10,961.48. Direct was faster at 12. | Extra moment information is useful only if requested. Carry bounds and extraction matter. Multiprecision is costly. |
-| [Exceptions](studies/mv009/exceptions.txt) | Sparse payload 4,928 bytes vs full 57,600. Full lookup led the recorded query comparison. | Smaller storage introduces search. Changing an exception can invalidate several upstream entries. |
+| [Cube pair](studies/symmetry/cube-times.txt) | Direct pair table 0.84 ns/action, modular 15 representation 2.12 in the recorded chain. | A small direct table fits the domain. Three feature lookups and decoding can cost more than a pair ID. |
+| [Collections](studies/collections/replay.csv) | At size 48, one replacement and query each step, incremental 13.81 µs/step vs SIMD 17.14 and FFT 22.626. | Separate construction, edit and read columns. Update sparsity and query gap matter. Floating comparisons need error checks. |
+| [Cubic moments](studies/moments/moments.txt) | At 768, incremental 26.77 µs vs cubic 10,961.48. Direct was faster at 12. | Extra moment information is useful only if requested. Carry bounds and extraction matter. Multiprecision is costly. |
+| [Exceptions](studies/exceptions/exceptions.txt) | Sparse payload 4,928 bytes vs full 57,600. Full lookup led the recorded query comparison. | Smaller storage introduces search. Changing an exception can invalidate several upstream entries. |
 | [Repair](cyclic/README.md) | Compare 512 deletions on 128 panels. The scan memoizes leaves. Both include initialization and result reads. | A tree avoids unaffected products. The logical path word uses 16 bits vs 12 for the graph. Its advantage is direct invalidation. The benchmark combines hierarchy and early cutoff. |
 | [Contact](contact/README.md) | For 32,768 intervals, cached Cartesian prefixes took 2.82 ns/answer and packed axial prefixes with basis rotation 3.06. Prefix payloads were 98,328 and 32,776 bytes. | Both skip traversal. Axial words are exact at contacts within bounds. Packing cuts payload here. A switch-based packed variant took 8.79 ns. |
 
-Use the linked procedures and [replay shelf](studies/README.md) to regenerate measurements. The [original contact output](studies/mv010/rolling.txt) reports setup separately. Cartesian methods round to the known lattice. Common phase extraction is shared. A fixed schedule allows prefix cancellation. Rebuilding edited prefixes can erase that benefit. A generated table prepays arithmetic and still needs memory accesses. A law that derives phase from existing counters can remove a separate phase update even without a table.
+Use the linked procedures and [replay shelf](studies/README.md) to regenerate measurements. The [original contact output](studies/motion/rolling.txt) reports setup separately. Cartesian methods round to the known lattice. Common phase extraction is shared. A fixed schedule allows prefix cancellation. Rebuilding edited prefixes can erase that benefit. A generated table prepays arithmetic and still needs memory accesses. A law that derives phase from existing counters can remove a separate phase update even without a table.
 
 For new comparisons match outputs, revision guarantees, error tolerances and reconstruction. Count input conversion, table preparation, indexes, retained witnesses, extraction, validation, edits and representation switches. Report cold start separately from warm batches. Payload excludes allocator and runtime overhead unless measured. Existing warm loops do not measure controlled cold-cache behavior. Before adopting an adaptive policy require independent replay, held-out mixed traces, migration costs and multiple machines. A representation chosen after seeing every timing is an oracle comparison.
 
-## Phase B: planar boundary comparison
+## Planar boundary comparison
 
 ### Prospective comparison contract (recorded before timing)
 
@@ -27,8 +27,8 @@ two equally sized columns, circular order down the left and up the right.
 This is the planar partition monoid (rotate the standard two-row drawing);
 unlike the Jones/Temperley–Lieb pairing subfamily, arbitrary block sizes
 are allowed, and internal components contribute no scalar weight. See
-[East, Mitchell, Ruškuc and Torpey, Congruence lattices of finite diagram monoids](https://www.sciencedirect.com/science/article/pii/S0001870818301919)
-and [Dorn et al., sphere cut branch decompositions](https://doi.org/10.1007/11561071_11).
+[East, Mitchell, Ruškuc and Torpey, Congruence lattices of finite diagram monoids](https://arxiv.org/abs/1709.00142)
+and [Dorn et al., sphere cut branch decompositions](https://www.ii.uib.no/publikasjoner/texrap/pdf/2005-303.pdf).
 The latter uses noncrossing partitions in planar separator algorithms;
 our fixed strip is not a general separator or fully dynamic graph algorithm.
 The historical 15 unrestricted four-port codes remain unchanged.
@@ -62,7 +62,7 @@ result. No new runtime or formal experiment is introduced.
 Replay: `python3 bench_planar.py` (POSIX resource module required).
 The [original JSON receipt](studies/planar-boundary-results.json) includes
 every mode, workload, trace digest, timings, cache counts and platform.
-Receipt SHA-256: `9be5886426f00667bedeb07cd3a7206d7121666e203a6bad1d93173599abb078`.
+
 The independent graph oracle checks all 17,424 six-port ordered
 products and 4,096 seeded eight-port products; the complete table builds
 also check closure for every pair. Identity is checked exhaustively, and
@@ -121,9 +121,4 @@ hardware-cold cache timing. Alphabet initialization was measured only once
 per process and includes scheduling noise; do not compare the common
 alphabet costs as an algorithmic advantage.
 
-This meets the bounded Phase B comparison, with a negative end-to-end
-finding for full precomputation over these short workloads. It does not
-settle an amortization threshold on other hardware or workloads, prove an
-advantage for numerical representation, or substitute for a later empirical
-edit study. The appropriate next mathematical question remains width-three
-distance sufficiency; do not add other demonstration families.
+For these short workloads, full precomputation lost end to end. A different mix of edits and queries could move the break-even point. See [the width-three example](RESEARCH.md#width-three-distances-under-serial-composition) for the separate question of which information a summary can safely omit.
