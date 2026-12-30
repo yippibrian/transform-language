@@ -57,3 +57,5 @@ The [connectivity walkthrough](MACHINE.md) changes a route without disconnecting
 - [Research](RESEARCH.md) connects the examples to published mathematics and identifies open questions.
 - [Performance](PERFORMANCE.md) compares costs, including cases where conventional methods win.
 - [Development](DEVELOPMENT.md) explains how to verify the implementations. The [source gallery](history/README.md) and [recorded comparisons](studies/README.md) are optional archives with separate requirements.
+- [Quadratic arithmetic](quadratic/README.md) compares exact coefficient grids with polynomial expansion and tests when a conjugate product is rational.
+- [Prime splitting](followup/README.md) builds field fingerprints and shows what is lost by evaluating before composition.
