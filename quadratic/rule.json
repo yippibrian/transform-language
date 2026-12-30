@@ -1,0 +1,59 @@
+{
+  "axis": "quad.v1/a",
+  "basis": [
+    "1",
+    "a",
+    "b",
+    "ab"
+  ],
+  "counterexamples": [
+    [
+      [
+        "1",
+        "b"
+      ],
+      [
+        "4",
+        "0",
+        "2",
+        "0"
+      ]
+    ],
+    [
+      [
+        "a",
+        "ab"
+      ],
+      [
+        "-8",
+        "0",
+        "-4",
+        "0"
+      ]
+    ]
+  ],
+  "law": "commuting",
+  "schema": "scalar-relative/1",
+  "squares": {
+    "quad.v1/a": 2,
+    "quad.v1/b": 3
+  },
+  "supports": [
+    [
+      "1",
+      "a"
+    ],
+    [
+      "1",
+      "ab"
+    ],
+    [
+      "a",
+      "b"
+    ],
+    [
+      "b",
+      "ab"
+    ]
+  ]
+}

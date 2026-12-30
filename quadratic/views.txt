@@ -1,0 +1,36 @@
+source (1)*a + (1)*b and (-1)*a + (1)*b
+  table [('1', '0'), ('a', '1'), ('b', '1'), ('ab', '0')]
+  grid  [[('1', '0'), ('a', '1')], [('b', '1'), ('ab', '0')]]
+  1,a,c,ac ['0', '1', '0', '1/2']
+  table [('1', '0'), ('a', '-1'), ('b', '1'), ('ab', '0')]
+  grid  [[('1', '0'), ('a', '-1')], [('b', '1'), ('ab', '0')]]
+  1,a,c,ac ['0', '-1', '0', '1/2']
+  sum (2)*b
+  product (1)*1
+transfer (4)*a + (-3)*b and (-4)*a + (-3)*b
+  table [('1', '0'), ('a', '4'), ('b', '-3'), ('ab', '0')]
+  grid  [[('1', '0'), ('a', '4')], [('b', '-3'), ('ab', '0')]]
+  1,a,c,ac ['0', '4', '0', '-3/2']
+  table [('1', '0'), ('a', '-4'), ('b', '-3'), ('ab', '0')]
+  grid  [[('1', '0'), ('a', '-4')], [('b', '-3'), ('ab', '0')]]
+  1,a,c,ac ['0', '-4', '0', '-3/2']
+  sum (-6)*b
+  product (-5)*1
+exception (2)*1 + (1)*a + (1)*b + (1)*ab and (2)*1 + (-1)*a + (1)*b + (-1)*ab
+  table [('1', '2'), ('a', '1'), ('b', '1'), ('ab', '1')]
+  grid  [[('1', '2'), ('a', '1')], [('b', '1'), ('ab', '1')]]
+  1,a,c,ac ['2', '1', '1', '1/2']
+  table [('1', '2'), ('a', '-1'), ('b', '1'), ('ab', '-1')]
+  grid  [[('1', '2'), ('a', '-1')], [('b', '1'), ('ab', '-1')]]
+  1,a,c,ac ['2', '-1', '-1', '1/2']
+  sum (4)*1 + (2)*b
+  product (-1)*1
+case | support shortcut | coefficient shortcut | relative (1,b)
+linear | True | True | (17, 0)
+diagonal | True | True | (-15, 0)
+difference | True | True | (-5, 0)
+factored | True | True | (-42, 0)
+fixed | False | False | (31, 12)
+common-a | False | False | (-14, 8)
+hidden-cancellation | False | True | (-1, 0)
+mixed | False | False | (-76, -26)

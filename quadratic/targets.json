@@ -1,0 +1,10 @@
+{
+  "linear": [5, -2, 0, 0],
+  "diagonal": [3, 0, 0, 2],
+  "difference": [0, 4, -3, 0],
+  "factored": [0, 0, 2, 3],
+  "fixed": [2, 0, 3, 0],
+  "common-a": [0, 2, 0, -1],
+  "hidden-cancellation": [2, 1, 1, 1],
+  "mixed": [1, 2, 3, 4]
+}
