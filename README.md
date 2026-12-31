@@ -6,6 +6,11 @@ Walk around a hexagon. You return to the same corner, but a mark on a coupled ge
 
 Transform Language is an experimental language design project. We design alphabets and operations together so that the spelling of a word can expose a pattern, combine many steps into one calculation or tell us what needs updating after an edit. The examples are independent programs. The longer-term aim is to make designing such representations part of programming.
 
+To design your own representation, start with [checked views](checked_views/README.md).
+Build a coordinate map, test a proposed shortcut and find a sequence of operations
+that shows exactly when the shortcut fails. Try `python3 -m lab.walk` for a small
+runnable example using the standard library.
+
 ## Your first word
 
 From the repository root, run the following with Python 3.10 or newer. The core examples use the standard library.
