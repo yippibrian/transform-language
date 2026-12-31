@@ -1,17 +1,89 @@
 # Transform Language
 
-**How much of a computation can the mathematical structure of its representation carry?**
+**A language design project for constructing mathematically sufficient representations.**
 
-Walk around a hexagon. You return to the same corner, but a mark on a coupled gear has moved. Can you work out where it is without replaying the walk? In Transform Language, two letters carry enough information to calculate the gear phase. Adding the letters place by place combines the gear-phase summaries of two walks. Their full geometric motions also depend on displacement and the frame in which each walk starts.
+> A programming language should be able to design representations whose mathematical structure preserves the information required by their permitted transformations, observations, and corrections.
 
-Transform Language is an experimental language design project. We design alphabets and operations together so that the spelling of a word can expose a pattern, combine many steps into one calculation or tell us what needs updating after an edit. The examples are independent programs. The longer-term aim is to make designing such representations part of programming.
+Instead of treating a representation as a fixed input to programming, Transform Language investigates designing representations and operations together: choose the distinctions that matter, express them as mathematical coordinates, and check that the required operations can act on those coordinates without recovering information that has been discarded.
 
-To design your own representation, start with [checked views](checked_views/README.md).
-Build a coordinate map, test a proposed shortcut and find a sequence of operations
-that shows exactly when the shortcut fails. Try `python3 -m lab.walk` for a small
-runnable example using the standard library.
+The aim is not simply to express calculations in a different notation. It is to make **representation design itself a programmable operation**. A useful representation can turn a calculation into a local transformation, support composition without replaying the original history, or make an invalid operation visible before it is used.
+
+## One principle, several mathematical settings
+
+Each example asks which distinctions have to survive for a particular operational contract. The mathematics differs; the design question does not.
+
+| Example | Representation and supported operations | Why the contract matters |
+|---|---|---|
+| [Relational words](REPRESENTATION.md#experiment-001-relational-words) | Sets of signs in named coordinate axes; converse, rotation, composition and meet | Sign information supports these relation operations but cannot recover exact distances. |
+| [Contact transformations](contact/README.md) | Displacement, heading and contact count; composition and phase calculation | Phase alone cannot recover full motion or the original path. |
+| [Connectivity summaries](MACHINE.md) | Boundary connectivity; composition of summaries | Equal current connectivity need not support the same later edits or repairs. |
+| [Quadratic arithmetic](quadratic/README.md) | Exact coefficient coordinates with defining algebraic laws; multiplication, conjugation and norms | The arithmetic depends on the defining relations, not merely the shape of the coefficient array. |
+| [Diagnostic partitions](DIAGNOSTIC-PARTITIONS.md) | Classes of states under specified observations and actions; refinement | A later permitted operation can expose a distinction missing from a current summary. |
+
+These are complementary experiments in representation design, not five interchangeable implementations of one universal algebra.
+
+## Theory and implementation
+
+**The theory** concerns transformationally sufficient representations. Two source states may share a represented state only if the required observations agree and every permitted action has the same observable outcome (including rejection) and leads to equivalent represented states. For a closed deterministic model, this condition also guarantees agreement under every finite sequence of those actions. Corrections have to be included in the contract when required. A newly required operation may invalidate a previously valid representation; already discarded information is not automatically recoverable. See [representation contracts](REPRESENTATION.md) for the typed formulation and its assumptions.
+
+**The implementation** is an experimental language vocabulary embedded in Python, together with domain-specific interpreters and a finite construction and checking system. [Checked views](checked_views/README.md) implements the shared design cycle of declaring a representation, specifying its observations and transformations, composing operations, checking sufficiency, and refining failed representations. The [replayable finite construction format](lab/README.md#store-inspect-and-reuse) also records and rebuilds selected declarations and operations as data.
+
+It is not yet a general-purpose programming language, a common runtime for all the domain examples, or an automatic theorem prover. The finite checker establishes sufficiency over the supplied population and declared deterministic operations, not over an arbitrary mathematical domain. The specialized algebras and interpreters remain independent; the checked-view vocabulary is the first shared implementation of the design methodology.
+
+## A small language in action
+
+From a local checkout, run this example with Python 3.10 or newer. It demonstrates the complete design cycle with the standard library.
+
+```python
+from checked_views import Axis, Failure, View, sequence, traverse
+
+# Declare the representation and its observable property.
+states = range(8)
+grid = View(states, (Axis("row", "space"), Axis("column", "space")),
+            lambda i: divmod(i, 4))
+column = grid.project("column")
+observe = lambda i: i % 4
+
+# Declare permitted transformations and compose them.
+step = traverse(states, cyclic=True)
+moves = {"step": step, "twice": sequence(step, step)}
+
+# Check whether the smaller representation is sufficient.
+checked = column.check(observe, moves)
+if isinstance(checked, Failure):
+    raise ValueError(checked)
+print(checked.step((3,), "twice"))  # ((True, True), (1,))
+
+# Change the contract: no wraparound at the end.
+step = traverse(states, cyclic=False)
+moves = {"step": step, "twice": sequence(step, step)}
+failure = column.check(observe, moves)
+if not isinstance(failure, Failure):
+    raise ValueError("Expected a counterexample")
+print(failure.left, failure.right)  # 2 6
+print(column.distinguish(0, 4, observe, moves))  # ('twice', 'twice')
+
+# Construct the missing context from the retained source states.
+fixed = column.refine(Axis("end", "context"), observe, moves)
+checked = fixed.check(observe, moves)
+if isinstance(checked, Failure):
+    raise ValueError(checked)
+print(checked.step(fixed.codes[7], "step"))  # (False, (3, 1))
+```
+
+With wraparound, the column alone carries enough information. Without wraparound, states 2 and 6 share a column but disagree on what happens when stepping twice. States 0 and 4 can also be distinguished by the displayed two-operation trace: one reaches the end and refuses, the other does not. The missing operational dimension is discovered by refinement. This works because the source population remains available; a column number alone could not recreate the row.
+
+This is the common programming pattern: **declare → compose → check → diagnose → refine → reuse**. The checker compiles a sufficient view into a table of represented transitions, without needing the original source states when executing that table.
+
+## Development direction
+
+The existing Python vocabulary and finite replay format demonstrate the core workflow on bounded models. The next implementation milestone is a reusable contract interface that connects the mathematical constructors and the checked views: construct a representation, attach its observations and legal operations, compose and check them, and carry that checked contract into another construction. Demonstrate the same workflow in at least two different mathematical domains without rewriting the checking machinery. Investigate how finite distinctions can be explained by general mathematical rules rather than only by class labels. A new parser or a universal runtime is not a prerequisite.
+
+Measure the cost of construction, conversion, validation and execution against conventional alternatives. Mathematical sufficiency alone does not imply a speed advantage, minimal storage, security authorization or historical interpretation.
 
 ## Your first word
+
+Walk around a hexagon. You return to the same corner, but a mark on a coupled gear has moved. Can you work out where it is without replaying the walk? In Transform Language, two letters carry enough information to calculate the gear phase. Adding the letters place by place combines the gear-phase summaries of two walks. Their full geometric motions also depend on displacement and the frame in which each walk starts.
 
 From the repository root, run the following with Python 3.10 or newer. The core examples use the standard library.
 
@@ -57,6 +129,7 @@ The [connectivity walkthrough](MACHINE.md) changes a route without disconnecting
 
 ## Where to go next
 
+- [Checked views](checked_views/README.md) develops the construction vocabulary with runnable examples; try `python3 -m lab.walk` for a short standalone walkthrough.
 - [Design](DESIGN.md) explains how to invent a word, choose its operations and look for geometric structure.
 - [Representation contracts](REPRESENTATION.md) gives the precise tests for preserving answers, actions and corrections.
 - [Research](RESEARCH.md) connects the examples to published mathematics and identifies open questions.

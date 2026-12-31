@@ -1,6 +1,8 @@
 # Constructing representations
 
-This is a small Python vocabulary for building a view, asking what it can do and constructing a finer view when it fails. Start in the directory containing checked_views with Python 3.10 or newer. Only the standard library is required.
+Checked views is the experimental implementation of Transform Language's [central representation-design principle](../README.md#theory-and-implementation): design a representation and its operations together, retaining the distinctions its contract requires. Its small Python vocabulary supports declaring axes and views, specifying observations and transformations, composing actions, checking sufficiency, returning counterexamples, and refining views. The replayable finite format in [lab](../lab/README.md) records selected constructions as data.
+
+This is a bounded deterministic checker, not a general-purpose language or a proof system for infinite domains. The domain-specific mathematical examples retain their own laws; this vocabulary provides a shared method for testing their finite representations. Start in the directory containing checked_views with Python 3.10 or newer. Only the standard library is required.
 
     python3 -m checked_views.demo
     python3 -m checked_views.instrument
