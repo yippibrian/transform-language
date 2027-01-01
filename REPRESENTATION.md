@@ -162,3 +162,12 @@ The nine spatial test methods cover, among other things:
 Three ordered values suffice to witness all weak orders of three scalar points. The single-coordinate composition is exact over real-valued points; independent coordinates give exact Cartesian product relations. The tests do not establish general theorem proving, full satisfiability of multi-entity constraint networks, preservation of cross-coordinate correlations, or a more efficient implementation than standard encodings. The underlying point relation algebra and cube rotation group are established mathematics; no novelty or historical derivation is claimed. The experiment asks whether combining them into a compact executable *word representation* is a useful design approach.
 
 The model uses letters that denote immediate order possibilities, not the full natural-language semantics of a proposition. Projection, mixed-radix carry, a historically meaningful 72-state model, and richer relational grammar are not yet implemented.
+
+### Check the contract after renaming
+
+A bijective change of state names should transport each operation and preserve
+the specified observations and visible outcomes. Compare decoded successors
+with the reference operation, including refusals. An internally consistent
+transition table can implement a different rule if a legal label doubles as a
+control marker. See the [executable relabeling check](lab/relabel.py) and
+[usage notes](lab/README.md#test-a-change-of-names).

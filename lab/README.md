@@ -1,4 +1,4 @@
-# Finite exploration · 0.1.0rc2
+# Finite exploration · 0.1.0rc3
 
 Use Python 3.10 or later and the standard library. Run from the extracted package root after extracting the ZIP. Nothing needs to be installed. Work in a copy. The commands below create new packets. Choose fresh filenames.
 
@@ -82,3 +82,19 @@ Persist an object with dump(p). To persist a rule, keep its applicability condit
 If an operation leaves the population, extend the universe or specify rejection. For a lost distinction inspect both states, follow the trace, add an axis or change the proposed rule. An inverse requires injectivity. If a dimension search fails, first try the full source identity. Stale pins require rebuilding from the corrected parent. Reject invalid records without salvaging partial results.
 
 Naive refinement can take O(actions × states²) time. Pair search can visit states² pairs. Subset search is exponential in width. Tower rank doubles per generator. Start small. Packets allow 64 items, 262144 total canonical item characters, 4096 states, 16 axes and 32 operations per model, with bounded sequence outputs. These are format limits, not a sandbox. Use process limits and trusted code. Finite success covers only the supplied cases. An explanation needs an independent argument and general claims need proof.
+
+## Test a change of names
+
+Run `python3 -m lab.relabel` or use `from lab.relabel import run; run()`.
+The contract gives three positions, an end observation and one operation.
+Advance moves one position or refuses at the end. Change the names, keep
+the operation fixed, then translate the successor back to its position.
+Compare the observation, the success flag and the decoded successor at
+every position.
+
+The deliberately faulty version treats a site named `None` as an end.
+It builds a consistent table for its own rule, yet violates the original
+contract when that site is in the middle. Testing only the last position
+would miss the error. If any hashable label is allowed, represent absence
+separately, for instance by a separate presence flag. Check distinctness
+before building a Python dictionary because `False` and `0` compare equal.

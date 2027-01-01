@@ -159,5 +159,35 @@ class CrossChecks(unittest.TestCase):
                     remod(r,x*x,p)==z*z for x in range(p))-1)
 
 
+class Relabel(unittest.TestCase):
+    def test_all_positions(self):
+        from .relabel import compare
+
+        for names in itertools.permutations((None, 0, "", (), "stop"), 3):
+            self.assertIsNone(compare(names))
+            mismatch = compare(names, faulty=True)
+            if None in names[:2]:
+                self.assertEqual(mismatch[0], names.index(None))
+            else:
+                self.assertIsNone(mismatch)
+
+    def test_aliases(self):
+        from .relabel import compare
+
+        for names in [(None, None, "end"), (False, 0, "end"), (1, True, None)]:
+            with self.assertRaises(ValueError):
+                compare(names)
+
+    def test_none_witness(self):
+        codes = {None: (0,), "x": (0,), "y": (1,)}
+        moves = {None: "x", "x": "y", "y": "y"}
+        actions = {"next": lambda s: (None, moves[s])}
+        collision = check(codes, codes.get, actions)
+        self.assertIsInstance(collision, Failure)
+        self.assertIsNone(collision.left)
+        self.assertEqual(collision.right, "x")
+        self.assertEqual(distinguish(codes, codes.get, actions, None, "x"), ("next",))
+
+
 if __name__=="__main__":
     unittest.main()
