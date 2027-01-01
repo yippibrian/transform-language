@@ -1,5 +1,7 @@
 # Transform Language
 
+[Representation lifecycle](LIFECYCLE.md) connects alternative selection, contract changes, refinement, coarsening, verified migration and typed communication. Run `python3 -m lab.evolution` from the repository root for two worked systems.
+
 **An experimental programming model for making representation design a first-class computational activity.**
 
 Can software reason about its own mathematical representations, determine which information a transformation loses, and automatically establish whether subsequent operations remain valid?

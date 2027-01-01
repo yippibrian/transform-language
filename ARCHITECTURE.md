@@ -1,5 +1,7 @@
 # Architecture and implementation scope
 
+[Representation lifecycle](LIFECYCLE.md) connects alternative selection, contract changes, refinement, coarsening, verified migration and typed communication. Run `python3 -m lab.evolution` from the repository root for two worked systems.
+
 [Home](README.md) · [Concepts](CONCEPTS.md) · [Experiments](EXPERIMENTS.md)
 
 Representation contracts are the common design abstraction: bind a mathematical representation to declared observations, permitted transformations and their outcomes. The project implements several domain algebras and a small shared vocabulary for constructing, checking and refining finite representations. The following map separates what exists today from the goal of integrating these facilities.
