@@ -8,6 +8,12 @@ Can software reason about its own representations, determine what information a 
 
 The finite checker already reasons about a supplied representation contract: it can exhibit a collision, find permitted operations that expose a lost distinction, and construct a stable refinement from the retained source. Automatic proposal of useful scalable representations, general applicability proofs and explanation of discovered finite classes as mathematical formulas are open problems. A system that merely gives an existing algorithm another syntax has not demonstrated a general representation-design capability.
 
+## From finite refinement to representation discovery
+
+The longer-term objective is to move beyond checking a representation proposed by the programmer. Given a source model and a declared contract, investigate whether software can propose candidate representations (e.g. quotients, coordinate projections, invariants or algebraic laws), find counterexamples, repair the candidates, and construct checked operations that remain useful in other problems.
+
+The existing finite tools provide building blocks: search within a supplied coordinate vocabulary, compute behavioral partitions, and refine an existing key. A minimal class count is not a prescription for an efficient or explanatory mathematical encoding. Search cost, interpretation, applicability, construction, updates and execution all matter. Compare discovery against direct design using the same available information, resources and requirements. Do not reward unnecessary dimensions or dependencies. General representation synthesis and automatic mathematical explanation are research objectives, not delivered features.
+
 ## Questions to explore
 
 | Question | Example to inspect | What remains open |
