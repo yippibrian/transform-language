@@ -2,6 +2,12 @@
 
 A representation can expose a symmetry, carry an operation or make a mistake easy to locate. The challenge is to say which of those benefits comes from the representation and which comes from the algorithm, precomputation or choice of task.
 
+## The central research question
+
+Can software reason about its own representations, determine what information a transformation loses, and establish whether subsequent operations remain valid? The aim is a reusable methodology for representation design, not another collection of specialized algorithms. Established ideas from quotient algebra, finite-state abstraction, composition and incremental computation provide building blocks. The research contribution would be making their design, discovery and validation accessible in a coherent programming model; it is not assumed to be new mathematics.
+
+The finite checker already reasons about a supplied representation contract: it can exhibit a collision, find permitted operations that expose a lost distinction, and construct a stable refinement from the retained source. Automatic proposal of useful scalable representations, general applicability proofs and explanation of discovered finite classes as mathematical formulas are open problems. A system that merely gives an existing algorithm another syntax has not demonstrated a general representation-design capability.
+
 ## Questions to explore
 
 | Question | Example to inspect | What remains open |
@@ -11,6 +17,28 @@ A representation can expose a symmetry, carry an operation or make a mistake eas
 | How can a word expose a hidden mistake? | [Named occurrences](REPRESENTATION.md#which-identity-must-travel) and [finite tests](DIAGNOSTIC-PARTITIONS.md) | How quickly can a short distinguishing sequence be found as the state space grows? |
 | Which edits leave a summary reusable? | [Network edits](MACHINE.md) and [path deletion](cyclic/README.md) | When does maintaining an index cost more than starting over? |
 | How much inference fits into a letter operation? | [Typed relations](EXPERIMENT-002.md) and [synchronized clocks](SYNCHRONIZED-SELECTORS.md) | Which combinations require remembering a shared intermediate value? |
+
+## Practical evaluation
+
+The following are proposed evaluation directions built on existing public demonstrations, not claims that new end-to-end benchmarks have already been run. Prioritize showing that the same design-and-check workflow is useful across domains over adding unrelated mathematical examples.
+
+| Workload | Starting point in the repository | Matched conventional comparison |
+|---|---|---|
+| Dynamic graphs | [Connectivity](MACHINE.md) and [cyclic path deletion](cyclic/README.md): preserve boundary relationships and named edits when edges change | Direct graph traversal after the same edits; a suitable maintained connectivity structure with equal update and query guarantees. A fixed separator model cannot establish results for arbitrary dynamic graphs. |
+| Incremental computation | [Synchronized selectors](SYNCHRONIZED-SELECTORS.md): retain enough context to reuse summaries after earlier edits | Direct evaluation, cached summaries and a conventional segment tree using an equivalent transition representation. Separate the effect of the tree from the effect of the representation. |
+| Geometry | [Contact motion](contact/README.md) and [coordinate changes](COORDINATE-EXPERIMENT.md): transform structured relationships without reconstructing full coordinates | Direct numerical geometry or exact lattice arithmetic as appropriate, with equivalent precision, queries, conversion and reconstruction guarantees; compare cached alternatives too. |
+
+In each domain, first declare the source states or objects, required observations, allowed transformations, correction semantics and failure behavior. Then propose or discover a representation, check it against the contract, and change an operation or requirement to test its limits. A useful negative result identifies exactly which distinction was missing or which assumption failed.
+
+Evaluate the following separately:
+
+- **Correctness:** agreement with an independent oracle, rejected inputs, boundary cases and counterexamples when assumptions change.
+- **Design effort and usability:** time and work to produce a correct implementation, explicit assumptions, errors and corrections; source length alone is not a measure of difficulty.
+- **Execution and memory:** elapsed time, logical work, actual memory where measured, and storage for retained source data, keys, indexes and evidence.
+- **Setup and maintenance:** representation discovery/construction, conversion, validation, edit and rebuild costs, amortized over realistic query and update workloads.
+- **Transfer:** whether a design rule produces a falsifiable prediction about a materially different problem, whether that prediction holds, and whether a fresh implementer can apply the resulting knowledge. A renamed or reparameterized example is not evidence of cross-domain transfer.
+
+Compare equivalent guarantees and strong conventional alternatives on the same inputs with documented workloads. Do not treat the finite checker's cost, a small representation, fewer lines of code, or the use of a named vocabulary as proof of a performance or usability advantage. Consult [Performance](PERFORMANCE.md) for existing comparisons and their limitations. Report non-use, failed transfers, incomplete comparisons and cases where ordinary implementations win.
 
 ## What the checker compares
 
