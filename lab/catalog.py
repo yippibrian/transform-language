@@ -7,6 +7,8 @@ RULES = [
  ("select","procedure","subsets","nonempty coordinate subsets within limit","check every undominated candidate","exponential search excludes constant empty key",["model"]),
  ("instantiate","procedure","procedure + apply","matching source interface and shape","replay all steps on the replacement root","require steps replace the entire contract",["reuse"]),
  ("translate","rule","factor","target constant on each source class","compare both directions for equivalence","matching class counts do not suffice",[]),
+ ("combine","procedure","checked_views.finite.combine","same nonempty states and fixed-width tuple keys in each mapping","align by state and recheck the combined model with check","more coordinates need not separate more states",["model"]),
+ ("derive","procedure","factor","compute one value per distinct key and map it back to states","use factor from old keys to proposed values to check derivability","a derived value cannot recover lost distinctions",["translate"]),
  ("separate","procedure","distinguish","closed deterministic finite actions","BFS over pairs with visible outcomes","omitted operations remain untested",[]),
  ("repair","procedure","residual","retain initial key and distinguish all futures","recheck with check and compare against separate","new action can split old classes",["separate"]),
  ("symmetry","rule","symmetry","permutation commutes with each named operation","check all states and preserve observations and key partition","renamed actions are excluded",[]),
