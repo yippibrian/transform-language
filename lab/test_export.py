@@ -36,7 +36,7 @@ class Export(unittest.TestCase):
         }
         self.assertEqual(actual, {row[66:]: row[:64] for row in pins})
         self.assertEqual("checked_views/construct.py" in actual, views)
-        outputs = [run(root, "lab." + name) for name in ("start", "walk", "catalog", "boundary")]
+        outputs = [run(root, "lab." + name) for name in ("start", "walk", "catalog", "boundary", "relabel")]
         packet = b""
         for generation in range(1, 5):
             packet = run(root, "lab.example", str(generation), data=packet)
