@@ -15,6 +15,30 @@ Fix a common population, queries and permitted actions, including failure. Compa
 5. **Verification.** Name the trusted evidence, fault class and acceptance relation. Decoding a fabricated tick and re-encoding it accepts every substitution. Compare against an independently recorded walk or measured mark. The tests check implementation agreement, not independent physical evidence. [Typed relations](EXPERIMENT-002.md) similarly separates supplied premises from authentication.
 6. **Discovery.** Compare search under a fixed vocabulary and budget. A learner allowed single-coordinate equality can express “same heading” with one place test. On a lone tick, equality to one constant cannot select its five possible values. Adding a modular predicate removes that barrier. Conversely a one-tick cyclic successor needs both places to change. This is a language-relative separation, not evidence about people or models.
 
+## What is guaranteed, and how?
+
+State both the property being preserved and the evidence for it. They are separate design decisions, not one scale of completeness.
+
+| Guarantee | Required property |
+|---|---|
+| Lossless | The representation determines the specified original information. |
+| Observational | Every declared observation, including those after permitted operation sequences and relevant definedness or rejection, is determined by the representation. |
+| Operational | Each permitted operation has a well-defined represented outcome and successor key, independent of the source representative. |
+| Compositional | The declared composition law on representations agrees with source composition in all required argument positions and contexts. |
+| Update or correction | A stipulated edit yields its required revised result using retained information and any explicitly permitted supplementary evidence. |
+| Verification | A stated fault model, trusted evidence and acceptance relation establish what can actually be checked. |
+
+An observation-only representation can determine all future observations without supporting transitions between its own keys. For example, take a three-state cycle with constant observable output and always-defined steps. A key that records only whether the state is 2 suffices for every observation, but states 0 and 1 share a key and their successors do not. See [the two finite checks](DIAGNOSTIC-PARTITIONS.md#reusable-finite-contracts). A checked operational table is a stronger execution obligation for that contract; it does not imply reconstruction of source states or authorization of external effects.
+
+| Evidence or enforcement | What it establishes |
+|---|---|
+| Example checked | Selected cases agree; other cases remain untested. |
+| Finite exhaustive | All relevant distinctions or transitions in a complete declared finite model have been checked. With the appropriate closure and congruence conditions this can establish agreement for arbitrary finite operation sequences in that model. |
+| Algebraically established | A law has a mathematical proof under stated assumptions, which may include unbounded families beyond a finite test population. |
+| Runtime enforced | Actual executions are constrained by a specified implementation mechanism; the mechanism and its assumptions need their own evidence. |
+
+These are not a single ascending hierarchy. Runtime enforcement of an incomplete contract does not make its specification correct; a proved law does not guarantee that a particular implementation conforms to it. A bounded exhaustive check is a proof of the checked finite statement, not automatically a general theorem. For each capability document its domain, assumptions, required property, evidence, checks, and what happens when its contract changes.
+
 ## Transformational completeness
 
 Use **representational capability** as the broader design question and **transformational completeness** as a contract-relative description, not a new algebra. For a typed object space X, let Φ_X map its objects to represented states. Each declared observation must factor through Φ_X. For a permitted partial transformation T: X → Y, require that Φ_X(x) = Φ_X(x′) implies equal definedness of T, and, when defined,
