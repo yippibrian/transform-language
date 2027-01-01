@@ -4,7 +4,7 @@ from itertools import product
 from math import prod
 from types import MappingProxyType
 from .model import Axis, Failure, build
-from .finite import labels, orbit, residual, sequence, traverse, use
+from .finite import combine, labels, orbit, residual, sequence, traverse, use
 
 
 @dataclass(frozen=True, init=False)
@@ -37,6 +37,16 @@ class View:
         """Join another source observation, possibly splitting a class."""
         return View(self.codes, self.axes+(axis,),
                     lambda x: self.codes[x]+(feature(x),))
+
+    def derive(self, axis, transform):
+        """Add a value computed once per distinct old key, without splitting it."""
+        values = {k: transform(k) for k in dict.fromkeys(self.codes.values())}
+        return self.extend(axis, lambda x: values[self.codes[x]])
+
+    def join(self, other):
+        """Combine axes on the same states. Check the new contract before use."""
+        codes = combine(self.codes, other.codes)
+        return View(self.codes, self.axes + other.axes, codes.__getitem__)
 
     def reshape(self, *dimensions, route=None):
         """Readdress distinct keys. A route lists new addresses in old key order."""

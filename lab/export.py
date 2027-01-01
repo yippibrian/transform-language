@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 def export(dest, views):
-    name = ("views" if views else "python")+"-0.1.0rc1"
+    name = ("views" if views else "python")+"-0.1.0rc2"
     root = dest/name
     target = dest / (name + ".zip")
     if target.exists():
@@ -14,10 +14,10 @@ def export(dest, views):
     root.mkdir(parents=True)
     files = {}
     for group, names in {
-        "checked_views":"algebra model finite test_algebra",
+        "checked_views":"algebra model finite test_algebra test_contribution",
         "quadratic":"__init__ kernel",
         "followup":"__init__",
-        "lab":"__init__ replay catalog example start test_lab",
+        "lab":"__init__ replay catalog example start test_lab boundary",
     }.items():
         for stem in names.split():
             path = group+"/"+stem+".py"

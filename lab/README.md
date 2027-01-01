@@ -1,4 +1,4 @@
-# Finite exploration · 0.1.0rc1
+# Finite exploration · 0.1.0rc2
 
 Use Python 3.10 or later and the standard library. Run from the extracted package root after extracting the ZIP. Nothing needs to be installed. Work in a copy. The commands below create new packets. Choose fresh filenames.
 
@@ -13,6 +13,36 @@ Use Python 3.10 or later and the standard library. Run from the extracted packag
     python3 -m lab.catalog four.json
 
 When available, run `shasum -a 256 -c SHA256SUMS` first. A digest identifies content. Obtain the outer pin independently. The catalog returns JSON with schema inventory/1. Look up functions in checked_views.finite unless a module is given. The package also exports Axis, Failure, Table, Tower and remod from checked_views. See the accompanying SURFACE.md for the programming interface and run `python3 -m lab.walk`.
+
+## Using a Python-only runner
+
+Use `from lab.walk import run; run()` for the introductory example. Use
+`from lab.boundary import run; run()` for the boundary example. These work
+when the package is on the import path, including inside a ZIP. Commands
+starting with `python3` above require a shell.
+
+## What does another coordinate add?
+
+Keep the source states fixed. For two tuple-valued mappings A and B, use
+`factor(A, B)` to test whether A determines B. A translation table means B is
+derived on this population. A failure gives two states with equal A and
+different B. This witnesses a new distinction, without implying statistical
+independence or usefulness. Test the reverse direction too.
+
+Use `combine(A, B)` to append coordinates by source identity. Both mappings
+must cover exactly the same nonempty population with hashable tuples of fixed
+positive width per mapping. Retain both original constructions and domains.
+Test the combined key against the required observations and actions. Checking
+either parent under another contract gives no guarantee about the new one.
+The combined mapping is an in-memory value. The finite recipe format still
+has one parent per derived item.
+
+Run `python3 -m lab.boundary` in a shell. The example holds observations fixed
+and changes only the last transition. Two states with the same phase remain
+indistinguishable under wraparound. With an open end, three advances reveal
+a refusal on one path. A flag computed from phase cannot repair this loss.
+Adding local residual context can. The check concerns the specified finite
+population and operations only.
 
 ## First investigation
 
