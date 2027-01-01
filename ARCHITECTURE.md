@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Concepts](CONCEPTS.md) · [Experiments](EXPERIMENTS.md)
 
-The project implements several domain algebras and a small shared vocabulary for finite representation construction. The following map separates what exists today from the goal of integrating these facilities.
+Representation contracts are the common design abstraction: bind a mathematical representation to declared observations, permitted transformations and their outcomes. The project implements several domain algebras and a small shared vocabulary for constructing, checking and refining finite representations. The following map separates what exists today from the goal of integrating these facilities.
 
 ```mermaid
 flowchart TD
@@ -29,7 +29,7 @@ This is a responsibility map, not a claim that all the modules call the checker.
 | Geometric and contextual models | [contact](contact/README.md), [contexts](contexts/README.md), [cyclic](cyclic/README.md) | Motion composition, bounded descriptor interpretation and path deletion |
 | Persistent connectivity | [machine.py](machine.py), [panels.py](panels.py) | Composable four-port summaries, SQLite-backed tree and bounded repair |
 | Exact algebra | [quadratic](quadratic/README.md), [followup](followup/README.md), [checked_views/algebra.py](checked_views/algebra.py) | Rational coefficient arithmetic, square-class fingerprints and formal towers |
-| Representation construction | [checked_views/construct.py](checked_views/construct.py) | Named axes and keys, readdressing, projection, extension, refinement, translation |
+| Representation construction | [checked_views/construct.py](checked_views/construct.py) | Named axes and keys, readdressing, projection, extension, derivation, join, refinement, translation |
 | Checking and execution | [checked_views/model.py](checked_views/model.py), [checked_views/finite.py](checked_views/finite.py) | Compare observations and transitions; build tables, find distinguishing sequences and reusable actions |
 | Diagnostic studies | [diagnostic_partitions.py](diagnostic_partitions.py) | Separate finite-state minimization experiments and diagnostic fixtures |
 | Finite replay | [lab](lab/README.md) | Data-only recipes, checked replay, catalog and reproducible standalone exports |
@@ -40,8 +40,33 @@ This is a responsibility map, not a claim that all the modules call the checker.
 
 `lab` records selected finite source declarations and transformations in a bounded JSON format (`finite/1`). It verifies and replays recipes rather than deserializing arbitrary Python callbacks. It is a portable *finite construction format*, not a universal language grammar. See [lab instructions](lab/README.md) and [export.py](lab/export.py) for the actual distribution boundary. Python remains the host for domain implementations.
 
+## What software can already establish about a representation
+
+On the declared finite population:
+
+| Question | Available mechanism | Limitation |
+|---|---|---|
+| Can the current keys determine a new property? | `View.factor(target)` returns a translation or a conflicting pair | Only for the supplied states and target keys |
+| Can a derived coordinate restore a lost distinction? | `View.derive` computes one value per existing key, so it cannot split a class | Derived observations can still be useful |
+| Can another view recover distinctions? | `View.join` combines coordinates on identical source identities | Both views must be available; test the joint contract |
+| Are declared future operations valid on the representation? | `View.check` builds a table or returns a failure; `View.distinguish` finds an observable distinguishing trace when one exists | Exact for the complete closed deterministic model, not arbitrary programs |
+| What missing distinction is needed? | `View.refine` computes a stable refinement from the retained source states | Finite class labels are not general explanatory formulas or a recovery of discarded source data |
+
+A compiled table executes its checked contract without access to the source states, but it does not automatically verify a later extension of that contract. The design-time model, assumptions and evidence are needed for that work. See [representation contracts](REPRESENTATION.md) and [the constructive guide](checked_views/README.md).
+
+## Four capabilities in the design workflow
+
+| Capability | Current implementation | Remaining objective |
+|---|---|---|
+| Verify | `View.check` checks a proposed representation against a finite contract | Extend reusable verification across different mathematical domains |
+| Diagnose | `Failure` identifies conflicting states; `distinguish` finds a shortest distinguishing sequence for a chosen pair, including differences in keys, observations or outcomes | Explain the mathematical reason for the conflict and relevant applicability limits |
+| Refine | `residual` / `View.refine` construct the coarsest stable splitting of a supplied key for the declared finite contract | Find useful symbolic coordinates or formulas for the discovered distinctions |
+| Discover | `subsets` searches the supplied coordinates for inclusion-minimal sufficient nonempty projections; `FiniteContract.quotient` computes an exact observational quotient of its finite model | Propose mathematical representations, transformations and computational laws beyond a supplied vocabulary; select them using explicit cost and applicability criteria |
+
+These are distinct capabilities. A finite quotient may minimize behavioral classes without minimizing physical storage, computation, design effort or maintenance. Refinement needs retained source information; a discarded distinction cannot be recovered merely by re-encoding the remaining key. See [the diagnostic studies](DIAGNOSTIC-PARTITIONS.md) for the difference between observational and operational sufficiency.
+
 ## Development direction
 
-The next milestone is a reusable contract interface connecting mathematical constructors and views: construct a representation, attach observations and legal actions, compose and check, and carry the checked contract into another construction. Demonstrate that workflow across domains without rewriting the checking machinery.
+The next milestone is to integrate a reusable contract interface across mathematical constructors and views. A domain should expose its source space, representation, observations, permitted operations, explicit outcomes and composition laws or evidence where applicable. A common workflow should construct a representation, attach the contract, compose and check, and carry the checked contract into another construction. Demonstrate that workflow across domains without rewriting the checking machinery. Distinguish observation-only guarantees from executable transitions in the interface; no particular new class names, syntax or general runtime are committed yet. The long-term question is whether software can reason systematically about its own representations, identify information lost in a transformation, and determine whether future operations remain valid. The bounded mechanisms above are a starting point, not a general solution.
 
 The current system does not infer arbitrary symbolic formulas from finite partitions, prove general theorems, enforce external authority, or compile a general-purpose source language. Finite checks require a complete supplied population and deterministic trusted operations. Compare against ordinary representations and algorithms; measure setup and maintenance as well as execution. See [research](RESEARCH.md) and [performance](PERFORMANCE.md).
