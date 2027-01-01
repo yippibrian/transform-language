@@ -1,5 +1,7 @@
 # What can you still do with the word?
 
+[Representation lifecycle](LIFECYCLE.md) connects alternative selection, contract changes, refinement, coarsening, verified migration and typed communication. Run `python3 -m lab.evolution` from the repository root for two worked systems.
+
 Try the [hexagon walk](README.md#your-first-word). The two places are h modulo 6 and k modulo 5. In the ideal coupling the tick is t = 5h + 6k modulo 30. Reduce t modulo 6 to get −h and modulo 5 to get k. These inverse formulas prove that every pair corresponds to exactly one tick. Concatenation adds both residues because the engine adds lifted heading and count, even though it must rotate the second displacement. The phase map therefore respects concatenation. This is an elementary Chinese remainder calculation.
 
 One side advances 11 ticks. Looking only at 0,11,22,3,… obscures the two clocks. Looking only at the letters obscures which marks are neighbors on the follower. In one view a lap visibly leaves the first place fixed. In the other, coprimality of 11 and 30 immediately proves a full orbit. Neither view recovers the path.

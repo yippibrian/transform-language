@@ -1,4 +1,4 @@
-# Finite exploration · 0.1.0rc3
+# Finite exploration · 0.1.0rc4
 
 Use Python 3.10 or later and the standard library. Run from the extracted package root after extracting the ZIP. Nothing needs to be installed. Work in a copy. The commands below create new packets. Choose fresh filenames.
 
@@ -98,3 +98,11 @@ contract when that site is in the middle. Testing only the last position
 would miss the error. If any hashable label is allowed, represent absence
 separately, for instance by a separate presence flag. Check distinctness
 before building a Python dictionary because `False` and `0` compare equal.
+
+## Evolving a finite contract
+
+Run `python3 -m lab.evolution` for a changing bitmap index and a rolling window. Both start from counts, need detail for new writes, then drop updates and keep only presence. Use `--bench` for local times. The lifecycle API operates on trusted Python mappings outside the closed replay grammar.
+
+From checked_views.lifecycle import alternatives, revise, reduce_table, migrate, communicate and verify_stream. Call alternatives(codes, observe, actions, cost) to rank every sufficient nonempty subset by cost(column_indices, table). Compare minimum width against inclusion minimality. Call revise(codes, observe, actions) to retain old distinctions and obtain .failure, .witness, .codes and .table. Set retain=False to minimize afresh. Call reduce_table(table, recode_answer, retained_action_names) to minimize using only old keys. migrate(old, new, supplement=side) plans a translation verified on aligned source states. If .route is supplement use .apply(old_key, side_key). Each input must be an exact tuple of its own declared width. Moving a coordinate between inputs is invalid. Direct and reload plans require an empty supplement. A direct plan takes only an old key. The reversible flag requires a direct plan with unique reverse determination. The target_determines_source flag by itself never guarantees a forward route. An unavailable route needs another source. With authoritative=True a reload plan takes (source_state,) instead.
+
+communicate(table, key, operations, emit) returns (stream, final_key). Each allowed emitter receives the visible status and successor observation, returning a tuple of fields. Unlisted operations emit nothing. Compare a separately specified tuple of (zero-based input index, field) pairs with verify_stream(expected, actual). Use immutable tuple keys, pure closed operations, hashable observations and outcomes with meaningful Python equality. Tag types before building a table if equality would conflate distinct answers. These checks apply only to declared channels and states.

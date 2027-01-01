@@ -4,6 +4,10 @@ import sys
 from .replay import replay, dump, unique
 
 RULES = [
+ ("rank","procedure","checked_views.lifecycle.alternatives","bounded nonempty projections","compare cost and minimality flags","cost comes from caller",["select"]),
+ ("evolve","procedure","checked_views.lifecycle.revise + reduce_table","closed finite transitions","recheck splits or minimize retained operations","old keys alone cannot recover lost values",["repair"]),
+ ("move","procedure","checked_views.lifecycle.migrate","aligned states","verify translation on every state","plan requires representative source data",["translate"]),
+ ("emit","procedure","checked_views.lifecycle.communicate + verify_stream","tagged output tuples","compare ordered typed fields against an oracle","visible channels only",["model"]),
  ("select","procedure","subsets","nonempty coordinate subsets within limit","check every undominated candidate","exponential search excludes constant empty key",["model"]),
  ("instantiate","procedure","procedure + apply","matching source interface and shape","replay all steps on the replacement root","require steps replace the entire contract",["reuse"]),
  ("relabel","procedure","lab.relabel.compare","three distinct hashable state names","compare observations, outcomes and decoded successor positions","internal consistency alone can miss a reserved label",["model"]),

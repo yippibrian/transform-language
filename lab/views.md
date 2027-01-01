@@ -9,3 +9,5 @@ Use projections(view,observe,actions) to propose minimal views. view.check(obser
 Change one parameter or transition at a time. Repeat the contract after each change. Role names document intent. Declare wrap, adjacency and dependency as actual operations. The finite mapping functions described in README are available too.
 
 Use `a.factor(b)` to test whether the new coordinates follow from the current keys. Use `a.join(b)` for distinct axis names on the same states. Use `a.derive(axis, f)` to add a coordinate computed once per key. Recheck the result with `joined.check(observe, actions)`.
+
+For lifecycle operations, view.alternatives(observe, actions, cost) ranks projections. next_view, evidence = view.evolve(axis, observe, actions, retain=True) wraps revision in a new view. view.migration_to(next_view, supplement=side_view) checks migration. See the shared lifecycle example in lab.evolution.

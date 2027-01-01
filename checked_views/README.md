@@ -1,5 +1,7 @@
 # Constructing representations
 
+[Representation lifecycle](../LIFECYCLE.md) connects alternative selection, contract changes, refinement, coarsening, verified migration and typed communication. Run `python3 -m lab.evolution` from the repository root for two worked systems.
+
 Checked views is the experimental implementation of Transform Language's [central representation-design principle](../README.md#theory-and-implementation): design a representation and its operations together, retaining the distinctions its contract requires. Its small Python vocabulary supports declaring axes and views, specifying observations and transformations, composing actions, checking sufficiency, returning counterexamples, and refining views. The replayable finite format in [lab](../lab/README.md) records selected constructions as data.
 
 This is a bounded deterministic checker, not a general-purpose language or a proof system for infinite domains. The domain-specific mathematical examples retain their own laws; this vocabulary provides a shared method for testing their finite representations. Start in the directory containing checked_views with Python 3.10 or newer. Only the standard library is required.

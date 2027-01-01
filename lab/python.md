@@ -9,3 +9,5 @@ Import subsets, check, distinguish, residual and factor from checked_views.finit
 Change one parameter or transition at a time. Repeat the contract after each change. Role names document intent. Declare wrap, adjacency and dependency as actual operations. The replay helper uses named columns for exchange. Ordinary tuples, dictionaries and other Python algorithms are available throughout.
 
 Use `factor(a, b)` to test whether the new coordinates follow from the current keys. Use `combine(a, b)` on the same states. Use `values = {k: f(k) for k in dict.fromkeys(a.values())}` to compute once per key. Recheck with `check(joined, observe, actions)`.
+
+For lifecycle operations, alternatives(codes, observe, actions, cost) ranks projections. evidence = revise(codes, observe, actions, retain=True) exposes the new mapping in evidence.codes. migrate(codes, evidence.codes, supplement=side_codes) checks migration. See the shared lifecycle example in lab.evolution.

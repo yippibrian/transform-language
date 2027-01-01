@@ -1,12 +1,14 @@
 # Transform Language
 
-**An experimental programming model for making representation design a first-class computational activity.**
+**Can software help us discover mathematical representations that make hard problems easier to solve?**
 
-Can software reason about its own mathematical representations, determine which information a transformation loses, and automatically establish whether subsequent operations remain valid?
+A change of representation can turn a problem of retracing a long sequence of steps into one of combining two short summaries. What makes that possible is an invariant or relationship that the new representation brings into view. Transform Language explores how software could help us find such relationships, put them to work and recognize when the same idea can solve a different problem.
 
-Transform Language investigates this question through **representation contracts**: describe the information and relationships that matter, declare the permitted operations and observations, then construct and check a representation against those requirements. The goal is not simply to express mathematics in another notation, but to help software discover, verify and reuse useful ways of representing information.
+**Representation contracts** give us a way to test these discoveries. We specify what we need to observe and which operations must remain valid. The checker can then expose a distinction we discarded too soon, giving us a concrete starting point for the next mathematical investigation.
 
-The current implementation is a set of Python-hosted mathematical models, finite representation constructors and executable checkers. It demonstrates parts of this programming model; it is not yet a general-purpose language or a system that can automatically discover arbitrary mathematical representations.
+The current Python implementation supports constructing, checking and revising finite representations. Automatically discovering useful representations for arbitrary problems remains an open research goal.
+
+See the [representation lifecycle](LIFECYCLE.md) for two worked examples, or run `python3 -m lab.evolution` from the repository root with Python 3.10 or newer.
 
 ## What are you actually looking at?
 

@@ -1,5 +1,5 @@
 """Construct finite presentations without losing the source used for checking."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import product
 from math import prod
 from types import MappingProxyType
@@ -78,6 +78,25 @@ class View:
 
     def check(self, observe, actions):
         return build(self.codes, self.axes, self.codes.__getitem__, observe, actions)
+
+    def alternatives(self, observe, actions, cost=None, *, limit=10):
+        from .lifecycle import alternatives
+        return alternatives(self.codes, observe, actions, cost, limit=limit)
+
+    def evolve(self, axis, observe, actions, *, retain=True):
+        """Return a newly checked view together with the evidence for the change."""
+        from .lifecycle import revise
+        report = revise(self.codes, observe, actions, retain=retain)
+        axes = self.axes if retain else ()
+        if len(axes) < len(next(iter(report.codes.values()))):
+            axes += (axis,)
+        updated = View(self.codes, axes, report.codes.__getitem__)
+        return updated, replace(report, table=replace(report.table, axes=updated.axes))
+
+    def migration_to(self, target, *, supplement=None, authoritative=False):
+        from .lifecycle import migrate
+        side = None if supplement is None else supplement.codes
+        return migrate(self.codes, target.codes, supplement=side, authoritative=authoritative)
 
     def refine(self, axis, observe, actions):
         """Least splitting of this key stable for the supplied finite grammar."""
