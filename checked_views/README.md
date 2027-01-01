@@ -165,3 +165,27 @@ or moduli. Keep the original tower if another modulus will be needed.
 Actions are trusted pure functions returning (visible status or answer, next source state). Model rejection explicitly. Include reconstruction targets in observations. Use hashable observations and statuses for refinement. For binary operations check all fixed partners on both sides. Do not mix keys Python equates, such as True and 1. Missing steps raise KeyError. Tables are not authorization or isolation mechanisms. Local class numbers depend on enumeration order. Never persist them as stable identifiers.
 
 For reuse, save the construction and executable tests together. State the domain, observation, operation set, invariant, minimal failing pair if known, repair, direct comparator and invalidating change. Rebuild evidence for the next source population. Ordinary direct iteration is often cheaper when a single answer is all you need.
+
+## Add or recover a distinction
+
+`derive` computes one value per existing key. `extend` can consult the original
+state. `join` aligns two views on the same population by state identity,
+requiring distinct axis names across the result. Keep both parents available
+for provenance and check the new contract even if both were previously useful.
+
+```python
+from checked_views import Axis, Failure, View, traverse
+
+phase = View(range(6), (Axis("phase", "cyclic"),), lambda x: (x % 3,))
+flagged = phase.derive(Axis("start", "flag"), lambda k: k[0] == 0)
+lap = View(range(6), (Axis("lap", "count"),), lambda x: (x // 3,))
+joint = phase.join(lap)
+print(phase.factor(flagged)[(0,)])  # (0, True)
+print(isinstance(phase.factor(joint), Failure))  # True
+moves = {"next": traverse(range(6), cyclic=False)}
+print(joint.check(lambda x: x % 3, moves).step((2, 1), "next"))  # (False, (2, 1))
+```
+
+See [the shared boundary example](../lab/boundary.py) and
+[the executable checks](test_contribution.py). An added distinction can still
+be unnecessary for a particular action menu.

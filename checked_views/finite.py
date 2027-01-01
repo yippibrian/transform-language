@@ -169,3 +169,18 @@ def subsets(codes, observe, actions, *, limit=10):
             if not isinstance(check(candidate,obs.__getitem__,ops),Failure):
                 good.append(keep)
                 yield keep
+
+
+def combine(base, extra):
+    """Append coordinates by source identity, without dropping unmatched states."""
+    if not base or base.keys() != extra.keys():
+        raise ValueError("need identical nonempty populations")
+    for codes in (base, extra):
+        first = next(iter(codes.values()))
+        if type(first) is not tuple or not first or any(
+            type(k) is not tuple or len(k) != len(first) for k in codes.values()
+        ):
+            raise ValueError("each mapping needs nonempty tuples of fixed width")
+    joined = {x: key + extra[x] for x, key in base.items()}
+    set(joined.values())  # As for View, require hashable keys.
+    return joined

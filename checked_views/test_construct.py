@@ -55,3 +55,26 @@ class Construction(unittest.TestCase):
                     return out
                 for i,j in product(range(3),repeat=2):
                     self.assertEqual(fixed.codes[i]==fixed.codes[j],trace(i)==trace(j))
+
+
+class JointViews(unittest.TestCase):
+    def test_derived_and_split(self):
+        phase = View(range(6), (Axis('phase', 'cyclic'),), lambda x: (x % 3,))
+        calls = []
+        def flag(key):
+            calls.append(key)
+            return key[0] == 0
+        derived = phase.derive(Axis('start', 'flag'), flag)
+        self.assertEqual(calls, [(0,), (1,), (2,)])
+        self.assertEqual(phase.factor(derived)[(0,)], (0, True))
+        lap = View(reversed(range(6)), (Axis('lap', 'count'),), lambda x: (x // 3,))
+        joined = phase.join(lap)
+        self.assertEqual(joined.inverse()[(1, 1)], 4)
+        self.assertIsInstance(phase.factor(joined), Failure)
+        self.assertEqual(joined.project('phase').codes, phase.codes)
+        self.assertEqual(joined.project('lap').codes, lap.codes)
+        self.assertEqual(joined.check(lambda x: x, {}).observations[(2, 1)], 5)
+        with self.assertRaises(ValueError):
+            phase.join(phase)
+        with self.assertRaises(ValueError):
+            phase.join(View([0], lap.axes, lambda x: (x,)))
