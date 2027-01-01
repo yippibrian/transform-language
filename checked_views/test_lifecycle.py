@@ -70,3 +70,36 @@ class Lifecycle(unittest.TestCase):
             self.assertFalse(verify_stream(expected, bad))
         self.assertRaises(TypeError, verify_stream, expected, ((True, True),))
         self.assertRaises(KeyError, communicate, t, (0,), ["unknown"], {})
+
+    def test_migration_input_boundary(self):
+        source = {0: (0,), 1: (0,)}
+        target = {0: (10,), 1: (11,)}
+        plan = migrate(source, target, supplement={0: (0,), 1: (1,)})
+        self.assertEqual(plan.apply((0,), (1,)), (11,))
+        for key, extra in [((0, 1), ()), ((), (0, 1)), ((0,), ()),
+                           ((0,), (1, 2)), ([0], (1,)), ((0,), [1]),
+                           (None, (1,)), ((0,), None)]:
+            with self.subTest(key=key, extra=extra):
+                self.assertRaises(ValueError, plan.apply, key, extra)
+        self.assertRaises(ValueError, plan.apply, (0, 1))
+        self.assertRaises(KeyError, plan.apply, (1,), (0,))
+
+    def test_route_widths_and_reverse_information(self):
+        old = {None: (0, 1), (1, 2): (0, 1)}
+        new = {None: (4,), (1, 2): (5,)}
+        side = {None: (1, 2, 3), (1, 2): (3, 2, 1)}
+        assisted = migrate(old, new, supplement=side)
+        self.assertEqual(assisted.apply((0, 1), (3, 2, 1)), (5,))
+        self.assertRaises(ValueError, assisted.apply, (0,), (1, 3, 2, 1))
+        reload = migrate(old, new, authoritative=True)
+        self.assertEqual(reload.apply(((1, 2),)), (5,))
+        self.assertEqual(reload.apply((None,)), (4,))
+        direct = migrate(old, old)
+        self.assertTrue(direct.reversible)
+        self.assertEqual(direct.apply((0, 1)), (0, 1))
+        for p in (direct, reload):
+            for args in [((),), ((1,), (2,)), ((0, 1, 2),), ([0],), ((0,), [])]:
+                self.assertRaises(ValueError, p.apply, *args)
+        for p in (assisted, reload, migrate(old, new)):
+            self.assertTrue(p.target_determines_source)
+            self.assertFalse(p.reversible)

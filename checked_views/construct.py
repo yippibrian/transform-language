@@ -1,5 +1,5 @@
 """Construct finite presentations without losing the source used for checking."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import product
 from math import prod
 from types import MappingProxyType
@@ -90,7 +90,8 @@ class View:
         axes = self.axes if retain else ()
         if len(axes) < len(next(iter(report.codes.values()))):
             axes += (axis,)
-        return View(self.codes, axes, report.codes.__getitem__), report
+        updated = View(self.codes, axes, report.codes.__getitem__)
+        return updated, replace(report, table=replace(report.table, axes=updated.axes))
 
     def migration_to(self, target, *, supplement=None, authoritative=False):
         from .lifecycle import migrate

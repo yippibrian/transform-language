@@ -85,13 +85,22 @@ class Migration:
     route: str
     translation: object
     collision: Failure | None
-    reversible: bool
+    target_determines_source: bool
+    key_width: int
+    supplement_width: int = 0
+
+    @property
+    def reversible(self):
+        """An executable direct translation with a unique inverse on observed keys."""
+        return self.route == "direct" and self.target_determines_source
 
     def apply(self, key, supplement=()):
         if self.translation is None:
             raise ValueError("no verified route")
-        if self.route != "supplement" and supplement != ():
-            raise ValueError("unexpected supplement")
+        if type(key) is not tuple or len(key) != self.key_width:
+            raise ValueError("wrong migration key shape")
+        if type(supplement) is not tuple or len(supplement) != self.supplement_width:
+            raise ValueError("wrong supplement shape")
         return self.translation[key + supplement]
 
 
@@ -104,19 +113,21 @@ def migrate(source, target, *, supplement=None, authoritative=False):
         if not width or any(type(k) is not tuple or len(k) != width for k in mapping.values()):
             raise ValueError("expected fixed-width nonempty tuples")
         set(mapping.values())
+    source_width = len(next(iter(source.values())))
     direct = factor(source, target)
     reverse = not isinstance(factor(target, source), Failure)
     if not isinstance(direct, Failure):
-        return Migration("direct", direct, None, reverse)
+        return Migration("direct", direct, None, reverse, source_width)
     if supplement is not None:
         enriched = combine(source, supplement)
         via = factor(enriched, target)
         if not isinstance(via, Failure):
-            return Migration("supplement", via, direct, reverse)
+            return Migration("supplement", via, direct, reverse, source_width,
+                             len(next(iter(supplement.values()))))
     if authoritative:
         return Migration("reload", MappingProxyType({(x,): v for x, v in target.items()}),
-                         direct, reverse)
-    return Migration("unavailable", None, direct, reverse)
+                         direct, reverse, 1)
+    return Migration("unavailable", None, direct, reverse, source_width)
 
 
 def _typed(value):

@@ -15,3 +15,12 @@ class Evolve(unittest.TestCase):
         for x in v.codes:
             self.assertEqual(plan.apply(v.codes[x], side.codes[x]), refined.codes[x])
             self.assertEqual(reduced.table.observations[small.codes[x]], bool(x))
+
+    def test_named_certificate(self):
+        v = View(range(4), [Axis("phase", "cycle")], lambda x: (x % 2,))
+        for retain, observe in [(True, int), (True, lambda x: x % 2), (False, bool)]:
+            actions = {"stay": lambda x: (None, x)}
+            updated, report = v.evolve(Axis("extra", "context"), observe, actions,
+                                       retain=retain)
+            self.assertEqual(report.table.axes, updated.axes)
+            self.assertEqual(report.table, updated.check(observe, actions))
