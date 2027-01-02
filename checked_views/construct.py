@@ -94,7 +94,9 @@ class View:
         return updated, replace(report, table=replace(report.table, axes=updated.axes))
 
     def migration_to(self, target, *, supplement=None, authoritative=False):
-        from .lifecycle import migrate
+        from .lifecycle import migrate, typed_migrate
+        if any(isinstance(v, TypedView) for v in (self, target, supplement)):
+            migrate = typed_migrate
         side = None if supplement is None else supplement.codes
         return migrate(self.codes, target.codes, supplement=side, authoritative=authoritative)
 
@@ -124,3 +126,7 @@ def projections(view, observe, actions, *, limit=10):
     from .finite import subsets
     for keep in subsets(view.codes, observe, actions, limit=limit):
         yield view.project(*(view.axes[j].name for j in keep))
+
+
+class TypedView(View):
+    """Mark an endpoint for exact migration. Other View operations remain ordinary."""

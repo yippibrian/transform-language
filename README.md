@@ -2,6 +2,8 @@
 
 **Can software reason about its own mathematical representations, discover what a transformation preserves or discards, check which operations remain valid, and choose a useful representation for the work ahead?**
 
+[When is a transformation justified?](ADMISSION.md) A finite example identifies two states that need different actions, constructs a repair and shows when to refuse because the required information is gone. A bounded search can also leave the answer open.
+
 A representation can answer every required question and still cost too much to construct. The [finite selection example and prior work by Korf and Fink](SELECTION.md) show how to check a proposed change and compare its cost with direct computation.
 
 A change of representation can turn a problem of retracing a long sequence of steps into one of combining two short summaries. What makes that possible is an invariant or relationship that the new representation brings into view. Transform Language explores how software could help us find such relationships, put them to work and recognize when the same idea can solve a different problem.
