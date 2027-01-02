@@ -146,3 +146,5 @@ The next milestone is to demonstrate that a reusable design workflow helps disco
 Evaluate the approach on [three practical research directions](RESEARCH.md#practical-evaluation): dynamic graph updates, incremental computation and geometric transformations. The experiments should show whether the same representation-design workflow makes new problems easier to implement, validate or maintain compared with strong conventional alternatives. Select candidates and cost criteria before held-out workloads, compare strong conventional alternatives, and scale promising constructions after testing the design principle. General usefulness and performance remain unproven.
 
 See [architecture and scope](ARCHITECTURE.md#development-direction). Security enforcement, historical interpretation and general mathematical explanation remain separate questions.
+
+[Directed differences](DIFFERENCES.md) shows how required observations constrain a search for new modular encodings and when independently summarized streams can be joined.
