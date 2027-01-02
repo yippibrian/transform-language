@@ -47,6 +47,29 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(routes(v,[edge],'raw','same',lambda i:0,{'x':lambda i:(0,2)}))
 
+    def test_snapshot_across_yields(self):
+        src = {0:(0,), 1:(1,)}
+        mid = {0:('a',), 1:('b',)}
+        dst = {0:(False,), 1:(True,)}
+        views = dict(src=src, mid=mid, dst=dst)
+        edges = [Edge('first','src','dst'), Edge('to_mid','src','mid'),
+                 Edge('to_dst','mid','dst')]
+        results = routes(views,edges,'src','dst',bool,{'flip':lambda i:(None,1-i)})
+        first = next(results)
+        dst[0], dst[1] = dst[1], dst[0]
+        mid.clear()
+        src.clear()
+        views.clear()
+        second = next(results)
+        for route in (first, second):
+            self.assertIsNone(route.failure)
+            for i in range(2):
+                k = route.translate((i,))
+                self.assertIs(k[0], bool(i))
+                self.assertIs(route.answer(k), bool(i))
+                self.assertEqual(route.step(k,'flip'), (None,(not i,)))
+        self.assertEqual(list(results), [])
+
     def test_exhaustive(self):
         for src,dst,obs in product(product(range(2),repeat=3),repeat=3):
             views={k:{i:(a,) for i,a in enumerate(v)} for k,v in [('a',src),('b',dst)]}

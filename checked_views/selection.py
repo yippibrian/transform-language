@@ -114,6 +114,8 @@ def routes(views, edges, start, end, observe, actions, *, depth=2):
         _names(e.requires)
         if e.source not in views or e.target not in views:
             raise ValueError("unknown view")
+    # Both tagged validation and raw translations use this same snapshot.
+    views = {name: dict(rows) for name, rows in views.items()}
     pop = views[start]
     data = {}
     for name, codes in views.items():
