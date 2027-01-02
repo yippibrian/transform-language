@@ -1,7 +1,7 @@
 """Typed finite contracts. Assessments describe a snapshot, never live authority."""
 from collections import deque
 from dataclasses import dataclass
-from .construct import View
+from .construct import View, TypedView
 from .finite import snapshot
 from .lifecycle import revise
 from .model import Axis, Failure
@@ -57,8 +57,8 @@ def assess(view, observe, actions, *, source="ask", requires=frozenset(),
     steps = {a: {x: (_tag(s), y) for x, (s, y) in row.items()}.__getitem__
              for a, row in rows.items()}
     revision = revise(typed, lambda x: _tag(obs[x]), steps)
-    repair = view.extend(Axis(axis, "local distinction"),
-                         lambda x: revision.codes[x][-1])
+    repair = TypedView(codes, view.axes + (Axis(axis, "local distinction"),),
+                       lambda x: codes[x] + (revision.codes[x][-1],))
     verified = compile_route(repair)
     if verified.failure is not None:
         raise RuntimeError("refinement disagrees with checked execution")
@@ -97,7 +97,7 @@ def reach(graph, start, goal, *, limit):
                       frozenset(parent), count)
     path = []
     x = goal
-    while x != start:
+    while parent[x] is not None:
         x, name = parent[x]
         path.append(name)
     return Search("reachable", tuple(reversed(path)), frozenset(parent), count)

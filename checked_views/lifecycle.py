@@ -88,6 +88,7 @@ class Migration:
     target_determines_source: bool
     key_width: int
     supplement_width: int = 0
+    typed: bool = False
 
     @property
     def reversible(self):
@@ -101,7 +102,8 @@ class Migration:
             raise ValueError("wrong migration key shape")
         if type(supplement) is not tuple or len(supplement) != self.supplement_width:
             raise ValueError("wrong supplement shape")
-        return self.translation[key + supplement]
+        row = key + supplement
+        return self.translation[tuple(map(_typed, row)) if self.typed else row]
 
 
 def migrate(source, target, *, supplement=None, authoritative=False):
@@ -162,3 +164,24 @@ def verify_stream(expected, actual):
                                             or type(pair[0]) is not int for pair in stream):
             raise TypeError("expected tuple of (integer position, value) pairs")
     return _typed(expected) == _typed(actual)
+
+
+def typed_migrate(source, target, *, supplement=None, authoritative=False):
+    """Exact wire coordinates. Authoritative IDs retain source dictionary semantics."""
+    from dataclasses import replace
+
+    def tagged(rows):
+        if any(type(row) is not tuple for row in rows.values()):
+            raise ValueError("expected tuple keys")
+        return {x: tuple(map(_typed, row)) for x, row in rows.items()}
+
+    target = dict(target)
+    dest = tagged(target)
+    plan = migrate(tagged(source), dest,
+                   supplement=None if supplement is None else tagged(supplement),
+                   authoritative=authoritative)
+    if plan.translation is None:
+        return plan
+    raw = {key: target[x] for x, key in dest.items()}
+    lookup = MappingProxyType({k: raw[v] for k, v in plan.translation.items()})
+    return replace(plan, translation=lookup, typed=plan.route != "reload")

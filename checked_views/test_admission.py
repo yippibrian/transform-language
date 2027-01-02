@@ -70,3 +70,38 @@ class Admission(unittest.TestCase):
                     self.assertIn(x, r.reached)
                     self.assertNotIn(y, r.reached)
                     self.assertTrue(all(z in r.reached for i in r.reached for z in g[i]))
+
+    def test_typed_repair_migration(self):
+        for values in [(1, 1, True), ((1,), (1,), (True,))]:
+            v = View(range(3), [Axis("key", "label")], lambda i: (values[i],))
+            r = assess(v, str, {}, source="available")
+            side = View(range(3), [Axis("extra", "supplement")],
+                        lambda i: ((0, 1, 0)[i],))
+            plan = v.migration_to(r.repair, supplement=side)
+            self.assertEqual(plan.route, "supplement")
+            for i in range(3):
+                key = plan.apply(v.codes[i], side.codes[i])
+                self.assertEqual(r.checked_repair.answer(key), str(i))
+            with self.assertRaises(KeyError):
+                plan.apply(v.codes[0], (False,))
+            self.assertEqual(v.migration_to(r.repair).route, "unavailable")
+
+    def test_nonreflexive(self):
+        x = float('nan')
+        self.assertEqual(reach({x: {}}, x, x, limit=0).path, ())
+        self.assertEqual(reach({x: {"next": None}, None: {}}, x, None, limit=1).path,
+                         ("next",))
+
+    def test_migration_modes(self):
+        from .lifecycle import migrate, typed_migrate
+        src = {0: (0,), 1: (1,)}
+        dst = {0: (False,), 1: (0,)}
+        self.assertFalse(migrate(src, dst).reversible)
+        self.assertTrue(typed_migrate(src, dst).reversible)
+        old = dict.fromkeys(src, (None,))
+        self.assertEqual(typed_migrate(old, dst).route, "unavailable")
+        reload = typed_migrate(old, dst, authoritative=True)
+        self.assertIs(reload.apply((0,))[0], False)
+        self.assertIs(type(reload.apply((1,))[0]), int)
+        with self.assertRaises(ValueError):
+            typed_migrate({0: [1]}, {0: (1,)})
