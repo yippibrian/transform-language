@@ -6,7 +6,9 @@ A change of representation can turn a problem of retracing a long sequence of st
 
 **Representation contracts** give us a way to test these discoveries. We specify what we need to observe and which operations must remain valid. The checker can then expose a distinction we discarded too soon, giving us a concrete starting point for the next mathematical investigation.
 
-The current Python implementation supports constructing, checking and revising finite representations. Automatically discovering useful representations for arbitrary problems remains an open research goal.
+The research has three connected goals: **verify** that a representation supports its contract, **discover** representations in which a difficult computation becomes simpler, and **transfer** the design knowledge to materially different problems. Verification is the foundation, not the endpoint. A useful discovery identifies both a mathematical construction and the conditions under which it can be reused.
+
+The current implementation is an experimental Python-embedded domain-specific vocabulary for representation design, with associated domain algebras and a bounded data-only replay format. It supports constructing, checking, revising and comparing finite representations. Automatic discovery of useful scalable mathematical structures and systematic cross-domain transfer remain open research goals. The [research program](RESEARCH.md#three-levels-of-research) distinguishes these goals from what the code demonstrates today.
 
 See the [representation lifecycle](LIFECYCLE.md) for two worked examples, or run `python3 -m lab.evolution` from the repository root with Python 3.10 or newer.
 
@@ -64,7 +66,7 @@ Follow the [complete worked example](GETTING_STARTED.md#1-walk-around-a-hexagon)
 
 If `A` and `B` are compatible sequences, a compositional summary `S` should satisfy `S(A followed by B) = combine(S(A), S(B))`. When there is an associative combination, a tree of summaries can help maintain the result after an edit. The [synchronized-selector example](SYNCHRONIZED-SELECTORS.md) retains a row for each possible starting phase pair, so an earlier edit can change which row a later run uses without requiring the unchanged run to be recompiled. These are established compositional techniques; the representation contract identifies when they are valid and what the summary must retain.
 
-All three ideas address the same question: what information does a computation need now and in its permitted future? A correct answer to today's query is not necessarily enough to support tomorrow's update.
+All three ideas address the same question: what information does a computation need now and in its permitted future? A correct answer to today's query is not necessarily enough to support tomorrow's update. Information need not always be stored directly: a declared reconstruction from retained coordinates or another available source may suffice. Once a required distinction is lost everywhere, a new encoding of the remaining key cannot recover it.
 
 ## How the pieces fit together
 
@@ -92,7 +94,7 @@ This is the unifying research thesis. A representation is sufficient for a contr
 
 The project currently includes a relational-word algebra, specialized mathematical interpreters, exact coefficient arithmetic, and a Python vocabulary for constructing and checking finite views. A data-only replay format records selected finite constructions. These are working implementations of parts of the theory, not one general-purpose language, a universal symbolic algebra, or automatic proof of arbitrary mathematical laws.
 
-For a complete supplied finite population and trusted deterministic operations, the checker can already return a counterexample when a representation loses a distinction needed by its contract. It can construct a sufficient finite refinement when the original states are available. Discovering efficient general formulas, deriving contracts from arbitrary programs, and knowing which representations to propose without a supplied finite model remain research questions. [Four capabilities](ARCHITECTURE.md#four-capabilities-in-the-design-workflow) distinguish verification, diagnosis, refinement and discovery. [Guarantees and evidence](REPRESENTATION.md#what-is-guaranteed-and-how) separate what a representation preserves from how that claim is established.
+For a complete supplied finite population and trusted deterministic operations, the checker can already return a counterexample when a representation loses a distinction needed by its contract. It can construct a sufficient finite refinement when the original states are available. The lifecycle tools also compare candidate projections, minimize an existing quotient when requirements are weakened, and check migrations against aligned source information. The optional [behavioral explanation library](checked_views/README.md#can-a-simpler-description-replace-a-computed-partition) searches a supplied feature vocabulary for exact minimal descriptions of a computed partition. Discovering efficient general formulas, deriving contracts from arbitrary programs, and knowing which representations to propose without a supplied finite model remain research questions. [Four capabilities](ARCHITECTURE.md#four-capabilities-in-the-design-workflow) distinguish verification, diagnosis, refinement and discovery. [Guarantees and evidence](REPRESENTATION.md#what-is-guaranteed-and-how) separate what a representation preserves from how that claim is established.
 
 ## A small language in action
 
@@ -124,7 +126,7 @@ Neither mathematical sufficiency nor fewer represented states guarantees lower c
 | [Geometry](GEOMETRY.md) | Relational words, contact motion and coordinate geometry |
 | [Architecture](ARCHITECTURE.md) | Actual implementation layers and module responsibilities |
 | [Experiments](EXPERIMENTS.md) | Runnable investigations, results and conventional comparisons |
-| [Research](RESEARCH.md) | Open questions, mathematics and references |
+| [Research](RESEARCH.md) | Verification, discovery, transfer, cost-based selection, evidence and references |
 | [Development](DEVELOPMENT.md) | Verify and contribute to the implementation |
 
 ## Start with motion
@@ -137,8 +139,8 @@ The [other experiments](EXPERIMENTS.md#beyond-motion) include relational inferen
 
 ## Development direction
 
-The next milestone is to demonstrate a reusable contract interface connecting mathematical constructors and checked views across domains, rather than a new parser for its own sake. The goal is for programmers to declare what must remain observable, what transformations are permitted, and which edits or reconstructions are required; the system should help construct and verify a suitable representation and diagnose changes that invalidate it.
+The next milestone is to demonstrate that a reusable design workflow helps discover a useful representation and recognize its applicability in a different domain, rather than adding a new parser or unrelated examples. The goal is for programmers to declare what must remain observable, what transformations are permitted, and which edits or reconstructions are required; the system should help propose, construct, verify and revise a suitable representation. A longer-term research direction is to accumulate checked instruments with the invariants, assumptions and counterexamples that make them reusable. The public [finite catalog](lab/catalog.py) records a small shared vocabulary of methods and replayable constructions; it is not yet a general discovery or knowledge-transfer engine.
 
-Evaluate the approach on [three practical research directions](RESEARCH.md#practical-evaluation): dynamic graph updates, incremental computation and geometric transformations. The experiments should show whether the same representation-design workflow makes new problems easier to implement, validate or maintain compared with strong conventional alternatives. General usefulness and performance remain unproven.
+Evaluate the approach on [three practical research directions](RESEARCH.md#practical-evaluation): dynamic graph updates, incremental computation and geometric transformations. The experiments should show whether the same representation-design workflow makes new problems easier to implement, validate or maintain compared with strong conventional alternatives. Select candidates and cost criteria before held-out workloads, compare strong conventional alternatives, and scale promising constructions after testing the design principle. General usefulness and performance remain unproven.
 
 See [architecture and scope](ARCHITECTURE.md#development-direction). Security enforcement, historical interpretation and general mathematical explanation remain separate questions.
