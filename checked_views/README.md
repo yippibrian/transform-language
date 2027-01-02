@@ -191,3 +191,15 @@ print(joint.check(lambda x: x % 3, moves).step((2, 1), "next"))  # (False, (2, 1
 See [the shared boundary example](../lab/boundary.py) and
 [the executable checks](test_contribution.py). An added distinction can still
 be unnecessary for a particular action menu.
+
+## Can a simpler description replace a computed partition?
+
+Run `python3 -m checked_views.explain_demo`. A four-stage process has two interchangeable carriers. Only completion is observed. Advance reports whether movement was allowed and stops at stage three. The classes are exactly described either by remaining steps or by two binary stage coordinates. Carrier identity is irrelevant. Starting at stages zero and one, two advances suffice to expose different completion answers.
+
+Use `from checked_views.explain import behavior`. Supply a nonempty finite population, a pure observation function and total named actions returning (visible status, successor). Model refusal explicitly. Use stable hashable names and values with meaningful Python equality. Keep labels separate from control markers. Capture immutable callback results. The returned object combines the existing revision, checking and distinguishing operations. There are no additional replay opcodes.
+
+* `model.table` executes over `model.partition` keys. `model.separate(x, y)` returns a shortest sequence exposing a difference in observations or statuses. An empty tuple means an immediate difference. None means no such sequence. Internal class identifiers must not serve as observations.
+* `model.compare(keys)` checks proposed fixed-width nonempty tuple keys in both directions. A missing distinction comes with a shortest observable witness for that pair. A redundant distinction separates equivalent states. Both defects can occur together. Even if no distinction is missing, extra coordinates may have unstable updates. Recheck any over-detailed key with the original operation contract.
+* `list(model.bases(features))` takes named feature functions on states. It finds inclusion-minimal exact descriptions, including the empty set when the behavior is constant. A feature varying within a class can never participate in an exact tuple description. Among the remaining features, a subset works precisely when every pair of classes differs on at least one selected feature. Each returned description is therefore a relabeling of the verified classes on this population. No returned basis means the proposed vocabulary is inadequate.
+
+Search is exponential in the number of features (default limit ten). Separation can visit a quadratic number of state pairs. A compact explanation does not imply cheap evaluation or validity on a larger population. Compare a proposed direct rule with the table on new sizes and establish its assumptions separately. See test_explain.py for direct trace comparisons.
